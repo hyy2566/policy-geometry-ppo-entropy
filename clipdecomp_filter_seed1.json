@@ -1,0 +1,71 @@
+{
+  "P11n": 88.95073878107974,
+  "P10n": 84.22426510272373,
+  "P01n": 77.7234425964928,
+  "P11a": 87.74576402453688,
+  "P10a": 82.58612780196451,
+  "P01a": 75.79111279719292,
+  "P00n": 0.0,
+  "P00a": 0.0,
+  "R_mean": 11910.49909715585,
+  "length_mean": 926.4333333333333,
+  "fall_rate": 0.16666666666666666,
+  "n_states": 27793,
+  "mu_stats": {
+    "mean": 0.13519062971718104,
+    "median": -0.08680061623454094,
+    "frac_mu_le_0": 0.5177801065016371,
+    "frac_mu_interior": 0.17413872198035477,
+    "frac_mu_ge_1": 0.3080811715180081,
+    "frac_mu_le_0p05": 0.5278145576224229,
+    "frac_mu_ge_0p95": 0.31442809340481415
+  },
+  "log_std": {
+    "mean": 0.7789722126588985,
+    "median": 0.8688328286765725,
+    "q10": -0.4121144439906828,
+    "q90": 1.7240642604975378,
+    "sigma_geomean": 2.1792313277197657
+  },
+  "decomp_near": {
+    "P11_actual_mu_actual_sigma": 88.95073878107974,
+    "P10_actual_mu_zero_sigma": 84.22426510272373,
+    "P01_center_mu_actual_sigma": 77.7234425964928,
+    "P00_center_mu_zero_sigma": 0.0,
+    "marginal_sigma_given_actual_mu": 4.726473678356001,
+    "marginal_mu_given_actual_sigma": 11.227296184586933,
+    "shapley_mu": 47.725780643655334,
+    "shapley_sigma": 41.2249581374244,
+    "shapley_mu_share": 0.5365417004699105,
+    "shapley_sigma_share": 0.4634582995300895
+  },
+  "decomp_atom": {
+    "P11_actual_mu_actual_sigma": 87.74576402453688,
+    "P10_actual_mu_zero_sigma": 82.58612780196451,
+    "P01_center_mu_actual_sigma": 75.79111279719292,
+    "P00_center_mu_zero_sigma": 0.0,
+    "marginal_sigma_given_actual_mu": 5.159636222572374,
+    "marginal_mu_given_actual_sigma": 11.954651227343959,
+    "shapley_mu": 47.270389514654234,
+    "shapley_sigma": 40.47537450988265,
+    "shapley_mu_share": 0.5387199033498156,
+    "shapley_sigma_share": 0.46128009665018443
+  },
+  "run_metadata": {
+    "protocol": "clip-decomp-v1",
+    "label": "filter_seed1",
+    "env_type": "filter",
+    "checkpoint": "checkpoints_muscle_actdyn_seed1\\muscle_actdyn_seed1_145001160_steps.zip",
+    "checkpoint_sha256_12": "b09bba74883a",
+    "checkpoint_steps": 145001160,
+    "script_sha256_12": "17c390cb4c70",
+    "action_low": 0.0,
+    "action_high": 1.0,
+    "center_mu": 0.5,
+    "saturation_margin_abs": 0.05,
+    "n_episodes": 30,
+    "reset_seed_base": 0,
+    "max_steps": 1000,
+    "c3d": "02_01.c3d"
+  }
+}
