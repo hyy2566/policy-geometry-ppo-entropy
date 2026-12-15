@@ -1,0 +1,21 @@
+{
+ "label": "checkpoints_muscle_tanhenv_seed0",
+ "checkpoint": "checkpoints_muscle_tanhenv_seed0\\muscle_tanhenv_seed0_final.zip",
+ "checkpoint_sha256_12": "6912af5669c6",
+ "checkpoint_steps": 145022976,
+ "n_episodes": 30,
+ "seed_base": 0,
+ "n_steps": 29586,
+ "component_rate_analytic": 0.038003898496027894,
+ "step_any_rate_analytic": 0.9621972122441349,
+ "component_rate_empirical": 0.037926299601162713,
+ "step_any_rate_empirical": 0.9595078753464477,
+ "sat_closed_loop_check": 70.60319914824579,
+ "sb3_clip_lines": [
+  "clipped_actions = actions",
+  "clipped_actions = self.policy.unscale_action(clipped_actions)",
+  "# Otherwise, clip the actions to avoid out of bound error",
+  "clipped_actions = np.clip(actions, self.action_space.low, self.action_space.high)",
+  "new_obs, rewards, dones, infos = env.step(clipped_actions)"
+ ]
+}

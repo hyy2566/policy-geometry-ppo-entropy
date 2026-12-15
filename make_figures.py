@@ -2,9 +2,7 @@
 """
 make_figures.py
 ===============
-Builds the four data figures from the frozen result files. Nothing is
-hand-transcribed: every number is read from the JSONs and training logs that the
-audits were run on, so a figure cannot silently disagree with the text.
+Build Figures 2–6 from the frozen records in original/.
 
     Figure 2  phenomenon and decomposition        MyoLeg
     Figure 3  mechanism                           MyoLeg, the central figure
@@ -14,7 +12,7 @@ audits were run on, so a figure cannot silently disagree with the text.
 
 Figure 1 is the conceptual schematic drawn in LaTeX and is not produced here.
 
-Inputs, all in the working directory unless overridden:
+Inputs under --datadir (default original/):
 
     fig_traces.json                     from collect_action_traces.py
     clipdecomp_filter_seed{0,1,2}.json
@@ -25,25 +23,6 @@ Inputs, all in the working directory unless overridden:
 
 Each figure is skipped with a message if its inputs are absent, so a partial run
 still produces whatever is available.
-
-Wording constraints enforced in the labels
-------------------------------------------
-* "rapid boundary-to-boundary switching" or "bang-bang-like", never "true
-  bang-bang": the criterion is |y| >= 0.9 and a tanh action never reaches ±1.
-* "stochastic-to-deterministic execution", never "deterministic deployment": no
-  hardware is involved.
-* Figure 3C is labelled as a decomposition at the mature checkpoint, not as an
-  explanation of the whole trajectory. Only the no-entropy net gradient is
-  resolved away from zero; the H(u) and H(a) intervals span it.
-* Under H(u) and under no entropy the entropy mean gradient is the ZERO VECTOR,
-  so cos(g, mu) = 0/0 is UNDEFINED, not zero. The diagnostic JSONs report 0
-  because the norm is clamped away from zero before dividing, which is a display
-  convention. These conditions are therefore drawn as a cross with the label
-  "g = 0 exactly, cosine N/A", never as a bar at zero. Drawing a zero bar would
-  claim orthogonality, whereas the real statement is stronger: there is no
-  direct entropy force on the mean at all.
-* Aggregate trajectories are drawn only where every raw training log covers the
-  range. With the released logs, every condition covers the full horizon.
 
 Usage
 -----
@@ -72,8 +51,8 @@ C_HA = '#009E73'      # executed entropy H(a), green
 C_MOTOR = '#56B4E9'   # motor reference, sky blue
 C_FILTER = '#CC79A7'  # clipped-Gaussian muscle, reddish purple
 C_GREY = '#666666'
-COND = {'latent': (C_HU, 'H(u) latent'), 'none': (C_NONE, 'no entropy'),
-        'executed': (C_HA, 'H(a) executed')}
+COND = {'latent': (C_HU, r'$H(u)$ latent'), 'none': (C_NONE, 'no entropy'),
+        'executed': (C_HA, r'$H(a)$ executed')}
 
 plt.rcParams.update({
     'font.size': 8, 'axes.labelsize': 8, 'axes.titlesize': 8.5,
@@ -88,7 +67,7 @@ MM = 1 / 25.4
 
 
 def panel_label(ax, s, dx=-0.13, dy=1.04):
-    ax.text(dx, dy, s, transform=ax.transAxes, fontsize=10, fontweight='bold',
+    ax.text(dx, dy, s, transform=ax.transAxes, fontsize=9.5, fontweight='normal', fontstyle='italic',
             va='bottom', ha='left')
 
 
@@ -96,7 +75,7 @@ def save(fig, name, args):
     os.makedirs(args.outdir, exist_ok=True)
     for ext in args.format.split(','):
         p = os.path.join(args.outdir, f'{name}.{ext.strip()}')
-        fig.savefig(p)
+        fig.savefig(p, dpi=360 if ext.strip() == 'png' else 300)
         print(f'    wrote {p}')
     plt.close(fig)
 
@@ -137,9 +116,9 @@ def figure2(args):
     T = jload(tr)
     D = [jload(d) for d in dec]
 
-    fig = plt.figure(figsize=(180 * MM, 104 * MM))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.45, 1.0], height_ratios=[1, 1],
-                          wspace=0.46, hspace=0.80)
+    fig = plt.figure(figsize=(184 * MM, 115 * MM))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1.0], height_ratios=[1, 1],
+                          wspace=0.50, hspace=0.86)
 
     # -- A: executed actions as a raster over all dimensions ------------------
     # A line plot of a few dimensions is unreadable here: at ~89% saturation the
@@ -157,23 +136,20 @@ def figure2(args):
                        extent=[0, n, 0, A.shape[1]])
         sat = (np.abs(A) >= 0.9).mean() * 100
         ax.set_ylabel('actuator')
-        ax.set_title(title, loc='left', fontsize=8)
-        # the saturation figure goes inside the raster, so a long title cannot
-        # run into the right-hand column
-        ax.text(0.985, 0.94, f'|$y$| ≥ 0.9 in {sat:.0f}% of entries',
-                transform=ax.transAxes, ha='right', va='top', fontsize=7,
-                bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='none',
-                          alpha=0.85))
+        ax.set_yticks([0, 2, 4, 6, 8, 10, 12, 14] if row == 0 else [0, 20, 40, 60, 80])
+        ax.set_title(title + '\n' + rf'$|y|\geq 0.9$ for {sat:.0f}% of components',
+                     loc='left', fontsize=7.6)
         if row == 1:
             ax.set_xlabel('control step')
         else:
             ax.set_xticklabels([])
             panel_label(ax, 'A', dx=-0.10)
         cb = fig.colorbar(im, ax=ax, pad=0.02, fraction=0.04,
-                          ticks=[-1, -0.9, 0, 0.9, 1])
-        cb.ax.set_yticklabels(['−1', '−0.9', '0', '0.9', '1'], fontsize=6)
+                          ticks=[-1, 0, 1])
+        cb.ax.set_yticklabels(['−1', '0', '1'], fontsize=7)
+        cb.ax.yaxis.set_ticks([-0.9, 0.9], minor=True)
         cb.outline.set_linewidth(0.5)
-        cb.ax.set_title('norm.\n$y$', fontsize=6, pad=3)
+        cb.ax.set_title(r'$y$', fontsize=8, pad=3)
 
     # -- B: four-cell decomposition ------------------------------------------
     ax = fig.add_subplot(gs[0, 1])
@@ -195,15 +171,16 @@ def figure2(args):
     ax.set_xticklabels(['$P_{11}$\nactual', '$P_{10}$\nmean only',
                         '$P_{01}$\nvar. only'])
     ax.set_ylim(0, 108)
-    ax.set_ylabel('near-boundary occupancy (%)')
+    ax.set_ylabel('occupancy (%)', fontsize=7.6)
     ax.axhline(100, color=C_GREY, ls=':', lw=0.7)
     ax.text(2.45, 101, 'ceiling', fontsize=6.5, color=C_GREY, va='bottom', ha='right')
-    ax.set_title(f'Filter at 145M, n = 3 seeds\n'
-                 f'$I$ = {inter:+.0f} pp (ceiling)', loc='left', fontsize=8)
+    ax.set_title(f'Filter at 145M steps, 3 seeds\n'
+                 f'Interaction $I$ = {inter:+.0f} pp', loc='left', fontsize=7.6)
     ax.plot([], [], 'D', ms=4.2, mfc='black', mec='white', mew=0.5,
             label='exact atom mass')
-    ax.legend(loc='lower left', fontsize=6.2, handletextpad=0.3, borderpad=0.3)
-    panel_label(ax, 'B', dx=-0.30)
+    ax.legend(loc='lower center', fontsize=6.7, handletextpad=0.3, borderpad=0.3,
+              frameon=True, edgecolor='none', framealpha=.94, fancybox=False)
+    panel_label(ax, 'B', dx=-0.25)
 
     # -- C: where the policy mean sits ---------------------------------------
     ax = fig.add_subplot(gs[1, 1])
@@ -217,21 +194,20 @@ def figure2(args):
         ax.barh(0, v, left=left, height=0.42, color=col,
                 edgecolor='black', linewidth=0.6)
         ax.text(left + v / 2, 0, f'{lab}\n{v:.0f}%', ha='center', va='center',
-                fontsize=7, color='black' if col == '#F0F0F0' else 'white')
+                fontsize=6.2 if col == '#F0F0F0' else 7, color='black' if col == '#F0F0F0' else 'white')
         left += v
     ax.set_xlim(0, 100)
     ax.set_ylim(-0.55, 0.55)
     ax.set_yticks([])
-    ax.set_xlabel('state-conditioned policy means (%)')
+    ax.set_xlabel('latent mean components (%)')
     p10 = np.mean([d['decomp_near']['P10_actual_mu_zero_sigma'] for d in D])
     # "saturated" would conflate the 0.05-margin statistic with exact atom mass;
     # the fraction of means that actually leave [0,1], and so produce exact
     # clipping, is the lo+hi figure.
-    ax.set_title(f'{lo + hi:.1f}% of means lie outside $[0,1]$ and are exactly\n'
-                 f'clipped; mean-only near-boundary occupancy = {p10:.1f}%',
-                 loc='left', fontsize=8)
+    ax.set_title(f'{lo + hi:.1f}% outside $[0,1]$' + '\n' +
+                 rf'Mean-only occupancy: {p10:.1f}%', loc='left', fontsize=7.6)
     ax.spines['left'].set_visible(False)
-    panel_label(ax, 'C', dx=-0.30)
+    panel_label(ax, 'C', dx=-0.25)
 
     save(fig, 'figure2_phenomenon_decomposition', args)
 
@@ -312,9 +288,9 @@ def figure3(args):
         print('  [skip] Figure 3: need tanh_eval_*_145M*.json')
         return
 
-    fig = plt.figure(figsize=(180 * MM, 168 * MM))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.0], width_ratios=[1.55, 1.0, 1.0],
-                          wspace=0.56, hspace=1.02, bottom=0.13, top=0.95)
+    fig = plt.figure(figsize=(184 * MM, 128 * MM))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.0], width_ratios=[1.28, 1.0, 1.22],
+                          wspace=0.64, hspace=0.53, bottom=0.13, top=0.95)
 
     # -- A1: full trajectory, aggregate only where all logs cover -------------
     ax = fig.add_subplot(gs[0, :2])
@@ -346,14 +322,9 @@ def figure3(args):
                     color=COND[k][0], va='bottom', ha='right', rotation=90)
     ax.axhline(0, color=C_GREY, ls=':', lw=0.7)
     ax.set_xlabel('environment steps (millions)')
-    ax.set_ylabel(r'mean $\log \sigma$')
-    ax.set_title('MyoLeg, tanh action map, matched training', loc='left')
-    fig.text(0.02, 0.505, 'Thick line and shading: three-seed mean and min-max, drawn '
-             'only where all three raw training logs overlap. Thin lines: individual '
-             'seeds.\nOpen circles at 145M: terminal canonical values for all three '
-             'seeds, unaffected by log truncation.',
-             fontsize=6.3, color=C_GREY, va='top')
-    ax.legend(loc='upper left', ncol=3)
+    ax.set_ylabel(r'$\overline{\log\sigma}$')
+    ax.set_title('MyoLeg training trajectories', loc='left', fontsize=8)
+    ax.legend(loc='upper left', ncol=3, handlelength=1.7, columnspacing=1.3)
     panel_label(ax, 'A', dx=-0.075)
 
     # -- A2: late divergence, a separate axis rather than an overlay ----------
@@ -374,9 +345,9 @@ def figure3(args):
             ax.plot(g[sel] / 1e6, mm[sel], color=COND[k][0], lw=1.3)
     ax.set_xlim(90, 146)
     ax.set_xlabel('steps (millions)')
-    ax.set_ylabel(r'mean $\log \sigma$')
-    ax.set_title('Late divergence\nno entropy vs H(a)', loc='left', fontsize=8)
-    panel_label(ax, 'A2', dx=-0.34)
+    ax.set_ylabel(r'$\overline{\log\sigma}$')
+    ax.set_title('Late training\n' + r'No entropy vs. $H(a)$', loc='left', fontsize=8)
+    panel_label(ax, 'A2', dx=-0.29)
 
     # -- B: the four-cell decomposition, the counter-intuitive part ----------
     ax = fig.add_subplot(gs[1, :2])
@@ -410,10 +381,10 @@ def figure3(args):
                         r'$P_{01}$' + '\nvariance only'])
     ax.set_ylabel('near-boundary occupancy (%)')
     ax.set_ylim(0, 80)
-    ax.set_title('Variance minimisation does not produce interior geometry:\n'
-                 r'no entropy has the lowest $P_{01}$ yet a higher $P_{11}$ than H(a)',
-                 loc='left')
-    axi = ax.inset_axes([0.66, 0.50, 0.24, 0.38])
+    ax.set_title('Mean-only, variance-only and total occupancy\n'
+                 r'No entropy has lower $P_{01}$ but higher $P_{11}$ than $H(a)$',
+                 loc='left', fontsize=7.9)
+    axi = ax.inset_axes([0.508, 0.51, 0.174, 0.36])
     for ci, k in enumerate(('none', 'executed')):
         v = cell(k, None)
         axi.bar(ci, v.mean(), width=0.55, color=COND[k][0], alpha=0.78,
@@ -421,7 +392,7 @@ def figure3(args):
         axi.plot([ci] * len(v), v, 'o', ms=2.2, mfc='white', mec='black',
                  mew=0.5, linestyle='none')
     axi.set_xticks([0, 1])
-    axi.set_xticklabels(['none', 'H(a)'], fontsize=6)
+    axi.set_xticklabels(['none', r'$H(a)$'], fontsize=6)
     axi.tick_params(labelsize=6, length=2)
     axi.set_title(r'$P_{01}$ enlarged', fontsize=6.5, pad=2)
     for sp in axi.spines.values():
@@ -454,34 +425,23 @@ def figure3(args):
                         mew=0.6, zorder=3)
         ax.axhline(0, color='black', lw=0.8)
         ax.set_xticks(range(3))
-        ax.set_xticklabels(['H(u)', 'none', 'H(a)'])
-        ax.set_ylabel(r'loss gradient $\partial L_{\mathrm{actor}}/\partial\log\sigma$',
-                      fontsize=7.2)
-        ax.set_title(f'Decomposition at 145M\nseed 0, {nbuf} buffers', loc='left',
-                     fontsize=8)
+        ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
+        ax.set_ylabel(r'$\partial L_{\mathrm{actor}}/\partial\log\sigma$',
+                      fontsize=8)
+        ax.ticklabel_format(axis='y',style='sci',scilimits=(-3,-3),useMathText=True)
+        ax.yaxis.get_offset_text().set_fontsize(6.5)
+        ax.set_title(f'Gradients at 145M steps\nSeed 0, {nbuf} buffers', loc='left',
+                     fontsize=7.8)
         ax.legend(handles=[
             plt.Line2D([], [], marker='s', ls='none', mfc=C_GREY, mec='black',
                        ms=4.0, label='entropy'),
             plt.Line2D([], [], marker='^', ls='none', mfc=C_GREY, mec='black',
                        ms=4.0, label='surrogate'),
             plt.Line2D([], [], marker='o', ls='none', mfc=C_GREY, mec='black',
-                       ms=4.0, label='net')], loc='upper left', fontsize=6.3,
-            handletextpad=0.25, borderpad=0.25)
-        # Mean-gradient mechanism, stated in words rather than as a bar. Under
-        # H(u) and no entropy the entropy mean gradient is the zero vector, so
-        # its cosine with mu is 0/0 and undefined; a bar at zero would wrongly
-        # assert orthogonality.
-        ha_cos = cos_ent['executed'].mean()
-        fig.text(0.02, 0.035,
-                 'Panel C: positive lowers $\\sigma$, negative raises it. Vertical '
-                 'lines are 95% t-CIs over buffers; the buffer is the statistical '
-                 'unit, and these are ten buffers of one\ntrained policy, not ten '
-                 'training seeds. Entropy force on the mean: under H(u) and under no '
-                 'entropy $g_{\\mu,\\mathrm{ent}}\\equiv 0$, so its cosine with '
-                 '$\\mu$ is undefined\nrather than zero; under H(a) the cosine is '
-                 f'$\\approx {ha_cos:+.3f}$ with essentially every component inward.',
-                 fontsize=6.3, color=C_GREY, va='top')
-    panel_label(ax, 'C', dx=-0.34)
+                       ms=4.0, label='net')], loc='upper center', fontsize=6.4,
+            bbox_to_anchor=(0.46,-0.12), ncol=3, handlelength=0.9, columnspacing=0.7,
+            handletextpad=0.2, borderpad=0.15)
+    panel_label(ax, 'C', dx=-0.29)
 
     save(fig, 'figure3_mechanism_myoleg', args)
 
@@ -506,8 +466,8 @@ def figure4(args):
     if not F:
         print('  [skip] Figure 4: need dogeval_*.json')
         return
-    fig = plt.figure(figsize=(180 * MM, 74 * MM))
-    gs = fig.add_gridspec(1, 3, wspace=0.46)
+    fig = plt.figure(figsize=(191 * MM, 73 * MM))
+    gs = fig.add_gridspec(1, 3, wspace=0.47)
 
     # -- A: canonical geometry ----------------------------------------------
     ax = fig.add_subplot(gs[0, 0])
@@ -524,7 +484,7 @@ def figure4(args):
                     mew=0.6, zorder=3, linestyle='none')
     ax.set_xticks(range(3))
     ax.set_xticklabels([r'$P_{11}$', r'$P_{10}$', r'$P_{01}$'])
-    ax.set_ylabel('boundary occupancy (%)')
+    ax.set_ylabel('near-boundary occupancy (%)')
     ax.legend(loc='upper right')
     # the decisive P01 comparison is 0.05% against 0.29%: too small to enlarge
     # honestly, since its weight comes from 9/9 direction agreement rather than
@@ -534,12 +494,11 @@ def figure4(args):
     pe = np.mean([F[('executed', s)]['stochastic']['same_state']['P01']
                   for s in (0, 1, 2) if ('executed', s) in F])
     ax.set_ylim(0, 56)
-    ax.annotate(f'none {pn:.2f}% < H(a) {pe:.2f}%', xy=(2.13, 0.6),
-                xytext=(2.42, 30.0), fontsize=6.2, ha='right', color=C_GREY,
-                arrowprops=dict(arrowstyle='->', lw=0.5, color=C_GREY,
-                                shrinkA=1, shrinkB=2,
-                                connectionstyle='arc3,rad=-0.15'))
-    ax.set_title('Canonical geometry\nn = 3 seeds', loc='left', fontsize=8)
+    ax.annotate(f'none: {pn:.3f}%\n' + rf'$H(a)$: {pe:.3f}%', xy=(2.13, 0.6),
+                xytext=(2.48, 27), fontsize=6.5, ha='right', va='center', color='#323232',
+                arrowprops=dict(arrowstyle='->', lw=0.55, color=C_GREY,
+                                shrinkA=1, shrinkB=2, connectionstyle='arc3,rad=-0.21'))
+    ax.set_title('On-policy occupancy\n3 training seeds', loc='left', fontsize=7.8)
     panel_label(ax, 'A', dx=-0.26, dy=1.02)
 
     # -- B: late-training stability -----------------------------------------
@@ -556,7 +515,7 @@ def figure4(args):
                     ax.plot([t / 1e6 for t in steps],
                             [H[(k, s, t)]['stochastic']['same_state']['P11'] for t in steps],
                             color=COND[k][0], lw=0.5, alpha=0.35)
-        ax.set_xlabel('environment steps (millions)')
+        ax.set_xlabel('steps (millions)')
         ax.set_ylabel(r'$P_{11}$ (%)')
         ax.set_title('Late-training stability\n' + r'$P_{11}$ order held 9/9',
                      loc='left', fontsize=8)
@@ -586,9 +545,9 @@ def figure4(args):
                 # assert orthogonality; the real statement is that there is no
                 # direct entropy force on the mean at all, which is stronger.
                 ax.plot(ci, 0.0, 'x', ms=8, mew=1.6, color=COND[k][0], zorder=4)
-                ax.text(ci, 0.10, r'$g_{\mu,\mathrm{ent}}\equiv 0$' + '\nexactly\n'
-                        'cosine N/A', ha='center', va='bottom', fontsize=6.0,
-                        color=COND[k][0])
+                if ci == 0:
+                    ax.text(0.55, 0.11, r'$g_{\mu,\mathrm{ent}}=0$' + '\ncosine N/A',
+                            ha='center', va='bottom', fontsize=6.5, color='#323232')
             else:
                 ax.bar(ci, v.mean(), width=0.6, color=COND[k][0], alpha=0.78,
                        edgecolor=COND[k][0], linewidth=0.8, zorder=2)
@@ -597,17 +556,15 @@ def figure4(args):
         ax.axhline(0, color='black', lw=0.8)
         ax.set_ylim(-0.08, 1.15)
         ax.set_xticks(range(3))
-        ax.set_xticklabels(['H(u)', 'none', 'H(a)'])
+        ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
         ax.set_ylabel(r'$\cos(\,g_{\mu,\mathrm{ent}},\ \mu\,)$')
-        ax.set_title('Inward force on the mean\n'
-                     'no direct force under H(u) or none', loc='left', fontsize=8)
+        ax.set_title('Entropy-loss alignment\n' + r'Inward descent under $H(a)$',
+                     loc='left', fontsize=7.5)
     else:
         ax.text(0.5, 0.5, 'doggrad_*.json not found', transform=ax.transAxes,
                 ha='center', color=C_GREY)
     panel_label(ax, 'C', dx=-0.26, dy=1.02)
 
-    fig.suptitle('External replication: DMC Dog-Stand, 38-dim action space, '
-                 'independent CleanRL PPO', fontsize=8.5, y=1.10, x=0.0, ha='left')
     save(fig, 'figure4_dog_external_replication', args)
 
 
@@ -616,15 +573,15 @@ C_TANH2 = '#CC79A7'     # reddish purple, post-primary control
 C_L2 = '#E69F00'        # orange, post-primary control
 
 # label, colour, marker, filled, display name. The first three are the
-# pre-specified primary conditions and are drawn filled; the two direct mean
+# pre-registered primary conditions and are drawn filled; the two direct mean
 # regularizers were added after the primary experiment and are drawn hollow.
 # The figure carries no text about how they came to be run.
 OPPLANE = [
-    ('latent',   C_HU,    'o', True,  'H(u)'),
+    ('latent',   C_HU,    'o', True,  r'$H(u)$'),
     ('none',     C_NONE,  'o', True,  'no entropy'),
-    ('executed', C_HA,    'o', True,  'H(a)'),
+    ('executed', C_HA,    'o', True,  r'$H(a)$'),
     ('tanh2',    C_TANH2, 's', False, r'tanh$^2$ penalty'),
-    ('l2',       C_L2,    'D', False, 'pre-tanh L2'),
+    ('l2',       C_L2,    'D', False, r'pre-tanh $\ell_2$'),
 ]
 
 
@@ -663,7 +620,7 @@ def figure5(args):
         print('  [skip] Figure 5: no matching conditions')
         return
 
-    fig, ax = plt.subplots(figsize=(115 * MM, 88 * MM))
+    fig, ax = plt.subplots(figsize=(155 * MM, 94 * MM))
 
     def draw(a, keys, small=False):
         for key, col, mk, filled, name in OPPLANE:
@@ -690,14 +647,17 @@ def figure5(args):
         v = data[key]
         x, y, r = v[:, 0].mean(), v[:, 1].mean(), v[:, 2].mean()
         dx, dy, ha, va = {
-            'latent': (-1.6, -0.045, 'right', 'top'),
-            'none': (-1.6, 0.02, 'right', 'center'),
-            'executed': (1.9, -0.055, 'left', 'top'),
-            'tanh2': (-1.0, 0.055, 'left', 'bottom'),
-            'l2': (1.9, -0.035, 'left', 'top'),
+            'latent': (-2.5, -0.04, 'right', 'top'),
+            'none': (-2.4, -0.02, 'right', 'center'),
+            'executed': (1.7, 0.055, 'left', 'bottom'),
+            'tanh2': (2.6, 0.03, 'left', 'bottom'),
+            'l2': (2.1, -0.04, 'left', 'top'),
         }[key]
-        ax.text(x + dx, y + dy, f'{name}\nR = {r:.0f}', color=col, fontsize=7,
-                ha=ha, va=va, linespacing=1.25)
+        txt_color={'latent':'#A94500','none':'#005C91','executed':'#00714D',
+                   'tanh2':'#923E73','l2':'#935800'}[key]
+        extra = ' (highest in all three seeds)' if key=='executed' else ''
+        ax.text(x + dx, y + dy, f'{name}\n' + rf'$R_{{\mathrm{{stoch}}}}={r:.1f}$' + extra,
+                color=txt_color, fontsize=7.3, ha=ha, va=va, linespacing=1.25)
 
     # The one connector worth drawing: L2 is a mean-matched control for H(a).
     # No line is drawn to tanh2, whose mean geometry is not matched to anything.
@@ -707,26 +667,17 @@ def figure5(args):
         x2, y2 = b[:, 0].mean(), b[:, 1].mean()
         ax.plot([x1, x2], [y1, y2], ls=(0, (2, 2)), lw=0.9, color=C_GREY,
                 zorder=2)
-        ax.annotate(f'similar mean geometry\n$\\Delta\\log\\sigma$ = {abs(y2 - y1):.3f}',
-                    xy=((x1 + x2) / 2, (y1 + y2) / 2), xytext=(8.5, -0.98),
-                    fontsize=6.6, color=C_GREY, ha='left', va='center',
-                    arrowprops=dict(arrowstyle='-', lw=0.5, color=C_GREY,
-                                    connectionstyle='arc3,rad=0.25'))
-
-    if 'executed' in data:
-        v = data['executed']
-        ax.annotate('highest Dog return,\n3/3 matched seeds',
-                    xy=(v[:, 0].mean(), v[:, 1].mean()), xytext=(6.0, -0.40),
-                    fontsize=6.6, color=C_HA, ha='left', va='center',
-                    arrowprops=dict(arrowstyle='->', lw=0.6, color=C_HA,
-                                    shrinkA=1, shrinkB=8))
+        ax.annotate(r'Similar $P_{10}$' + '\n' +
+                    rf'$\Delta\overline{{\log\sigma}}={abs(y2 - y1):.2f}$',
+                    xy=((x1+x2)/2,(y1+y2)/2), xytext=(10.3,-1.08),
+                    fontsize=7.1, color='#323232', ha='left',va='center',
+                    arrowprops=dict(arrowstyle='-',lw=0.65,color='#606060',
+                                    connectionstyle='arc3,rad=0.05'))
 
     ax.set_xlim(-2.2, 42)
     ax.set_ylim(-1.80, 0.10)
-    ax.set_xlabel(r'mean-only near-boundary occupancy $P_{10}$ (%),'
-                  ' canonical, 5% margin')
-    ax.set_ylabel(r'mean $\log\sigma$')
-    ax.set_title('Dog-Stand: learned mean-dispersion operating regimes', loc='left')
+    ax.set_xlabel(r'Mean-only near-boundary occupancy $P_{10}$ (%)')
+    ax.set_ylabel(r'$\overline{\log\sigma}$')
 
     # tanh2, L2 and H(a) are within 2 pp of each other on the main axis
     axi = ax.inset_axes([0.66, 0.08, 0.32, 0.34])
@@ -742,18 +693,14 @@ def figure5(args):
     for sp in axi.spines.values():
         sp.set_linewidth(0.5)
 
-    ax.plot([], [], 'o', ms=6, mfc=C_GREY, mec=C_GREY, label='entropy objective')
-    ax.plot([], [], 'D', ms=6, mfc='white', mec=C_GREY, mew=1.2,
-            label='direct mean regularizer')
-    ax.legend(loc='upper left', fontsize=6.6, handletextpad=0.4)
+    from matplotlib.legend_handler import HandlerTuple
+    c, = ax.plot([], [], 'o', ms=6, mfc=C_GREY, mec=C_GREY)
+    d, = ax.plot([], [], 'D', ms=6, mfc='white', mec=C_GREY, mew=1.2)
+    sq=plt.Line2D([], [], marker='s', ls='none', ms=6, mfc='white',mec=C_GREY,mew=1.2)
+    ax.legend([c,(sq,d)],['entropy conditions','direct mean penalties'],
+              handler_map={tuple:HandlerTuple(ndivide=None,pad=0.45)},
+              loc='upper left', fontsize=6.8,handlelength=2.6,handletextpad=.55)
 
-    fig.text(0.0, -0.055,
-             'Small markers are individual training seeds; large markers show the '
-             'three-seed mean and the bars its sample SD. Labels give canonical\n'
-             'stochastic return. The comparison dissociates mean placement from the '
-             'final variance and performance regime; it does not establish that\n'
-             'retained dispersion causes the return difference.',
-             fontsize=6.3, color=C_GREY, va='top')
     save(fig, 'figure5_dog_operating_plane', args)
 
 
@@ -763,7 +710,7 @@ def figure6(args):
     if not F:
         print('  [skip] Figure 5: need dogeval_*.json')
         return
-    fig = plt.figure(figsize=(180 * MM, 70 * MM))
+    fig = plt.figure(figsize=(190 * MM, 66 * MM))
     gs = fig.add_gridspec(1, 3, wspace=0.52)
 
     def grab(k, exe, field):
@@ -786,11 +733,13 @@ def figure6(args):
                     mew=0.55, zorder=3, linestyle='none')
     ax.set_yscale('log')
     ax.set_xticks(range(3))
-    ax.set_xticklabels(['H(u)', 'none', 'H(a)'])
+    ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
     ax.set_ylabel('opposite-boundary\nflips (Hz)')
     ax.legend(handles=[Patch(facecolor=C_GREY, alpha=0.80, label='stochastic'),
                        Patch(facecolor=C_GREY, alpha=0.35, hatch='///',
-                             label='deterministic')], loc='lower left')
+                             label='deterministic')], loc='upper center',
+              bbox_to_anchor=(.49,-.11),ncol=2,fontsize=6.8,columnspacing=.8,
+              handlelength=1.3,handletextpad=.4,borderpad=.15)
     ax.set_title('Opposite-boundary\nflip rate', loc='left', fontsize=8)
     panel_label(ax, 'A', dx=-0.32, dy=1.02)
 
@@ -803,7 +752,7 @@ def figure6(args):
         ax.plot([ci] * len(v), v, 'o', ms=3.0, mfc='white', mec='black',
                 mew=0.7, zorder=3, linestyle='none')
     ax.set_xticks(range(3))
-    ax.set_xticklabels(['H(u)', 'none', 'H(a)'])
+    ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
     ax.set_ylabel('mean dwell in the\nnear-boundary set (steps)')
     ax.set_title('Near-boundary dwell\n(stochastic rollout)', loc='left', fontsize=8)
     panel_label(ax, 'B', dx=-0.32, dy=1.02)
@@ -817,29 +766,17 @@ def figure6(args):
         ax.plot([ci] * len(v), v, 'o', ms=3.0, mfc='white', mec='black',
                 mew=0.7, zorder=3, linestyle='none')
     ax.set_xticks(range(3))
-    ax.set_xticklabels(['H(u)', 'none', 'H(a)'])
+    ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
     ax.set_ylabel(r'deterministic $\langle |y_{t+1}-y_t| \rangle$')
     ax.set_title('Deterministic action\nvariation', loc='left', fontsize=8)
     panel_label(ax, 'C', dx=-0.32, dy=1.02)
 
-    fig.suptitle('Dog-Stand temporal execution (secondary, exploratory)',
-                 fontsize=8.5, y=1.10, x=0.0, ha='left')
-    fig.text(0.0, -0.10,
-             'A flip is a transition between $y\\geq0.9$ and $y\\leq-0.9$ on '
-             'consecutive control steps; the Dog control period is 0.015 s '
-             '(66.67 Hz). Switching persists\nunder deterministic execution, so it '
-             'is not an artefact of action sampling. Under H(u) the mean '
-             'near-boundary dwell is about 1.9 steps, so this is rapid\n'
-             'boundary-to-boundary switching rather than sustained occupancy. Lower '
-             'variation is consistent with smoother simulated action sequences; '
-             'hardware consequences are untested.',
-             ha='left', fontsize=6.3, color=C_GREY)
     save(fig, 'figure6_dog_temporal_execution', args)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--datadir', default='.')
+    ap.add_argument('--datadir', default='original')
     ap.add_argument('--outdir', default='figures')
     ap.add_argument('--format', default='pdf,png')
     ap.add_argument('--only', default='', help='e.g. 3 or 2,4')

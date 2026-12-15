@@ -1,0 +1,1731 @@
+{
+  "protocol": "tmlr-coefficient-summary-v1",
+  "generated_utc": "2026-10-10T23:51:20.979083+00:00",
+  "status": "complete",
+  "expected_evaluations": 21,
+  "completed_original": 9,
+  "completed_supplement": 12,
+  "missing": [],
+  "groups": [
+    {
+      "group": "none_c0",
+      "mode": "none",
+      "coefficient": 0.0,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -1.3125917744218256,
+          "sample_sd": 0.07099698262445703
+        },
+        "P10": {
+          "n": 3,
+          "mean": 22.245438596491226,
+          "sample_sd": 1.264906696340206
+        },
+        "P11": {
+          "n": 3,
+          "mean": 23.641784249933423,
+          "sample_sd": 1.4688137174133011
+        },
+        "P01": {
+          "n": 3,
+          "mean": 0.04600244742566869,
+          "sample_sd": 0.054863514904617695
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 464.11267257982735,
+          "sample_sd": 73.48827645181352
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 470.2261798559286,
+          "sample_sd": 82.51822505571303
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 0.9636695465397968,
+          "sample_sd": 0.028379744302618828
+        }
+      }
+    },
+    {
+      "group": "latent_c0.0003",
+      "mode": "latent",
+      "coefficient": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -0.9405805431306362,
+          "sample_sd": 0.15881160077909284
+        },
+        "P10": {
+          "n": 3,
+          "mean": 26.91953216374269,
+          "sample_sd": 3.4796561640640244
+        },
+        "P11": {
+          "n": 3,
+          "mean": 29.71742772962995,
+          "sample_sd": 3.661408110992477
+        },
+        "P01": {
+          "n": 3,
+          "mean": 0.7567463968351995,
+          "sample_sd": 0.14682597369010433
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 460.23487785291536,
+          "sample_sd": 63.93625732141407
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 466.46379561601753,
+          "sample_sd": 61.60587894878161
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 1.066486214185794,
+          "sample_sd": 0.08406944861936026
+        }
+      }
+    },
+    {
+      "group": "executed_c0.0003",
+      "mode": "executed",
+      "coefficient": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -1.1895206638595515,
+          "sample_sd": 0.08712948508080737
+        },
+        "P10": {
+          "n": 3,
+          "mean": 10.80111111111111,
+          "sample_sd": 0.9347314762525339
+        },
+        "P11": {
+          "n": 3,
+          "mean": 13.236593558953327,
+          "sample_sd": 1.174447873675543
+        },
+        "P01": {
+          "n": 3,
+          "mean": 0.05339340731750576,
+          "sample_sd": 0.034534150757222305
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 498.9139873316403,
+          "sample_sd": 64.77647962878078
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 526.0689704992554,
+          "sample_sd": 36.80436786564892
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 0.7306733798614201,
+          "sample_sd": 0.017631010609196838
+        }
+      }
+    },
+    {
+      "group": "latent_c0.001",
+      "mode": "latent",
+      "coefficient": 0.001,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -0.1642451929827139,
+          "sample_sd": 0.11324118409160328
+        },
+        "P10": {
+          "n": 3,
+          "mean": 36.9916081871345,
+          "sample_sd": 1.4624441686942002
+        },
+        "P11": {
+          "n": 3,
+          "mean": 45.5701860217383,
+          "sample_sd": 1.714810056885733
+        },
+        "P01": {
+          "n": 3,
+          "mean": 17.736587230316307,
+          "sample_sd": 2.126676841748344
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 470.49684097620764,
+          "sample_sd": 47.21162368319828
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 496.301744262709,
+          "sample_sd": 59.32971687713007
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 1.3021504892151359,
+          "sample_sd": 0.043116276407574615
+        }
+      }
+    },
+    {
+      "group": "executed_c0.001",
+      "mode": "executed",
+      "coefficient": 0.001,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -0.918092094492494,
+          "sample_sd": 0.0862833647473407
+        },
+        "P10": {
+          "n": 3,
+          "mean": 1.913947368421053,
+          "sample_sd": 0.6645796742518896
+        },
+        "P11": {
+          "n": 3,
+          "mean": 5.264905598500376,
+          "sample_sd": 1.4585709619115215
+        },
+        "P01": {
+          "n": 3,
+          "mean": 0.29466958477320304,
+          "sample_sd": 0.12403662069044051
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 594.354919073249,
+          "sample_sd": 34.012362505077995
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 643.2212724553087,
+          "sample_sd": 58.42455332542223
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 0.48865154450163073,
+          "sample_sd": 0.029825318418986786
+        }
+      }
+    },
+    {
+      "group": "latent_c0.003",
+      "mode": "latent",
+      "coefficient": 0.003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": 1.5576037045633584,
+          "sample_sd": 0.04918630504217328
+        },
+        "P10": {
+          "n": 3,
+          "mean": 59.1096783625731,
+          "sample_sd": 1.7801047511319585
+        },
+        "P11": {
+          "n": 3,
+          "mean": 83.10693606298129,
+          "sample_sd": 0.15558713273576702
+        },
+        "P01": {
+          "n": 3,
+          "mean": 76.49852878391576,
+          "sample_sd": 0.7958552355503554
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 309.45717791642005,
+          "sample_sd": 39.90979447244582
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 387.4472807126534,
+          "sample_sd": 29.803179567593013
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 2.197632900950987,
+          "sample_sd": 0.08745068810151586
+        }
+      }
+    },
+    {
+      "group": "executed_c0.003",
+      "mode": "executed",
+      "coefficient": 0.003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -0.6475613802148584,
+          "sample_sd": 0.01010478164354659
+        },
+        "P10": {
+          "n": 3,
+          "mean": 0.08175438596491227,
+          "sample_sd": 0.032748446637299415
+        },
+        "P11": {
+          "n": 3,
+          "mean": 3.2029089588926625,
+          "sample_sd": 0.2278056441706727
+        },
+        "P01": {
+          "n": 3,
+          "mean": 1.2383465501684516,
+          "sample_sd": 0.10563573432471247
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 545.7749535035932,
+          "sample_sd": 17.461974706669846
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 555.0752334805977,
+          "sample_sd": 12.403184808072101
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 0.30757256158086066,
+          "sample_sd": 0.003989472603835921
+        }
+      }
+    }
+  ],
+  "paired_differences": [
+    {
+      "comparison": "executed_c0.0003_minus_latent_c0.0003",
+      "left_group": "executed_c0.0003",
+      "right_group": "latent_c0.0003",
+      "coefficient": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": -0.1993857955462055,
+            "P10": -13.130087719298245,
+            "P11": -13.80357057087142,
+            "P01": -0.731719771602612,
+            "R_stoch": -42.07149814936457,
+            "R_det": -25.999655739006243,
+            "mean_abs_mu": -0.2673075239287047
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": -0.04108310902589252,
+            "P10": -14.037105263157892,
+            "P11": -13.578919236209412,
+            "P01": -0.509550588225388,
+            "R_stoch": -16.221351013658193,
+            "R_det": 46.657516654177584,
+            "mean_abs_mu": -0.28773186324013145
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": -0.5063514576146476,
+            "P10": -21.188070175438597,
+            "P11": -22.06001270494903,
+            "P01": -0.8687886087250812,
+            "R_stoch": 174.33017759919778,
+            "R_det": 158.15766373454238,
+            "mean_abs_mu": -0.45239911580428527
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -0.24894012072891522,
+          "sample_sd": 0.23655946907249797
+        },
+        "P10": {
+          "n": 3,
+          "mean": -16.11842105263158,
+          "sample_sd": 4.413805260486781
+        },
+        "P11": {
+          "n": 3,
+          "mean": -16.480834170676623,
+          "sample_sd": 4.833015817634563
+        },
+        "P01": {
+          "n": 3,
+          "mean": -0.7033529895176938,
+          "sample_sd": 0.18129118728588114
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 38.679109478725,
+          "sample_sd": 118.18615290465831
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 59.60517488323791,
+          "sample_sd": 92.75888620036939
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": -0.3358128343243738,
+          "sample_sd": 0.10148181699724307
+        }
+      }
+    },
+    {
+      "comparison": "latent_c0.0003_minus_none_c0",
+      "left_group": "latent_c0.0003",
+      "right_group": "none_c0",
+      "coefficient": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": 0.23893219271772792,
+            "P10": 1.0265789473684208,
+            "P11": 2.4412501516414835,
+            "P01": 0.6726108826102112,
+            "R_stoch": 72.0838053343848,
+            "R_det": 59.474764720251414,
+            "mean_abs_mu": 0.018690107538092304
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": 0.3356738112082607,
+            "P10": 4.205087719298245,
+            "P11": 5.340492901704824,
+            "P01": 0.5843966648488754,
+            "R_stoch": -82.40037426228179,
+            "R_det": -94.74062572862152,
+            "mean_abs_mu": 0.08711079489993301
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": 0.54142768994758,
+            "P10": 8.79061403508772,
+            "P11": 10.445187385743267,
+            "P01": 0.8752243007695059,
+            "R_stoch": -1.316815252839035,
+            "R_det": 23.978708288636938,
+            "mean_abs_mu": 0.20264910049996643
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": 0.3720112312911895,
+          "sample_sd": 0.15448685230399473
+        },
+        "P10": {
+          "n": 3,
+          "mean": 4.674093567251462,
+          "sample_sd": 3.9032083053425226
+        },
+        "P11": {
+          "n": 3,
+          "mean": 6.075643479696525,
+          "sample_sd": 4.052294114585142
+        },
+        "P01": {
+          "n": 3,
+          "mean": 0.7107439494095308,
+          "sample_sd": 0.14911665413841851
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": -3.8777947269120054,
+          "sample_sd": 77.27392443970832
+        },
+        "R_det": {
+          "n": 3,
+          "mean": -3.762384239911057,
+          "sample_sd": 80.76368505604903
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 0.10281666764599724,
+          "sample_sd": 0.09297974834297729
+        }
+      }
+    },
+    {
+      "comparison": "executed_c0.0003_minus_none_c0",
+      "left_group": "executed_c0.0003",
+      "right_group": "none_c0",
+      "coefficient": 0.0003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": 0.03954639717152242,
+            "P10": -12.103508771929825,
+            "P11": -11.362320419229937,
+            "P01": -0.05910888899240086,
+            "R_stoch": 30.012307185020234,
+            "R_det": 33.47510898124517,
+            "mean_abs_mu": -0.2486174163906124
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": 0.29459070218236816,
+            "P10": -9.832017543859648,
+            "P11": -8.238426334504588,
+            "P01": 0.07484607662348744,
+            "R_stoch": -98.62172527593998,
+            "R_det": -48.08310907444394,
+            "mean_abs_mu": -0.20062106834019844
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": 0.03507623233293233,
+            "P10": -12.397456140350878,
+            "P11": -11.614825319205766,
+            "P01": 0.006435692044424643,
+            "R_stoch": 173.01336234635875,
+            "R_det": 182.13637202317932,
+            "mean_abs_mu": -0.24975001530431884
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": 0.12307111056227431,
+          "sample_sd": 0.14855713825179814
+        },
+        "P10": {
+          "n": 3,
+          "mean": -11.444327485380116,
+          "sample_sd": 1.4040152329995281
+        },
+        "P11": {
+          "n": 3,
+          "mean": -10.405190690980097,
+          "sample_sd": 1.8807154259742473
+        },
+        "P01": {
+          "n": 3,
+          "mean": 0.007390959891837074,
+          "sample_sd": 0.06698259181148247
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 34.801314751813,
+          "sample_sd": 135.88085277918879
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 55.84279064332685,
+          "sample_sd": 116.72826245779939
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": -0.23299616667837655,
+          "sample_sd": 0.028043376033920386
+        }
+      }
+    },
+    {
+      "comparison": "executed_c0.001_minus_latent_c0.001",
+      "left_group": "executed_c0.001",
+      "right_group": "latent_c0.001",
+      "coefficient": 0.001,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": -0.6813945843544054,
+            "P10": -35.61701754385965,
+            "P11": -39.776081749237036,
+            "P01": -15.354215239188822,
+            "R_stoch": 39.66184338037351,
+            "R_det": 46.181375637398105,
+            "mean_abs_mu": -0.8294755709650059
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": -0.960546620067601,
+            "P10": -36.86877192982457,
+            "P11": -43.42504530157822,
+            "P01": -19.73149612858765,
+            "R_stoch": 130.1711242011229,
+            "R_det": 122.5198397581596,
+            "mean_abs_mu": -0.8767886869110602
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": -0.6195995001073339,
+            "P10": -32.747192982456134,
+            "P11": -37.71471421889852,
+            "P01": -17.240041568852835,
+            "R_stoch": 201.74126670962772,
+            "R_det": 272.0573691822414,
+            "mean_abs_mu": -0.7342325762644494
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -0.7538469015097801,
+          "sample_sd": 0.18165417239410567
+        },
+        "P10": {
+          "n": 3,
+          "mean": -35.077660818713454,
+          "sample_sd": 2.1130623541599522
+        },
+        "P11": {
+          "n": 3,
+          "mean": -40.305280423237924,
+          "sample_sd": 2.8917137990952195
+        },
+        "P01": {
+          "n": 3,
+          "mean": -17.441917645543104,
+          "sample_sd": 2.195612092089343
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 123.85807809704137,
+          "sample_sd": 81.22392369259252
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 146.9195281925997,
+          "sample_sd": 114.89777940300168
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": -0.8134989447135051,
+          "sample_sd": 0.07260854364644212
+        }
+      }
+    },
+    {
+      "comparison": "latent_c0.001_minus_none_c0",
+      "left_group": "latent_c0.001",
+      "right_group": "none_c0",
+      "coefficient": 0.001,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": 0.9979002831356698,
+            "P10": 13.672368421052635,
+            "P11": 19.36137632180397,
+            "P01": 15.540913359027767,
+            "R_stoch": 67.52036305394734,
+            "R_det": 83.83929731549074,
+            "mean_abs_mu": 0.314297869671456
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": 1.3528723884128817,
+            "P10": 17.273070175438605,
+            "P11": 25.300681363446273,
+            "P01": 19.88689584122578,
+            "R_stoch": -76.15676180081425,
+            "R_det": -57.39201351427687,
+            "mean_abs_mu": 0.4052969462523286
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": 1.0942670727687838,
+            "P10": 13.293070175438594,
+            "P11": 21.123147630164397,
+            "P01": 17.643945148418364,
+            "R_stoch": 27.788903936007728,
+            "R_det": 51.77940941912749,
+            "mean_abs_mu": 0.2958480121022329
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": 1.1483465814391118,
+          "sample_sd": 0.18356128084307993
+        },
+        "P10": {
+          "n": 3,
+          "mean": 14.746169590643278,
+          "sample_sd": 2.1965624766577196
+        },
+        "P11": {
+          "n": 3,
+          "mean": 21.92840177180488,
+          "sample_sd": 3.0504363243462866
+        },
+        "P01": {
+          "n": 3,
+          "mean": 17.69058478289064,
+          "sample_sd": 2.1733665994306572
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 6.384168396380271,
+          "sample_sd": 74.19165100787103
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 26.075564406780455,
+          "sample_sd": 74.0411137543708
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 0.3384809426753392,
+          "sample_sd": 0.05859507711046512
+        }
+      }
+    },
+    {
+      "comparison": "executed_c0.001_minus_none_c0",
+      "left_group": "executed_c0.001",
+      "right_group": "none_c0",
+      "coefficient": 0.001,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": 0.31650569878126444,
+            "P10": -21.944649122807018,
+            "P11": -20.41470542743307,
+            "P01": 0.18669811983894694,
+            "R_stoch": 107.18220643432085,
+            "R_det": 130.02067295288884,
+            "mean_abs_mu": -0.5151777012935499
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": 0.39232576834528066,
+            "P10": -19.595701754385964,
+            "P11": -18.124363938131953,
+            "P01": 0.1553997126381282,
+            "R_stoch": 54.01436240030864,
+            "R_det": 65.12782624388274,
+            "mean_abs_mu": -0.47149174065873156
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": 0.47466757266145,
+            "P10": -19.45412280701754,
+            "P11": -16.59156658873412,
+            "P01": 0.4039035795655279,
+            "R_stoch": 229.53017064563545,
+            "R_det": 323.8367786013689,
+            "mean_abs_mu": -0.4383845641622165
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": 0.3944996799293317,
+          "sample_sd": 0.07910334383579738
+        },
+        "P10": {
+          "n": 3,
+          "mean": -20.331491228070174,
+          "sample_sd": 1.3988280611277222
+        },
+        "P11": {
+          "n": 3,
+          "mean": -18.37687865143305,
+          "sample_sd": 1.9240375270033683
+        },
+        "P01": {
+          "n": 3,
+          "mean": 0.24866713734753434,
+          "sample_sd": 0.1353464529188054
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 130.24224649342165,
+          "sample_sd": 90.0015212185221
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 172.99509259938017,
+          "sample_sd": 134.60193559322082
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": -0.47501800203816597,
+          "sample_sd": 0.03851781882590202
+        }
+      }
+    },
+    {
+      "comparison": "executed_c0.003_minus_latent_c0.003",
+      "left_group": "executed_c0.003",
+      "right_group": "latent_c0.003",
+      "coefficient": 0.003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": -2.2189058912427804,
+            "P10": -60.789385964912285,
+            "P11": -80.20792396366818,
+            "P01": -74.70608743341832,
+            "R_stoch": 280.11240210338997,
+            "R_det": 164.75733331339984,
+            "mean_abs_mu": -1.9631063632920325
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": -2.2401893413380574,
+            "P10": -57.20736842105263,
+            "P11": -79.48088635484206,
+            "P01": -76.03506382867354,
+            "R_stoch": 250.96515697550473,
+            "R_det": 204.16049919786497,
+            "mean_abs_mu": -1.787574708941288
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": -2.156400021753813,
+            "P10": -59.08701754385965,
+            "P11": -80.02327099375567,
+            "P01": -75.03939543915008,
+            "R_stoch": 177.8757676826247,
+            "R_det": 133.9660257925679,
+            "mean_abs_mu": -1.9194999458770587
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": -2.205165084778217,
+          "sample_sd": 0.043551921206992666
+        },
+        "P10": {
+          "n": 3,
+          "mean": -59.027923976608186,
+          "sample_sd": 1.7917397853476014
+        },
+        "P11": {
+          "n": 3,
+          "mean": -79.90402710408864,
+          "sample_sd": 0.3779024346032916
+        },
+        "P01": {
+          "n": 3,
+          "mean": -75.26018223374732,
+          "sample_sd": 0.6914511344178871
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 236.31777558717314,
+          "sample_sd": 52.66869744518781
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 167.62795276794424,
+          "sample_sd": 35.18517253334628
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": -1.8900603393701263,
+          "sample_sd": 0.09139397268550907
+        }
+      }
+    },
+    {
+      "comparison": "latent_c0.003_minus_none_c0",
+      "left_group": "latent_c0.003",
+      "right_group": "none_c0",
+      "coefficient": 0.003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": 2.811505876089397,
+            "P10": 37.276403508771935,
+            "P11": 58.079385411258315,
+            "P01": 75.76591154586316,
+            "R_stoch": -166.30318129083344,
+            "R_det": -71.52101863128246,
+            "mean_abs_mu": 1.274588672512002
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": 2.9927719564814312,
+            "P10": 36.24166666666667,
+            "P11": 60.696354547947664,
+            "P01": 77.3804559579749,
+            "R_stoch": -255.72536791851718,
+            "R_det": -198.13585127181977,
+            "mean_abs_mu": 1.1628250214978504
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": 2.806308604384723,
+            "P10": 37.074649122807024,
+            "P11": 59.61971547993763,
+            "P01": 76.2112115056322,
+            "R_stoch": -41.937934780871274,
+            "R_det": 21.32017247327684,
+            "mean_abs_mu": 1.2644763692237186
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": 2.870195478985184,
+          "sample_sd": 0.10618614568216558
+        },
+        "P10": {
+          "n": 3,
+          "mean": 36.86423976608187,
+          "sample_sd": 0.5485199687801836
+        },
+        "P11": {
+          "n": 3,
+          "mean": 59.46515181304787,
+          "sample_sd": 1.315313388868963
+        },
+        "P01": {
+          "n": 3,
+          "mean": 76.4525263364901,
+          "sample_sd": 0.8338843147369354
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": -154.6554946634073,
+          "sample_sd": 107.36860851628792
+        },
+        "R_det": {
+          "n": 3,
+          "mean": -82.77889914327513,
+          "sample_sd": 110.16029908600844
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": 1.2339633544111903,
+          "sample_sd": 0.06181473510996746
+        }
+      }
+    },
+    {
+      "comparison": "executed_c0.003_minus_none_c0",
+      "left_group": "executed_c0.003",
+      "right_group": "none_c0",
+      "coefficient": 0.003,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "metrics": {
+            "log_std_mean": 0.592599984846617,
+            "P10": -23.512982456140353,
+            "P11": -22.128538552409854,
+            "P01": 1.0598241124448482,
+            "R_stoch": 113.80922081255653,
+            "R_det": 93.23631468211738,
+            "mean_abs_mu": -0.6885176907800306
+          }
+        },
+        {
+          "seed": 1,
+          "metrics": {
+            "log_std_mean": 0.7525826151433743,
+            "P10": -20.965701754385965,
+            "P11": -18.784531806894393,
+            "P01": 1.345392129301373,
+            "R_stoch": -4.760210943012453,
+            "R_det": 6.024647926045191,
+            "mean_abs_mu": -0.6247496874434375
+          }
+        },
+        {
+          "seed": 2,
+          "metrics": {
+            "log_std_mean": 0.6499085826309103,
+            "P10": -22.01236842105263,
+            "P11": -20.403555513818038,
+            "P01": 1.1718160664821273,
+            "R_stoch": 135.93783290175344,
+            "R_det": 155.28619826584475,
+            "mean_abs_mu": -0.6550235766533401
+          }
+        }
+      ],
+      "metrics": {
+        "log_std_mean": {
+          "n": 3,
+          "mean": 0.6650303942069672,
+          "sample_sd": 0.08105622979249379
+        },
+        "P10": {
+          "n": 3,
+          "mean": -22.163684210526316,
+          "sample_sd": 1.2803640476405982
+        },
+        "P11": {
+          "n": 3,
+          "mean": -20.438875291040763,
+          "sample_sd": 1.6722831379615486
+        },
+        "P01": {
+          "n": 3,
+          "mean": 1.1923441027427828,
+          "sample_sd": 0.14388649438839354
+        },
+        "R_stoch": {
+          "n": 3,
+          "mean": 81.66228092376583,
+          "sample_sd": 75.6574794293073
+        },
+        "R_det": {
+          "n": 3,
+          "mean": 84.84905362466911,
+          "sample_sd": 74.98341292242219
+        },
+        "mean_abs_mu": {
+          "n": 3,
+          "mean": -0.6560969849589361,
+          "sample_sd": 0.03189755032015511
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "mode": "latent",
+      "coefficient": 0.001,
+      "seed": 0,
+      "origin": "original",
+      "group": "latent_c0.001",
+      "metrics": {
+        "log_std_mean": -0.2505990789565993,
+        "R_stoch": 519.4613900761299,
+        "R_det": 556.7625974412606,
+        "mean_abs_mu": 1.3077283301558762,
+        "P10": 37.23692982456141,
+        "P11": 44.53770829855828,
+        "P01": 15.6502662222939
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_latent_s0.json",
+        "evaluation_sha256": "7550981e2f23592785b9b94926ce0b7618a191a06d3c2abadb251fce60f06a5f",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_latent_c0.001_s0_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "7d3d74359400",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "7d3d74359400ed08ae68006dd5256628f4015081adbad6ab3bfeae7486e1ef01"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.001,
+      "seed": 1,
+      "origin": "original",
+      "group": "latent_c0.001",
+      "metrics": {
+        "log_std_mean": -0.036034018315963055,
+        "R_stoch": 466.770098445082,
+        "R_det": 493.97076622374755,
+        "mean_abs_mu": 1.3422063940925744,
+        "P10": 38.31587719298246,
+        "P11": 47.54966301997908,
+        "P01": 19.9014441628865
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_latent_s1.json",
+        "evaluation_sha256": "995038effe6d99f0245c49d96af25cc97551fa6e50d530dad5ccf53e48659d54",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_latent_c0.001_s1_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "8d8998e6b371",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "8d8998e6b371f17084b65f163dfdbb490a0201e0e882446e78505095bfd33411"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.001,
+      "seed": 2,
+      "origin": "original",
+      "group": "latent_c0.001",
+      "metrics": {
+        "log_std_mean": -0.20610248167557935,
+        "R_stoch": 425.259034407411,
+        "R_det": 438.17186912311894,
+        "mean_abs_mu": 1.256516743396957,
+        "P10": 35.422017543859646,
+        "P11": 44.623186746677554,
+        "P01": 17.658051305768517
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_latent_s2.json",
+        "evaluation_sha256": "b9ecfe3f2b66ccd2f05db48bc6f505846bc6adad022d98bf09896012cf1e5628",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_latent_c0.001_s2_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "4d0adbac6f52",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "4d0adbac6f52dc3f16b620768d922bd8a2ebced6afcc139578bf8f16419f38a8"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.001,
+      "seed": 0,
+      "origin": "original",
+      "group": "executed_c0.001",
+      "metrics": {
+        "log_std_mean": -0.9319936633110046,
+        "R_stoch": 559.1232334565034,
+        "R_det": 602.9439730786587,
+        "mean_abs_mu": 0.47825275919087024,
+        "P10": 1.6199122807017545,
+        "P11": 4.76162654932124,
+        "P01": 0.29605098310508005
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_executed_s0.json",
+        "evaluation_sha256": "5f22b105a0c694fd2b350101e3a9e18f21da971d3c45a230750af75d367e3db7",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_executed_c0.001_s0_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "dc59af1cbc04",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "dc59af1cbc043b94b22842dfd5e6731e4b01bbdd57e64557c0cd8e5f5535fb24"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.001,
+      "seed": 1,
+      "origin": "original",
+      "group": "executed_c0.001",
+      "metrics": {
+        "log_std_mean": -0.9965806383835641,
+        "R_stoch": 596.9412226462049,
+        "R_det": 616.4906059819072,
+        "mean_abs_mu": 0.4654177071815142,
+        "P10": 1.4471052631578951,
+        "P11": 4.124617718400852,
+        "P01": 0.16994803429884722
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_executed_s1.json",
+        "evaluation_sha256": "1fe232cfbffb50e49da3c221fc252e327acd57fb2a7f82b372e37123a1a67a7e",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_executed_c0.001_s1_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "1403034fee03",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "1403034fee035986929644ebc19ac95814b24931df08bbbe0862e3e42f62b2ba"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.001,
+      "seed": 2,
+      "origin": "original",
+      "group": "executed_c0.001",
+      "metrics": {
+        "log_std_mean": -0.8257019817829132,
+        "R_stoch": 627.0003011170387,
+        "R_det": 710.2292383053604,
+        "mean_abs_mu": 0.5222841671325077,
+        "P10": 2.6748245614035095,
+        "P11": 6.908472527779035,
+        "P01": 0.4180097369156819
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_executed_s2.json",
+        "evaluation_sha256": "ebaf1394d6eacac7a1b9c7abbf02de676e48776e96a705603d7201f218f4f597",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_executed_c0.001_s2_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "da61995ec254",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "da61995ec254a357fd86568d0e1267d620dcbdbd5d8b0cb8fe69d7dae882ff23"
+      }
+    },
+    {
+      "mode": "none",
+      "coefficient": 0.0,
+      "seed": 0,
+      "origin": "original",
+      "group": "none_c0",
+      "metrics": {
+        "log_std_mean": -1.248499362092269,
+        "R_stoch": 451.94102702218254,
+        "R_det": 472.92330012576986,
+        "mean_abs_mu": 0.9934304604844202,
+        "P10": 23.564561403508772,
+        "P11": 25.17633197675431,
+        "P01": 0.10935286326613311
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_none_s0.json",
+        "evaluation_sha256": "d0591bb7576848b854d19b86d3b5b11599a276abf757d641e500364bf8e569fe",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_none_c0_s0_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "d7fb78796ecb",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "d7fb78796ecb880bb5eeecd47d97c800fa34d34cf93e562933b6e5cbcb298d07"
+      }
+    },
+    {
+      "mode": "none",
+      "coefficient": 0.0,
+      "seed": 1,
+      "origin": "original",
+      "group": "none_c0",
+      "metrics": {
+        "log_std_mean": -1.3889064067288448,
+        "R_stoch": 542.9268602458963,
+        "R_det": 551.3627797380244,
+        "mean_abs_mu": 0.9369094478402458,
+        "P10": 21.042807017543858,
+        "P11": 22.248981656532806,
+        "P01": 0.014548321660719012
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_none_s1.json",
+        "evaluation_sha256": "799630eb13262fbbd24d07de807821023587b0ecca2635a171cfad6bbc187e3e",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_none_c0_s1_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "b0b7aefba786",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "b0b7aefba786e838123be1c0d8bf0fa8c57f7811a836b39d0df33ececf25bc5e"
+      }
+    },
+    {
+      "mode": "none",
+      "coefficient": 0.0,
+      "seed": 2,
+      "origin": "original",
+      "group": "none_c0",
+      "metrics": {
+        "log_std_mean": -1.3003695544443632,
+        "R_stoch": 397.47013047140325,
+        "R_det": 386.39245970399145,
+        "mean_abs_mu": 0.9606687312947242,
+        "P10": 22.128947368421052,
+        "P11": 23.500039116513157,
+        "P01": 0.01410615735015395
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\dogeval_none_s2.json",
+        "evaluation_sha256": "aff3094a35baa5477b30f9bbf954dd10b0a90959bc15d26a8e3dbdce34880d95",
+        "checkpoint_path": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_none_c0_s2_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "cf52ad05aee7",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "cf52ad05aee740cfac91b255f43789458605d888fce92072a2bce0bfffd6715f"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.0003,
+      "seed": 0,
+      "origin": "supplement",
+      "group": "latent_c0.0003",
+      "metrics": {
+        "log_std_mean": -1.0095671693745412,
+        "R_stoch": 524.0248323565673,
+        "R_det": 532.3980648460213,
+        "mean_abs_mu": 1.0121205680225125,
+        "P10": 24.591140350877193,
+        "P11": 27.617582128395792,
+        "P01": 0.7819637458763443
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_latent_c0.0003_s0_3000320.json",
+        "evaluation_sha256": "65e5260c9e8932cca989bc982a0a0536a05b345bf7337514234e6e0ff9aaca2e",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient_retry_20261010_02\\dog_latent_c0.0003_s0_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "39e96a4c23f5",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "39e96a4c23f5b4286d3ae88861af96127c3c01d349bd3cc8eb6ab6233bb03bd9"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.0003,
+      "seed": 1,
+      "origin": "supplement",
+      "group": "latent_c0.0003",
+      "metrics": {
+        "log_std_mean": -1.0532325955205841,
+        "R_stoch": 460.52648598361446,
+        "R_det": 456.6221540094029,
+        "mean_abs_mu": 1.0240202427401788,
+        "P10": 25.247894736842103,
+        "P11": 27.58947455823763,
+        "P01": 0.5989449865095945
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_latent_c0.0003_s1_3000320.json",
+        "evaluation_sha256": "8a02441d6061c965912a23a2cb8c1a6d9e987688372c033023577bfcb8b367a0",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.0003_s1_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "c9b9f59cc4cd",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "c9b9f59cc4cdaa8bbe9e0236403740781811559456dbce56c7e7207732e9b561"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.0003,
+      "seed": 2,
+      "origin": "supplement",
+      "group": "latent_c0.0003",
+      "metrics": {
+        "log_std_mean": -0.7589418644967832,
+        "R_stoch": 396.1533152185642,
+        "R_det": 410.3711679926284,
+        "mean_abs_mu": 1.1633178317946906,
+        "P10": 30.919561403508773,
+        "P11": 33.945226502256425,
+        "P01": 0.8893304581196598
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_latent_c0.0003_s2_3000320.json",
+        "evaluation_sha256": "c7276f655cea2d27098c49e86e17f18d4283bbeae7f9d3a3fe43b78ade3de290",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.0003_s2_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "af17b9f21923",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "af17b9f219236ac4550a9ec8e8196b7994ae929bdcce9976c4e48b89b7fbcb22"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.0003,
+      "seed": 0,
+      "origin": "supplement",
+      "group": "executed_c0.0003",
+      "metrics": {
+        "log_std_mean": -1.2089529649207467,
+        "R_stoch": 481.9533342072028,
+        "R_det": 506.398409107015,
+        "mean_abs_mu": 0.7448130440938078,
+        "P10": 11.461052631578948,
+        "P11": 13.814011557524372,
+        "P01": 0.05024397427373225
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_executed_c0.0003_s0_3000320.json",
+        "evaluation_sha256": "85cd7ac4e3436f81f685fe92dd5cf5681398497d4a9db67454865b7cda81880c",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient_retry_20261010_01\\dog_executed_c0.0003_s0_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "dcde23227805",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "dcde2322780571eda06c8607535134de6f3a45e79d43501171f4531a1e5fc3e7"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.0003,
+      "seed": 1,
+      "origin": "supplement",
+      "group": "executed_c0.0003",
+      "metrics": {
+        "log_std_mean": -1.0943157045464766,
+        "R_stoch": 444.30513496995627,
+        "R_det": 503.2796706635805,
+        "mean_abs_mu": 0.7362883795000473,
+        "P10": 11.21078947368421,
+        "P11": 14.010555322028218,
+        "P01": 0.08939439828420645
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_executed_c0.0003_s1_3000320.json",
+        "evaluation_sha256": "bc3ece76d062bd101de366a6a6263d21017b5be6218be8428ad223d6c906e2b6",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.0003_s1_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "bf06b3eabf94",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "bf06b3eabf94dec38278789147d35a838b7ae261f19b2dafaf52cf4807277181"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.0003,
+      "seed": 2,
+      "origin": "supplement",
+      "group": "executed_c0.0003",
+      "metrics": {
+        "log_std_mean": -1.2652933221114309,
+        "R_stoch": 570.483492817762,
+        "R_det": 568.5288317271708,
+        "mean_abs_mu": 0.7109187159904053,
+        "P10": 9.731491228070174,
+        "P11": 11.885213797307392,
+        "P01": 0.020541849394578593
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_executed_c0.0003_s2_3000320.json",
+        "evaluation_sha256": "a2d70bf3f48fe7073109933d3528ef8d9979c37608de259f95c442ae7f324cac",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.0003_s2_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "88e59c182f04",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "88e59c182f04959078ba3bc1e511c708990f0cee32ab2a8cc8e1f9831a2b1c6e"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.003,
+      "seed": 0,
+      "origin": "supplement",
+      "group": "latent_c0.003",
+      "metrics": {
+        "log_std_mean": 1.563006513997128,
+        "R_stoch": 285.6378457313491,
+        "R_det": 401.4022814944874,
+        "mean_abs_mu": 2.268019132996422,
+        "P10": 60.840964912280704,
+        "P11": 83.25571738801263,
+        "P01": 75.8752644091293
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_latent_c0.003_s0_3000320.json",
+        "evaluation_sha256": "e07b002d3d5eb39122ecc0e590d3ff666f4de22bd9a53e81b24aa1bfb07118c4",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.003_s0_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "0bf7f4af636e",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "0bf7f4af636eb11ef9b76a2ce878afb37efb7e55565c63a2f8424bfd24cc2175"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.003,
+      "seed": 1,
+      "origin": "supplement",
+      "group": "latent_c0.003",
+      "metrics": {
+        "log_std_mean": 1.6038655497525867,
+        "R_stoch": 287.20149232737907,
+        "R_det": 353.22692846620464,
+        "mean_abs_mu": 2.099734469338096,
+        "P10": 57.284473684210525,
+        "P11": 82.94533620448047,
+        "P01": 77.39500427963563
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_latent_c0.003_s1_3000320.json",
+        "evaluation_sha256": "e6c67241574afb958bbf9b5f91c9c1502401d75c530912fbab4e69a6dba656c4",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.003_s1_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "848d87406172",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "848d87406172da5851545216aeb5890414148051f4e91b02518ae9ad680da494"
+      }
+    },
+    {
+      "mode": "latent",
+      "coefficient": 0.003,
+      "seed": 2,
+      "origin": "supplement",
+      "group": "latent_c0.003",
+      "metrics": {
+        "log_std_mean": 1.5059390499403602,
+        "R_stoch": 355.532195690532,
+        "R_det": 407.7126321772683,
+        "mean_abs_mu": 2.225145100518443,
+        "P10": 59.203596491228076,
+        "P11": 83.11975459645079,
+        "P01": 76.22531766298236
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_latent_c0.003_s2_3000320.json",
+        "evaluation_sha256": "4c222e6a0a9c5b420050337845365f0d410497b6129796347a682c919e92b144",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.003_s2_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "81b971f161a4",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "81b971f161a416ffdc5785ddda3c82c9eacdf6d8fa4e0f5e7a883cfb6fae3aac"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.003,
+      "seed": 0,
+      "origin": "supplement",
+      "group": "executed_c0.003",
+      "metrics": {
+        "log_std_mean": -0.6558993772456521,
+        "R_stoch": 565.7502478347391,
+        "R_det": 566.1596148078872,
+        "mean_abs_mu": 0.3049127697043897,
+        "P10": 0.05157894736842105,
+        "P11": 3.0477934243444538,
+        "P01": 1.1691769757109813
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_executed_c0.003_s0_3000320.json",
+        "evaluation_sha256": "a061fed920e66981b8d9085d68fe8da1510b92081c2e3e90599d0d10bbaaeca5",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.003_s0_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "9b1e8598f0e9",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "9b1e8598f0e953e233074c4466c971cc7d515980adb2f6a30d7df88d9569eea1"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.003,
+      "seed": 1,
+      "origin": "supplement",
+      "group": "executed_c0.003",
+      "metrics": {
+        "log_std_mean": -0.6363237915854705,
+        "R_stoch": 538.1666493028838,
+        "R_det": 557.3874276640696,
+        "mean_abs_mu": 0.31215976039680826,
+        "P10": 0.07710526315789473,
+        "P11": 3.464449849638412,
+        "P01": 1.359940450962092
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_executed_c0.003_s1_3000320.json",
+        "evaluation_sha256": "2c963d517c9cceb9d4cdd90f4c8bc0282617a29338ee5c64590b7e007403dc37",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.003_s1_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "4f54f456a8c9",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "4f54f456a8c971e1bce60500fee469f1840462bd7be43a4649ba2900dc4e69ef"
+      }
+    },
+    {
+      "mode": "executed",
+      "coefficient": 0.003,
+      "seed": 2,
+      "origin": "supplement",
+      "group": "executed_c0.003",
+      "metrics": {
+        "log_std_mean": -0.6504609718134529,
+        "R_stoch": 533.4079633731567,
+        "R_det": 541.6786579698362,
+        "mean_abs_mu": 0.30564515464138403,
+        "P10": 0.11657894736842103,
+        "P11": 3.096483602695121,
+        "P01": 1.1859222238322813
+      },
+      "provenance": {
+        "evaluation_path": "<PROJECT_ROOT>\\rebuttal_20261009\\results\\sweep\\dogeval_dog_executed_c0.003_s2_3000320.json",
+        "evaluation_sha256": "4f2eff35f7cbce6fe773a9aa17e20428b664b1b9df9ece2a29878a2fbdb66f32",
+        "checkpoint_path": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.003_s2_3000320_final.pt",
+        "reported_checkpoint_sha256_12": "e06bcb9c36a3",
+        "reported_evaluator_sha256_12": "d76de28055ba",
+        "checkpoint_file_present": true,
+        "entropy_samples_in_eval": null,
+        "note": "K=4 is checked by the training manager; legacy evaluation JSON does not record K.",
+        "checkpoint_sha256": "e06bcb9c36a3603b51109bc4ccd363501faf4d7e8c8fa347c4800c92b3ed2d12"
+      }
+    }
+  ],
+  "statistical_unit": "independent training seed; three planned seeds per group",
+  "uncertainty": "sample SD (ddof=1) across training seeds, not SEM or confidence intervals",
+  "comparison_note": "Paired differences use matching training-seed IDs; no p-values or population inference.",
+  "baseline_note": "Original c=0.001 and no-entropy results are reused. No-entropy references are not new replicates.",
+  "scope": "Dog-Stand at the tested coefficients, K=4, fixed 3,000,320-step horizon.",
+  "publication_gate": {
+    "enforced": true,
+    "marker_directory": "<PROJECT_ROOT>\\rebuttal_20261009\\status\\sweep",
+    "rule": "Production supplement JSON is read only after the training manager atomically publishes status=complete following evaluation validation. Uncommitted files are pending even when present; completed invalid records fail."
+  },
+  "summary_script": {
+    "path": "<PROJECT_ROOT>\\rebuttal_20261009\\summarize_sweep.py",
+    "sha256": "6156ddc9de18b6fa741a3703ce602e0e5e55fede5a123d4afdda9045ebec5f6c"
+  }
+}

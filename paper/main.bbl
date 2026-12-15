@@ -1,0 +1,316 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anderson \& Pandy(2001)Anderson and Pandy]{anderson2001dynamic}
+Frank~C. Anderson and Marcus~G. Pandy.
+\newblock Dynamic optimization of human walking.
+\newblock \emph{Journal of Biomechanical Engineering}, 123\penalty0
+  (5):\penalty0 381--390, 2001.
+\newblock \doi{10.1115/1.1392310}.
+
+\bibitem[Andrychowicz et~al.(2021)Andrychowicz, Raichuk, Sta{\'n}czyk, Orsini,
+  Girgin, Marinier, Hussenot, Geist, Pietquin, Michalski, Gelly, and
+  Bachem]{andrychowicz2021what}
+Marcin Andrychowicz, Anton Raichuk, Piotr Sta{\'n}czyk, Manu Orsini, Sertan
+  Girgin, Rapha{\"e}l Marinier, Leonard Hussenot, Matthieu Geist, Olivier
+  Pietquin, Marcin Michalski, Sylvain Gelly, and Olivier Bachem.
+\newblock What matters for on-policy deep actor-critic methods? a large-scale
+  study.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[Caggiano et~al.(2022)Caggiano, Wang, Durandau, Sartori, and
+  Kumar]{caggiano2022myosuite}
+Vittorio Caggiano, Huawei Wang, Guillaume Durandau, Massimo Sartori, and Vikash
+  Kumar.
+\newblock Myosuite: A contact-rich simulation suite for musculoskeletal motor
+  control.
+\newblock In \emph{Proceedings of the 4th Annual Learning for Dynamics and
+  Control Conference}, volume 168 of \emph{Proceedings of Machine Learning
+  Research}, pp.\  492--507, 2022.
+
+\bibitem[{Carnegie Mellon University Graphics Lab}(n.d.)]{cmumocap}
+{Carnegie Mellon University Graphics Lab}.
+\newblock {CMU Graphics Lab Motion Capture Database}.
+\newblock \url{https://mocap.cs.cmu.edu/}, n.d.
+\newblock Subject 2, trial 1 used as \texttt{02\_01.c3d}; accessed Aug. 17,
+  2026.
+
+\bibitem[Chiappa et~al.(2023)Chiappa, Marin~Vargas, Huang, and
+  Mathis]{chiappa2023lattice}
+Alberto~Silvio Chiappa, Alessandro Marin~Vargas, Ann Huang, and Alexander
+  Mathis.
+\newblock Latent exploration for reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+
+\bibitem[Chou et~al.(2017)Chou, Maturana, and Scherer]{chou2017beta}
+Po-Wei Chou, Daniel Maturana, and Sebastian Scherer.
+\newblock Improving stochastic policy gradients in continuous control with deep
+  reinforcement learning using the {Beta} distribution.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research}, pp.\
+   834--843, 2017.
+
+\bibitem[Eberhard et~al.(2023)Eberhard, Hollenstein, Pinneri, and
+  Martius]{eberhard2023pink}
+Onno Eberhard, Jakob Hollenstein, Cristina Pinneri, and Georg Martius.
+\newblock Pink noise is all you need: Colored noise exploration in deep
+  reinforcement learning.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Eisenach et~al.(2019)Eisenach, Yang, Liu, and
+  Liu]{eisenach2019marginal}
+Carson Eisenach, Haichuan Yang, Ji~Liu, and Han Liu.
+\newblock Marginal policy gradients: A unified family of estimators for bounded
+  action spaces with applications.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Engstrom et~al.(2020)Engstrom, Ilyas, Santurkar, Tsipras, Janoos,
+  Rudolph, and Madry]{engstrom2020implementation}
+Logan Engstrom, Andrew Ilyas, Shibani Santurkar, Dimitris Tsipras, Firdaus
+  Janoos, Larry Rudolph, and Aleksander Madry.
+\newblock Implementation matters in deep policy gradients: A case study on
+  {PPO} and {TRPO}.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Freeman et~al.(2021)Freeman, Frey, Raichuk, Girgin, Mordatch, and
+  Bachem]{freeman2021brax}
+C.~Daniel Freeman, Erik Frey, Anton Raichuk, Sertan Girgin, Igor Mordatch, and
+  Olivier Bachem.
+\newblock Brax -- a differentiable physics engine for large scale rigid body
+  simulation.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2021.
+\newblock arXiv:2106.13281.
+
+\bibitem[Fujita \& Maeda(2018)Fujita and Maeda]{fujita2018clipped}
+Yasuhiro Fujita and Shin-ichi Maeda.
+\newblock Clipped action policy gradient.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research}, pp.\
+   1597--1606, 2018.
+
+\bibitem[Haarnoja et~al.(2017)Haarnoja, Tang, Abbeel, and
+  Levine]{haarnoja2017softq}
+Tuomas Haarnoja, Haoran Tang, Pieter Abbeel, and Sergey Levine.
+\newblock Reinforcement learning with deep energy-based policies.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research}, pp.\
+   1352--1361, 2017.
+
+\bibitem[Haarnoja et~al.(2018)Haarnoja, Zhou, Abbeel, and
+  Levine]{haarnoja2018sac}
+Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, and Sergey Levine.
+\newblock Soft actor-critic: Off-policy maximum entropy deep reinforcement
+  learning with a stochastic actor.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research}, pp.\
+   1861--1870, 2018.
+
+\bibitem[Huang et~al.(2022)Huang, Dossa, Ye, Braga, Chakraborty, Mehta, and
+  Ara{\'u}jo]{huang2022cleanrl}
+Shengyi Huang, Rousslan Fernand~Julien Dossa, Chang Ye, Jeff Braga, Dipam
+  Chakraborty, Kinal Mehta, and Jo{\~a}o G.~M. Ara{\'u}jo.
+\newblock Cleanrl: High-quality single-file implementations of deep
+  reinforcement learning algorithms.
+\newblock \emph{Journal of Machine Learning Research}, 23\penalty0
+  (274):\penalty0 1--18, 2022.
+
+\bibitem[Kang et~al.(2025)Kang, Liao, Xu, and Xu]{kang2025era}
+Zilin Kang, Chonghua Liao, Tingqiang Xu, and Huazhe Xu.
+\newblock Entropy regularizing activation: Boosting continuous control, large
+  language models, and image classification with activation as entropy
+  constraints.
+\newblock \emph{arXiv preprint arXiv:2510.08549}, 2025.
+
+\bibitem[Kidzi{\'n}ski et~al.(2018)Kidzi{\'n}ski, Mohanty, Ong, Huang, Zhou,
+  Pechenko, et~al.]{kidzinski2018learning}
+{\L}ukasz Kidzi{\'n}ski, Sharada~Prasanna Mohanty, Carmichael~F. Ong, Zhewei
+  Huang, Shuchang Zhou, Anton Pechenko, et~al.
+\newblock Learning to run challenge solutions: Adapting reinforcement learning
+  methods for neuromusculoskeletal environments.
+\newblock In \emph{The NIPS '17 Competition: Building Intelligent Systems},
+  pp.\  121--153. Springer, 2018.
+\newblock \doi{10.1007/978-3-319-94042-7_7}.
+
+\bibitem[Kingma \& Ba(2015)Kingma and Ba]{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock {Adam}: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations}, 2015.
+
+\bibitem[Lee et~al.(2025)Lee, Kim, Lee, and Zhang]{lee2025truncated}
+Ganghun Lee, Minji Kim, Minsu Lee, and Byoung-Tak Zhang.
+\newblock Truncated gaussian policy for debiased continuous control.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~39, pp.\  18071--18081, 2025.
+\newblock \doi{10.1609/aaai.v39i17.33988}.
+
+\bibitem[Lee et~al.(2019)Lee, Park, Lee, and Lee]{lee2019scalable}
+Seunghwan Lee, Moonseok Park, Kyoungmin Lee, and Jehee Lee.
+\newblock Scalable muscle-actuated human simulation and control.
+\newblock \emph{ACM Transactions on Graphics}, 38\penalty0 (4):\penalty0
+  73:1--73:13, 2019.
+\newblock \doi{10.1145/3306346.3322972}.
+
+\bibitem[Lin(2025)]{lin2025gac}
+Zhihao Lin.
+\newblock Beyond distributions: Geometric action control for continuous
+  reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2511.08234}, 2025.
+
+\bibitem[Mnih et~al.(2016)Mnih, Badia, Mirza, Graves, Lillicrap, Harley,
+  Silver, and Kavukcuoglu]{mnih2016a3c}
+Volodymyr Mnih, Adri{\`a}~Puigdom{\`e}nech Badia, Mehdi Mirza, Alex Graves,
+  Timothy~P. Lillicrap, Tim Harley, David Silver, and Koray Kavukcuoglu.
+\newblock Asynchronous methods for deep reinforcement learning.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning}, volume~48 of \emph{Proceedings of Machine Learning Research}, pp.\
+   1928--1937, 2016.
+
+\bibitem[Mysore et~al.(2021)Mysore, Mabsout, Mancuso, and
+  Saenko]{mysore2021caps}
+Siddharth Mysore, Bassel Mabsout, Renato Mancuso, and Kate Saenko.
+\newblock Regularizing action policies for smooth control with reinforcement
+  learning.
+\newblock In \emph{IEEE International Conference on Robotics and Automation},
+  pp.\  1810--1816, 2021.
+\newblock \doi{10.1109/ICRA48506.2021.9561138}.
+
+\bibitem[Petrazzini \& Antonelo(2021)Petrazzini and
+  Antonelo]{petrazzini2021beta}
+Irving G.~B. Petrazzini and Eric~A. Antonelo.
+\newblock Proximal policy optimization with continuous bounded action space via
+  the {Beta} distribution.
+\newblock In \emph{2021 IEEE Symposium Series on Computational Intelligence},
+  pp.\  1--8, 2021.
+\newblock \doi{10.1109/SSCI50451.2021.9660123}.
+
+\bibitem[Raffin et~al.(2021)Raffin, Hill, Gleave, Kanervisto, Ernestus, and
+  Dormann]{raffin2021sb3}
+Antonin Raffin, Ashley Hill, Adam Gleave, Anssi Kanervisto, Maximilian
+  Ernestus, and Noah Dormann.
+\newblock Stable-baselines3: Reliable reinforcement learning implementations.
+\newblock \emph{Journal of Machine Learning Research}, 22\penalty0
+  (268):\penalty0 1--8, 2021.
+
+\bibitem[Raffin et~al.(2022)Raffin, Kober, and Stulp]{raffin2022gsde}
+Antonin Raffin, Jens Kober, and Freek Stulp.
+\newblock Smooth exploration for robotic reinforcement learning.
+\newblock In \emph{Proceedings of the 5th Conference on Robot Learning}, volume
+  164 of \emph{Proceedings of Machine Learning Research}, pp.\  1634--1644,
+  2022.
+
+\bibitem[Schulman et~al.(2016)Schulman, Moritz, Levine, Jordan, and
+  Abbeel]{schulman2016gae}
+John Schulman, Philipp Moritz, Sergey Levine, Michael~I. Jordan, and Pieter
+  Abbeel.
+\newblock High-dimensional continuous control using generalized advantage
+  estimation.
+\newblock In \emph{International Conference on Learning Representations}, 2016.
+
+\bibitem[Schulman et~al.(2017)Schulman, Wolski, Dhariwal, Radford, and
+  Klimov]{schulman2017ppo}
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem[Schumacher et~al.(2023)Schumacher, Haeufle, B{\"u}chler, Schmitt, and
+  Martius]{schumacher2022deprl}
+Pierre Schumacher, Daniel F.~B. Haeufle, Dieter B{\"u}chler, Syn Schmitt, and
+  Georg Martius.
+\newblock Dep-rl: Embodied exploration for reinforcement learning in
+  overactuated and musculoskeletal systems.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Seyde et~al.(2021)Seyde, Gilitschenski, Schwarting, Stellato,
+  Riedmiller, Wulfmeier, and Rus]{seyde2021bangbang}
+Tim Seyde, Igor Gilitschenski, Wilko Schwarting, Bartolomeo Stellato, Martin
+  Riedmiller, Markus Wulfmeier, and Daniela Rus.
+\newblock Is bang-bang control all you need? solving continuous control with
+  bernoulli policies.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, pp.\  27209--27221, 2021.
+
+\bibitem[Tai et~al.(2023)Tai, Towers, and Tower]{shimmy2023}
+Jun~Jet Tai, Mark Towers, and Elliot Tower.
+\newblock Shimmy: {Gymnasium} and {PettingZoo} wrappers for commonly used
+  environments.
+\newblock \url{https://github.com/Farama-Foundation/Shimmy}, 2023.
+
+\bibitem[Todorov et~al.(2012)Todorov, Erez, and Tassa]{todorov2012mujoco}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock Mujoco: A physics engine for model-based control.
+\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
+  Systems}, pp.\  5026--5033, 2012.
+\newblock \doi{10.1109/IROS.2012.6386109}.
+
+\bibitem[Towers et~al.(2024)Towers, Kwiatkowski, Terry, Balis, De~Cola, Deleu,
+  Goul{\~a}o, Kallinteris, Krimmel, KG, Perez-Vicente, Pierr{\'e}, Schulhoff,
+  Tai, Tan, and Younis]{towers2024gymnasium}
+Mark Towers, Ariel Kwiatkowski, Jordan Terry, John~U. Balis, Gianluca De~Cola,
+  Tristan Deleu, Manuel Goul{\~a}o, Andreas Kallinteris, Markus Krimmel, Arjun
+  KG, Rodrigo Perez-Vicente, Andrea Pierr{\'e}, Sander Schulhoff, Jun~Jet Tai,
+  Hannah Tan, and Omar~G. Younis.
+\newblock Gymnasium: A standard interface for reinforcement learning
+  environments.
+\newblock \emph{arXiv preprint arXiv:2407.17032}, 2024.
+
+\bibitem[Tunyasuvunakool et~al.(2020)Tunyasuvunakool, Muldal, Doron, Liu,
+  Bohez, Merel, Erez, Lillicrap, Heess, and Tassa]{tassa2020dmcontrol}
+Saran Tunyasuvunakool, Alistair Muldal, Yotam Doron, Siqi Liu, Steven Bohez,
+  Josh Merel, Tom Erez, Timothy Lillicrap, Nicolas Heess, and Yuval Tassa.
+\newblock dm\_control: Software and tasks for continuous control.
+\newblock \emph{Software Impacts}, 6:\penalty0 100022, 2020.
+\newblock \doi{10.1016/j.simpa.2020.100022}.
+
+\bibitem[van~den Bogert(2025)]{vandenbogert2025}
+Antonie~J. van~den Bogert.
+\newblock Strange effects of activation dynamics on musculoskeletal trajectory
+  optimization.
+\newblock \emph{bioRxiv}, 2025.
+\newblock \doi{10.1101/2025.01.30.635759}.
+\newblock Preprint; not peer reviewed.
+
+\bibitem[Wang et~al.(2025)Wang, Tan, Hodossy, Lyu, Schumacher, Heald, Biegun,
+  Hromadka, Sahani, Park, Shin, Park, Koo, Zuo, Ma, Sui, Hansen, Tao, Gao, Su,
+  Song, Gionfrida, Sartori, Durandau, Kumar, and
+  Caggiano]{caggiano2024myochallenge}
+Cheryl Wang, Chun~Kwang Tan, Balint Hodossy, Eric Lyu, Pierre Schumacher, James
+  Heald, Kai Biegun, Samo Hromadka, Maneesh Sahani, Gunwoo Park, Beomsoo Shin,
+  Jonghyun Park, Seungbum Koo, Chenhui Zuo, Chengtian Ma, Yanan Sui, Nicklas
+  Hansen, Stone Tao, Yuan Gao, Hao Su, Seungmoon Song, Letizia Gionfrida,
+  Massimo Sartori, Guillaume Durandau, Vikash Kumar, and Vittorio Caggiano.
+\newblock {MyoChallenge} 2024: A new benchmark for physiological dexterity and
+  agility in bionic humans.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, 2025.
+\newblock Datasets and Benchmarks Track.
+
+\bibitem[Williams \& Peng(1991)Williams and Peng]{williams1991entropy}
+Ronald~J. Williams and Jing Peng.
+\newblock Function optimization using connectionist reinforcement learning
+  algorithms.
+\newblock \emph{Connection Science}, 3\penalty0 (3):\penalty0 241--268, 1991.
+\newblock \doi{10.1080/09540099108946587}.
+
+\bibitem[Zhou et~al.(2026)Zhou, Zhong, Zhu, Han, and L{\"u}]{zhou2026gaussian}
+Ruikai Zhou, Taihong Zhong, Wenbo Zhu, Shuai Han, and Shuai L{\"u}.
+\newblock Influence of gaussian distribution on performance metrics in
+  continuous reinforcement learning.
+\newblock \emph{Information Processing \& Management}, 63\penalty0
+  (2):\penalty0 104428, 2026.
+\newblock \doi{10.1016/j.ipm.2025.104428}.
+
+\bibitem[Ziebart et~al.(2008)Ziebart, Maas, Bagnell, and
+  Dey]{ziebart2008maxent}
+Brian~D. Ziebart, Andrew~L. Maas, J.~Andrew Bagnell, and Anind~K. Dey.
+\newblock Maximum entropy inverse reinforcement learning.
+\newblock In \emph{Proceedings of the 23rd AAAI Conference on Artificial
+  Intelligence}, pp.\  1433--1438, 2008.
+
+\end{thebibliography}

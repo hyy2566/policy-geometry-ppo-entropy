@@ -1,0 +1,62 @@
+{
+  "DogStand_sweep.zip": {
+    "bytes": 5546764,
+    "count": 12,
+    "members": {
+      "rebuttal_20261009/runs/coefficient/dog_executed_c0.0003_s1_3000320_final.pt": "bf06b3eabf94dec38278789147d35a838b7ae261f19b2dafaf52cf4807277181",
+      "rebuttal_20261009/runs/coefficient/dog_executed_c0.0003_s2_3000320_final.pt": "88e59c182f04959078ba3bc1e511c708990f0cee32ab2a8cc8e1f9831a2b1c6e",
+      "rebuttal_20261009/runs/coefficient/dog_executed_c0.003_s0_3000320_final.pt": "9b1e8598f0e953e233074c4466c971cc7d515980adb2f6a30d7df88d9569eea1",
+      "rebuttal_20261009/runs/coefficient/dog_executed_c0.003_s1_3000320_final.pt": "4f54f456a8c971e1bce60500fee469f1840462bd7be43a4649ba2900dc4e69ef",
+      "rebuttal_20261009/runs/coefficient/dog_executed_c0.003_s2_3000320_final.pt": "e06bcb9c36a3603b51109bc4ccd363501faf4d7e8c8fa347c4800c92b3ed2d12",
+      "rebuttal_20261009/runs/coefficient/dog_latent_c0.0003_s1_3000320_final.pt": "c9b9f59cc4cdaa8bbe9e0236403740781811559456dbce56c7e7207732e9b561",
+      "rebuttal_20261009/runs/coefficient/dog_latent_c0.0003_s2_3000320_final.pt": "af17b9f219236ac4550a9ec8e8196b7994ae929bdcce9976c4e48b89b7fbcb22",
+      "rebuttal_20261009/runs/coefficient/dog_latent_c0.003_s0_3000320_final.pt": "0bf7f4af636eb11ef9b76a2ce878afb37efb7e55565c63a2f8424bfd24cc2175",
+      "rebuttal_20261009/runs/coefficient/dog_latent_c0.003_s1_3000320_final.pt": "848d87406172da5851545216aeb5890414148051f4e91b02518ae9ad680da494",
+      "rebuttal_20261009/runs/coefficient/dog_latent_c0.003_s2_3000320_final.pt": "81b971f161a416ffdc5785ddda3c82c9eacdf6d8fa4e0f5e7a883cfb6fae3aac",
+      "rebuttal_20261009/runs/coefficient_retry_20261010_01/dog_executed_c0.0003_s0_3000320_final.pt": "dcde2322780571eda06c8607535134de6f3a45e79d43501171f4531a1e5fc3e7",
+      "rebuttal_20261009/runs/coefficient_retry_20261010_02/dog_latent_c0.0003_s0_3000320_final.pt": "39e96a4c23f5b4286d3ae88861af96127c3c01d349bd3cc8eb6ab6233bb03bd9"
+    },
+    "sha256": "8b178a8964129670cef9715dd633f0447b89767683ce5974dd7843d1f2d40520"
+  },
+  "MyoLeg_controls.zip": {
+    "bytes": 106121585,
+    "count": 18,
+    "members": {
+      "checkpoints_motor_seed1/ppo_78000000_steps.zip": "cf4626a42c226039a36b8fc1cbba8bc04e1224df96205705eefa9556ced7bf27",
+      "checkpoints_motor_seed2/ppo_78000000_steps.zip": "bee60bf59cf7b6ad08f22b7d8f228275af1ff97af631e2d3536566554083196e",
+      "checkpoints_muscle_actdyn_seed1/muscle_actdyn_seed1_145001160_steps.zip": "b09bba74883a50461c5bb6b8affa81c54e55fc11aa18f7e9f30de5987f330bc2",
+      "checkpoints_muscle_actdyn_seed2/muscle_actdyn_seed2_145001160_steps.zip": "aa85e8e478089738299f3e8f18399f31261fce6c5fd60ef90dfd3583fcf226e5",
+      "checkpoints_muscle_beta_seed0/muscle_beta_seed0_145001160_steps.zip": "04dcb1a6625237ad6830359047d3c7ade2838574c46a7d4899d2138c546aec70",
+      "checkpoints_muscle_beta_seed1/muscle_beta_seed1_145001160_steps.zip": "71f5756a8930197525ed6e34c1cdaacc17abcd12e36d09a95fe307b428429b04",
+      "checkpoints_muscle_beta_seed2/muscle_beta_seed2_145001160_steps.zip": "a407dacf5cd4ef0d283fbc53506f052a1cea336da81fff45852ed8c45613cbb2",
+      "checkpoints_muscle_ppo/muscle_ppo_145000000_steps.zip": "52df445a05cebca7c4f12e0f0818be5dde95de6859dc186b865589e3be60c327",
+      "checkpoints_muscle_ppo_actdyn/muscle_actdyn_145001172_steps.zip": "4332f68cf9e1a1b9818f5ce55c20c96036c34efbda0693059c461778383e513e",
+      "checkpoints_muscle_ppo_seed1/muscle_ppo_seed1_145001172_steps.zip": "2d8b748f59fd183260bdacc736730d351ce9be599a0056aab2eb26a52da41804",
+      "checkpoints_muscle_ppo_seed2/muscle_ppo_seed2_145001172_steps.zip": "eabbe48d2395526f8f8c83ecc0ec0a4c0ecda353aa6c6829730ca785d2a67e95",
+      "checkpoints_muscle_symtau25_seed0/muscle_symtau25_seed0_145001172_steps.zip": "8e84401fca82a07ecdcb8c003f69abdde7daeeeb1a2e9a3d7256426a8abfa275",
+      "checkpoints_muscle_symtau25_seed0/muscle_symtau25_seed0_best.zip": "0db3bf0b9d7a8df0c43faf0fd7b6a6997aa32e56f067915970e8ccc5f5005acb",
+      "checkpoints_muscle_symtau25_seed1/muscle_symtau25_seed1_145001172_steps.zip": "ef1cf836ecd43835e318ea172b6536d7313b68d1891c3d1fb72cedbbdfe50735",
+      "checkpoints_muscle_symtau25_seed1/muscle_symtau25_seed1_best.zip": "92221e2ab10171546b68cde9caaa814c1ed9f48b118413b7deba35ba63a46450",
+      "checkpoints_muscle_symtau25_seed2/muscle_symtau25_seed2_145001172_steps.zip": "9b76db175c2082f144307870782ff184ac51d5f777cb625d183a40fa4e2e4ad3",
+      "checkpoints_muscle_symtau25_seed2/muscle_symtau25_seed2_best.zip": "0ac4ac9ab52fb93bfcbd3d9fe4816ce541c41517d7c7e1db25bae167d5c957f3",
+      "checkpoints_ppo/ppo_78000000_steps.zip": "aa94085ad3058012b5574a434829bbec93f0ac11b2192e31a1c1c51e1f4b3cc3"
+    },
+    "sha256": "de13ca2c3053aae6600bc3833c1e18156923019cb10b8628b81a4f90984620f7"
+  },
+  "MyoLeg_entropy.zip": {
+    "bytes": 49581455,
+    "count": 9,
+    "members": {
+      "checkpoints_muscle_tanhHa_seed0_cont/muscle_tanhHa_seed0_final.zip": "26112b6bd58c95d3a9952bae187d750ce9bd0097dd7dc728964f8035915d7d51",
+      "checkpoints_muscle_tanhHa_seed1/muscle_tanhHa_seed1_final.zip": "234223c58ce6b9917e8798f467074623a7a0d7eb0109acf2c78f2a2caf218a42",
+      "checkpoints_muscle_tanhHa_seed2/muscle_tanhHa_seed2_final.zip": "8a94309b35a631638b5e052df87188974b211edeff710141f65860831f4fa6cd",
+      "checkpoints_muscle_tanhenv_seed0/muscle_tanhenv_seed0_final.zip": "6912af5669c6a5a9f801b8921a4b7a5146805da157934e470d49f6fdfd530fa0",
+      "checkpoints_muscle_tanhenv_seed1/muscle_tanhenv_seed1_final.zip": "246abbb9996647e5a78d37ff04389f2c4d5e566f360baf700fb7723fb6ccb876",
+      "checkpoints_muscle_tanhenv_seed2/muscle_tanhenv_seed2_final.zip": "684ee30f6d052955cfab3cd24ce0da983babb1228a4ed3578a73389c6cdb0876",
+      "checkpoints_tanh_noent_seed0_cont/muscle_tanhenv_seed0_final.zip": "a46bc123303e1a7e93122e8b5d764076394efdf0a42c0a8e228f477f994a4d97",
+      "checkpoints_tanh_noent_seed1/muscle_tanhenv_seed1_final.zip": "8939584d7f09389bcab4f53f4826a3abceb1481068a7438eac02fe4cb8df5757",
+      "checkpoints_tanh_noent_seed2/muscle_tanhenv_seed2_final.zip": "93db528b530d20a6a24d3950551b6aba31baaeaf93097812bbe58e0c60687f5a"
+    },
+    "sha256": "cc6ad4fbffc82c96624b9b8879a0395f20b29b45f87289b3f28fa45f42b8a797"
+  }
+}

@@ -1,0 +1,1236 @@
+{
+  "schema": "tmlr11675-anonymous-revision-supplement-v1",
+  "submission": 11675,
+  "created_utc": "2026-10-11T09:32:34.432384+00:00",
+  "scope": "Tables 4/5/11, Figure 7, and selected original presentation corrections only",
+  "anonymization": {
+    "numeric_values_preserved": true,
+    "npz_numeric_arrays_bitwise_preserved": true,
+    "placeholders": [
+      "<PROJECT_ROOT>",
+      "<ENV_ROOT>",
+      "<USER_ROOT>"
+    ],
+    "original_hashes_are_pre_anonymization": true,
+    "preservation_checks": {
+      "json_files_checked": 52,
+      "numeric_leaves_unchanged": 39204,
+      "npz_files_checked": 3,
+      "npz_arrays_bitwise_unchanged": 6
+    }
+  },
+  "files": [
+    {
+      "path": "README.txt",
+      "role": "supplement instructions",
+      "original_sha256": null,
+      "packaged_sha256": "adaab68bf04ab79ddf25e91a90a3dc78644f24f54ef879f69e2aeccb1862ebfb",
+      "size_bytes": 2447,
+      "transformation": "new package helper/documentation"
+    },
+    {
+      "path": "code_snapshots/common_state_dog.py",
+      "role": "original analysis/evaluation code snapshot",
+      "source_record": "<PROJECT_ROOT>/common_state_dog.py",
+      "original_sha256": "4d854104318014cd2b7badbaebcb54c10c022d671bde0d2ebd200283294b9090",
+      "packaged_sha256": "4d854104318014cd2b7badbaebcb54c10c022d671bde0d2ebd200283294b9090",
+      "size_bytes": 16805,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/diagnose_dog_mu_sigma_gradients.py",
+      "role": "original analysis/evaluation code snapshot",
+      "source_record": "<PROJECT_ROOT>/diagnose_dog_mu_sigma_gradients.py",
+      "original_sha256": "fc18940a54906b3f119aab693d7f40dd8a4df61743327e4a54494822c441b3c5",
+      "packaged_sha256": "fc18940a54906b3f119aab693d7f40dd8a4df61743327e4a54494822c441b3c5",
+      "size_bytes": 36021,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/diagnose_mu_sigma_gradients.py",
+      "role": "original analysis/evaluation code snapshot",
+      "source_record": "<PROJECT_ROOT>/diagnose_mu_sigma_gradients.py",
+      "original_sha256": "ea5f65d3fe12d00b6ea1503375b52ec92cfb7a3c14e7d919afa346d4697d0089",
+      "packaged_sha256": "ea5f65d3fe12d00b6ea1503375b52ec92cfb7a3c14e7d919afa346d4697d0089",
+      "size_bytes": 21306,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/eval_dog_checkpoints.py",
+      "role": "archived training/evaluation code used for supplementary runs",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/source/eval_dog_checkpoints.py",
+      "original_sha256": "d76de28055ba8e558997a31b70c9dd04af18573188cddec6d06f8851fda31949",
+      "packaged_sha256": "d76de28055ba8e558997a31b70c9dd04af18573188cddec6d06f8851fda31949",
+      "size_bytes": 31501,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/eval_tanh_checkpoints.py",
+      "role": "original analysis/evaluation code snapshot",
+      "source_record": "<PROJECT_ROOT>/eval_tanh_checkpoints.py",
+      "original_sha256": "5d7368106222d8561a80e4113dc159cfda1bf7a760031b3d55036751e89f21a0",
+      "packaged_sha256": "5d7368106222d8561a80e4113dc159cfda1bf7a760031b3d55036751e89f21a0",
+      "size_bytes": 13259,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/myoleg_eval_core.py",
+      "role": "original analysis/evaluation code snapshot",
+      "source_record": "<PROJECT_ROOT>/myoleg_eval_core.py",
+      "original_sha256": "19cebc1faa617ebe7a1376efa3c11fb694837ee830a3d2bb652fa0af11ae60a1",
+      "packaged_sha256": "19cebc1faa617ebe7a1376efa3c11fb694837ee830a3d2bb652fa0af11ae60a1",
+      "size_bytes": 12814,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/ppo_dog_entropy_space.py",
+      "role": "archived training/evaluation code used for supplementary runs",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/source/ppo_dog_entropy_space.py",
+      "original_sha256": "14c2e39cf83ea40ac0970ece2b6061c95e9ef4ac67212f58b796d1acf16b5e63",
+      "packaged_sha256": "14c2e39cf83ea40ac0970ece2b6061c95e9ef4ac67212f58b796d1acf16b5e63",
+      "size_bytes": 49142,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/rebuttal/estimator_variance.py",
+      "role": "original supplementary analysis code snapshot",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/estimator_variance.py",
+      "original_sha256": "caca51419abf5d3b8e9d4aa13d898037b60a67bb2b0248cf1bdec020ccef802c",
+      "packaged_sha256": "caca51419abf5d3b8e9d4aa13d898037b60a67bb2b0248cf1bdec020ccef802c",
+      "size_bytes": 19502,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/rebuttal/generate_per_actuator_revision.py",
+      "role": "original Figure 7 generation snapshot",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/revision_20261011/generate_per_actuator_revision.py",
+      "original_sha256": "38c1739a81c92f002dce4548a92a2c0f6b6e755652a4c46c344af1530d9a4ea5",
+      "packaged_sha256": "38c1739a81c92f002dce4548a92a2c0f6b6e755652a4c46c344af1530d9a4ea5",
+      "size_bytes": 6169,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/rebuttal/per_actuator_analysis.py",
+      "role": "original supplementary analysis code snapshot",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/per_actuator_analysis.py",
+      "original_sha256": "460512bf7c69d1e26524ed539259074f44da909691d715f4e00a46a7c225700e",
+      "packaged_sha256": "460512bf7c69d1e26524ed539259074f44da909691d715f4e00a46a7c225700e",
+      "size_bytes": 16606,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/rebuttal/summarize_sweep.py",
+      "role": "original supplementary analysis code snapshot",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/summarize_sweep.py",
+      "original_sha256": "6156ddc9de18b6fa741a3703ce602e0e5e55fede5a123d4afdda9045ebec5f6c",
+      "packaged_sha256": "6156ddc9de18b6fa741a3703ce602e0e5e55fede5a123d4afdda9045ebec5f6c",
+      "size_bytes": 22726,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "code_snapshots/verify_table1.py",
+      "role": "original analysis/evaluation code snapshot",
+      "source_record": "<PROJECT_ROOT>/verify_table1.py",
+      "original_sha256": "39b93bb7b588393a832a336b1d76d222ecb5ec24d7344a90e1e66775e9eadc7f",
+      "packaged_sha256": "0552fc301f81ee9990045128d99d5b8f9f74ae378b9a8b0ac71b9ca082efea6f",
+      "size_bytes": 30656,
+      "transformation": "path-string anonymization only"
+    },
+    {
+      "path": "data/original/common_state_dog.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/common_state_dog.json",
+      "original_sha256": "aeeeddded693fb84321c313259361c6d70aeca45c07978b2c64f8797ea667a7c",
+      "packaged_sha256": "992e7aefa8cc132c63aab8d4c054872eaa2546cca899688d53e305d3da268e00",
+      "size_bytes": 41819,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 983
+    },
+    {
+      "path": "data/original/dogeval_executed_s0.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_executed_s0.json",
+      "original_sha256": "5f22b105a0c694fd2b350101e3a9e18f21da971d3c45a230750af75d367e3db7",
+      "packaged_sha256": "fcd3545f37af21ad30571014cc54757c1ec681ff68e2d75adf7d5ce00fd8ee05",
+      "size_bytes": 8106,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_executed_s1.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_executed_s1.json",
+      "original_sha256": "1fe232cfbffb50e49da3c221fc252e327acd57fb2a7f82b372e37123a1a67a7e",
+      "packaged_sha256": "4842431189f6cc062360fea096682608f5fa4ad2c7a71f67a4e69399dd0bf80e",
+      "size_bytes": 8078,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_executed_s2.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_executed_s2.json",
+      "original_sha256": "ebaf1394d6eacac7a1b9c7abbf02de676e48776e96a705603d7201f218f4f597",
+      "packaged_sha256": "0b6e8bd82c44dba853442e117b5705df6a44abe2de7637efabb84e62c285ef55",
+      "size_bytes": 8088,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_latent_s0.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_latent_s0.json",
+      "original_sha256": "7550981e2f23592785b9b94926ce0b7618a191a06d3c2abadb251fce60f06a5f",
+      "packaged_sha256": "6e89751f5937c243c209372e2aa543b4de685b5562e0a1a7c2b2ecd2d0600f7e",
+      "size_bytes": 8025,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_latent_s1.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_latent_s1.json",
+      "original_sha256": "995038effe6d99f0245c49d96af25cc97551fa6e50d530dad5ccf53e48659d54",
+      "packaged_sha256": "66d1540eb3e67d70a665e2e7a20c9770348bb49eb997eb8014340ccf3b44cee6",
+      "size_bytes": 8072,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_latent_s2.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_latent_s2.json",
+      "original_sha256": "b9ecfe3f2b66ccd2f05db48bc6f505846bc6adad022d98bf09896012cf1e5628",
+      "packaged_sha256": "9476a921d94a3cb4a9f3efb3cfe25edbe064b04c82042df44b30c5456ebcc5af",
+      "size_bytes": 8064,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_none_s0.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_none_s0.json",
+      "original_sha256": "d0591bb7576848b854d19b86d3b5b11599a276abf757d641e500364bf8e569fe",
+      "packaged_sha256": "5127f561efb3977c2f66eed5e806bacc66c4df7f5f540fb4db1647f92ad4e905",
+      "size_bytes": 8059,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_none_s1.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_none_s1.json",
+      "original_sha256": "799630eb13262fbbd24d07de807821023587b0ecca2635a171cfad6bbc187e3e",
+      "packaged_sha256": "e674edf446458db19190a0c083cf46681d28902d96c818a028d339c59b77746a",
+      "size_bytes": 8053,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_none_s2.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/dogeval_none_s2.json",
+      "original_sha256": "aff3094a35baa5477b30f9bbf954dd10b0a90959bc15d26a8e3dbdce34880d95",
+      "packaged_sha256": "49ea4c6c0ee607b9b43848f2488dd46b0ff60cc04e667de4383818b2d4ce0be1",
+      "size_bytes": 8089,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_tanh2_s0.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/dogeval_tanh2_s0.json",
+      "original_sha256": "8d0cae52560ae3a9b816c2ae4b692cff18e39ff145061f9b9bb90415d69c8a9e",
+      "packaged_sha256": "cc46c6b0b49843349b62d80645bbfdecc55205767a9e1ebafa614ead2386279e",
+      "size_bytes": 8042,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_tanh2_s1.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/dogeval_tanh2_s1.json",
+      "original_sha256": "b5fbd87bb45d39cd9e7f652f176264bb4faa486f2709926344ce9f33815a204c",
+      "packaged_sha256": "1c39e7a9d3a33d1ced278b7eb238516d3a6a1bcc6d6bb7cafe0134a8bf0b187b",
+      "size_bytes": 8065,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_tanh2_s2.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/dogeval_tanh2_s2.json",
+      "original_sha256": "5d6f2dbf92e524882fdb69c531c976870b4b7a1e43af389b63435e26504f06b1",
+      "packaged_sha256": "a93ba6ce837733fc8c6ec6c782d40e8bdd95d6d77ed9f7229260194dccfc5470",
+      "size_bytes": 8093,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/doggrad_executed_s0.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/doggrad_executed_s0.json",
+      "original_sha256": "7ad8a5a7be51c7f21d1f1c6bf30737da73ae889bb49d0bd67abdd1eb05f94612",
+      "packaged_sha256": "5399c24510c27178da569a53cafce50b12fb2cf65555d64a119827125020a574",
+      "size_bytes": 66411,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 1739
+    },
+    {
+      "path": "data/original/doggrad_executed_s1.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/doggrad_executed_s1.json",
+      "original_sha256": "abd50f46f98d1c0fc197f1ff041520d4c95a695d6a1c9da456e013fe824826b3",
+      "packaged_sha256": "80d3241b09ea46342edb7aae8ceef73a45c152bf1b6ae5409f5881cec4dba8c5",
+      "size_bytes": 66428,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 1739
+    },
+    {
+      "path": "data/original/doggrad_executed_s2.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/doggrad_executed_s2.json",
+      "original_sha256": "32a6a795f780e74e77e3b351a8c791623091a431a4c3546fb1b3884d52690d5c",
+      "packaged_sha256": "786598563ab6fd6615fe5bbd28ee4dc6705dfccab549bb89792b446c8dbfa9d7",
+      "size_bytes": 66396,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 1739
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s1786.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s1786.json",
+      "original_sha256": "026748956a08619dec6b3f1b03d5bfe44bfc459f8d6ea488f90d362ddc3ca914",
+      "packaged_sha256": "f4abc2c46912daefb75599421b913843cbb7e3efe7dcdfd62a20c417fdbb491e",
+      "size_bytes": 3844,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s2795.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s2795.json",
+      "original_sha256": "24377927e0ad1c1e41ef502a31cde9924279940ad20557e2db7c564d6d0579b6",
+      "packaged_sha256": "99e2c50bfc70fd4653418eeab1d5574d602f89a96f332a95e6ba7fb816c45836",
+      "size_bytes": 3845,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s3804.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s3804.json",
+      "original_sha256": "8fdb9d0ea8fd58634537d4ee3ec1406cce271e7188dbabb2a838ef5d1bd35791",
+      "packaged_sha256": "95ed4d0f5f778a1c32e2023bec117637ec4463017a6c22ecef4a42b2a8503950",
+      "size_bytes": 3847,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s4813.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s4813.json",
+      "original_sha256": "d18283ac06e1bea885eee9f5044d9f65e9cb650e8e2a1d2ff8fce174da2a13a4",
+      "packaged_sha256": "38990d05e84c6e7eaf17a6b01cb6911c42e8d1e46f794046d1f81acce6c3ff93",
+      "size_bytes": 3853,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s5822.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s5822.json",
+      "original_sha256": "5765157423adad7fc445ba177dd6e61defef6a3525a6f00593928e377874a78f",
+      "packaged_sha256": "e89b247548d59982d4111654b51fe99e6dcb3c13440c9822fc0773faf5273d34",
+      "size_bytes": 3846,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s6831.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s6831.json",
+      "original_sha256": "2a677978d847d58111cc018faa319190f9d293791a57401bfdf64911632ffd72",
+      "packaged_sha256": "8988b8aff8d71e360a2b3cf5769d9d2e37f86d7962e2653bdca261f001b23307",
+      "size_bytes": 3855,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s777.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s777.json",
+      "original_sha256": "cc007e9e373bb52782e7cc16bb0c9885e19f3eb710e5057eba766a8310247e45",
+      "packaged_sha256": "0a2e90638ba0551029303c95d450bd0200efbfe0584b4da5aee3359bda371825",
+      "size_bytes": 3851,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s7840.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s7840.json",
+      "original_sha256": "f9bfed6baff92a9db3f9dcd4f35ae94d540b3f05c5ef5eb3215f08a56e77634e",
+      "packaged_sha256": "3f8cffee25bb418ffa15fadc3de0f4eb11734e8d2faa66d1dd214af6ebe06858",
+      "size_bytes": 3839,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s8849.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s8849.json",
+      "original_sha256": "ee9e13f8d41048705939d5cda1a431feeaabe5e3133cd9a717f3885138853793",
+      "packaged_sha256": "e40d659e2ba2b03faa5530fbcc3b4e5df868dc9906a6dc0fb50f488b9aaa78c4",
+      "size_bytes": 3852,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/mugrad_Hu145_s9858.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/mugrad_Hu145_s9858.json",
+      "original_sha256": "b21da195514a33a5611c3e3019f358b9a2a9499702fdbdf01165dbf888ac57b0",
+      "packaged_sha256": "6f7227b9b898723040fd3288113136333f0a527dee812cd10cf0e477c855115b",
+      "size_bytes": 3848,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 106
+    },
+    {
+      "path": "data/original/tanh_eval_Ha_145M.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_Ha_145M.json",
+      "original_sha256": "544c1dd3b1c26ad62a66c61b7d3a64b65783d0b987dc11b6da5115ad43cc4d12",
+      "packaged_sha256": "84dec3e146d4e91fda78abd1a28c72db8168ae00010ec6fec37c8d95b58df3c5",
+      "size_bytes": 6694,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_Ha_145M_s1.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_Ha_145M_s1.json",
+      "original_sha256": "46e1cddf517187530822c8c77fc2b0d44d974195e01f5a06d1ba82b21929788e",
+      "packaged_sha256": "3b0a3eed93fbdca26d26d7e695329d7239e0474aa5ca8b86ef68a6f2bd09cf9a",
+      "size_bytes": 6715,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_Ha_145M_s2.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_Ha_145M_s2.json",
+      "original_sha256": "0e5ff6b42d2d1db5fb1cde6f6b0c6a45188819454f736498316d1d56a6fd308b",
+      "packaged_sha256": "e87643814194b1a305a512cf947a903f91f4673fb4d8223d5ccc6d6b268f63c6",
+      "size_bytes": 6719,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_Hu_145M.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_Hu_145M.json",
+      "original_sha256": "435a1fb779e3234089a4af33f872bf9c91032aea7acb2817ee1ff34161337392",
+      "packaged_sha256": "4b1557c5b81f564ee8d02eb969c61afe544c46ef40cabe327ebed01b6d15b25b",
+      "size_bytes": 6615,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_Hu_145M_s1.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_Hu_145M_s1.json",
+      "original_sha256": "00b92ec6c543d5572313592830cbf0b732a3174e1172d132e4d8b16b3e12ffc7",
+      "packaged_sha256": "f6c9c4ade361ec4de502adda39206dc181c1d6e552d439a59b1c7883c939bad3",
+      "size_bytes": 6616,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_Hu_145M_s2.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_Hu_145M_s2.json",
+      "original_sha256": "954f0977a71a43a4341ee78613bb6727fe0d7db565aa91a03910b6e7bd62aa1f",
+      "packaged_sha256": "ddc99611d50f0701cd16262b781cc5ed7df217dd11e61614d532d0a629832aff",
+      "size_bytes": 6612,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_noent_145M.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_noent_145M.json",
+      "original_sha256": "05510872428743e3151e909ba2297d55275e19c642f8ba67035ae875a3168b20",
+      "packaged_sha256": "13af8fd7681c2ae7eb5c08f639cb8e4c0af7110372b3d7aa265b67662b410be5",
+      "size_bytes": 6704,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_noent_145M_s1.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_noent_145M_s1.json",
+      "original_sha256": "01366f3b4a1239cbacaf745124248ce97a6f4307b42a9d2cfacc388bfa6c8108",
+      "packaged_sha256": "3f872c46d810397a275f695e4623a6d9f4096e690ad2f97bb538736723eaf257",
+      "size_bytes": 6736,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/tanh_eval_noent_145M_s2.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/tanh_eval_noent_145M_s2.json",
+      "original_sha256": "d7f102397203e8f32209ccf13dc02dc3198bdd24fbeeafd1d38fb6ecf04e0170",
+      "packaged_sha256": "cb4437812236f3c8c1f244f44a7dbf25a4143d5980873ec68763a77c2c1c202b",
+      "size_bytes": 6744,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 243
+    },
+    {
+      "path": "data/original/verify_table1_CANONICAL_FINAL.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/verify_table1_CANONICAL_FINAL.json",
+      "original_sha256": "2f5535cdefb1f2328cd0a199d7d77c45cebb21d0f4154d9d7b6f80860d5e2d51",
+      "packaged_sha256": "a86b562f6a0724d238235524e61cc7cd1ca202eb5b76a2b231a9ca1db1c25e96",
+      "size_bytes": 95485,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 2638
+    },
+    {
+      "path": "data/original/verify_table1_beta_FIXED2.json",
+      "role": "original canonical record for presentation/rounding audit",
+      "source_record": "<PROJECT_ROOT>/verify_table1_beta_FIXED2.json",
+      "original_sha256": "17aabe8f67445b6256ab9c0835baf9817b6d945d8a4c58db2396ca2374ecbcb8",
+      "packaged_sha256": "6199508b1a575d378e83999e3234f3bfcd390157bb2d9592c7a7642e08317bb1",
+      "size_bytes": 22090,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 571
+    },
+    {
+      "path": "data/rebuttal/results/estimator/batch_summary.csv",
+      "role": "supplementary analysis record",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/estimator/batch_summary.csv",
+      "original_sha256": "b945f1b8b8c19406a2c7d3aba801edf3b37f79ddf3525313536417d86f63c04c",
+      "packaged_sha256": "b945f1b8b8c19406a2c7d3aba801edf3b37f79ddf3525313536417d86f63c04c",
+      "size_bytes": 15925,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "data/rebuttal/results/estimator/estimator_audit.json",
+      "role": "supplementary analysis record",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/estimator/estimator_audit.json",
+      "original_sha256": "994a1515dccde70e51860061d8091bbe0b81e0fcb94cdcace36b926702686222",
+      "packaged_sha256": "db4590f164eb902384eb61ba73f05e1170307dd5a96cd0a22f5bd7f4b1b45d57",
+      "size_bytes": 94589,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 1914
+    },
+    {
+      "path": "data/rebuttal/results/estimator/seed_summary.csv",
+      "role": "supplementary analysis record",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/estimator/seed_summary.csv",
+      "original_sha256": "ab5f29039548c8b22a44bdf9f65be5318612f25f62bad19cc493303101cfc8ec",
+      "packaged_sha256": "ab5f29039548c8b22a44bdf9f65be5318612f25f62bad19cc493303101cfc8ec",
+      "size_bytes": 4104,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "data/rebuttal/results/per_actuator/per_actuator_all_donors.csv",
+      "role": "supplementary analysis record",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/per_actuator/per_actuator_all_donors.csv",
+      "original_sha256": "54aa35c769c3e9aeb44ea0d94afcc3e260ee5bd0615081f486dc9268dc4654d6",
+      "packaged_sha256": "54aa35c769c3e9aeb44ea0d94afcc3e260ee5bd0615081f486dc9268dc4654d6",
+      "size_bytes": 423334,
+      "transformation": "byte-identical copy"
+    },
+    {
+      "path": "data/rebuttal/results/per_actuator/per_actuator_results.json",
+      "role": "supplementary analysis record",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/per_actuator/per_actuator_results.json",
+      "original_sha256": "3df56f1994167e12f0a7486bbcb4ce73359a63fcd1f1f6a3c0702785b26b778e",
+      "packaged_sha256": "ef3cb3e4033cac7512dc06af96d75f709f58720059279861f7837f7149660221",
+      "size_bytes": 513684,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 17964
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s0_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_executed_c0.0003_s0_3000320.json",
+      "original_sha256": "85cd7ac4e3436f81f685fe92dd5cf5681398497d4a9db67454865b7cda81880c",
+      "packaged_sha256": "eaa9669f9837916004c8f16d58b655ce6cd587ca9b7181cb35631880537acd31",
+      "size_bytes": 8175,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s1_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_executed_c0.0003_s1_3000320.json",
+      "original_sha256": "bc3ece76d062bd101de366a6a6263d21017b5be6218be8428ad223d6c906e2b6",
+      "packaged_sha256": "566adff753539716c9671c34c1f0155c0063ee50e88cc35f3c75f90671ec5f95",
+      "size_bytes": 8141,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s2_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_executed_c0.0003_s2_3000320.json",
+      "original_sha256": "a2d70bf3f48fe7073109933d3528ef8d9979c37608de259f95c442ae7f324cac",
+      "packaged_sha256": "6fa6c024241f69c1c9a224213b56f60db1c16adddbf3f5ca99bb5d98152e95d7",
+      "size_bytes": 8143,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s0_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_executed_c0.003_s0_3000320.json",
+      "original_sha256": "a061fed920e66981b8d9085d68fe8da1510b92081c2e3e90599d0d10bbaaeca5",
+      "packaged_sha256": "49fd29db2f3fce1cabd4dcbe3bf042bb7cd05894821f5ec0488029bdf9e75c31",
+      "size_bytes": 8109,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s1_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_executed_c0.003_s1_3000320.json",
+      "original_sha256": "2c963d517c9cceb9d4cdd90f4c8bc0282617a29338ee5c64590b7e007403dc37",
+      "packaged_sha256": "34dba6dcdb98cad3d7b1640dfcc735fea010324304aa8a294ce71f4bd55871be",
+      "size_bytes": 8121,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s2_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_executed_c0.003_s2_3000320.json",
+      "original_sha256": "4f2eff35f7cbce6fe773a9aa17e20428b664b1b9df9ece2a29878a2fbdb66f32",
+      "packaged_sha256": "e62feca07bf34a2edb880033e1d0d9bf73040f7913be9f1817dd95b12e5e5009",
+      "size_bytes": 8101,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s0_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_latent_c0.0003_s0_3000320.json",
+      "original_sha256": "65e5260c9e8932cca989bc982a0a0536a05b345bf7337514234e6e0ff9aaca2e",
+      "packaged_sha256": "722d3af8a97c309a0bc8e4ffd512799c4ad741781203fd6aae49f1a86bc41edc",
+      "size_bytes": 8154,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s1_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_latent_c0.0003_s1_3000320.json",
+      "original_sha256": "8a02441d6061c965912a23a2cb8c1a6d9e987688372c033023577bfcb8b367a0",
+      "packaged_sha256": "c031462f973d7f9a8c0759750272f8044f25e4f813ca13ec6265adef7fcef908",
+      "size_bytes": 8154,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s2_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_latent_c0.0003_s2_3000320.json",
+      "original_sha256": "c7276f655cea2d27098c49e86e17f18d4283bbeae7f9d3a3fe43b78ade3de290",
+      "packaged_sha256": "14706ac909453f4605367c1823d8e6bfe846a065b7665f6b336182dd19dcf340",
+      "size_bytes": 8134,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s0_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_latent_c0.003_s0_3000320.json",
+      "original_sha256": "e07b002d3d5eb39122ecc0e590d3ff666f4de22bd9a53e81b24aa1bfb07118c4",
+      "packaged_sha256": "9e4623a81e4f59ea905a2dae476010df123e1644cf16d88ade08fc78f927ae26",
+      "size_bytes": 8088,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s1_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_latent_c0.003_s1_3000320.json",
+      "original_sha256": "e6c67241574afb958bbf9b5f91c9c1502401d75c530912fbab4e69a6dba656c4",
+      "packaged_sha256": "fdd9510d25aa2309b65ac98f12a19f0442ae23def7b375fda4af6b1c02b842db",
+      "size_bytes": 8083,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s2_3000320.json",
+      "role": "canonical coefficient evaluation",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep/dogeval_dog_latent_c0.003_s2_3000320.json",
+      "original_sha256": "4c222e6a0a9c5b420050337845365f0d410497b6129796347a682c919e92b144",
+      "packaged_sha256": "17a15bc2fcf2fae8ac9d515d98c789713293d1ceccdce50a65d4ceb17cea10c8",
+      "size_bytes": 8048,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/rebuttal/results/sweep_summary.json",
+      "role": "supplementary analysis record",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/results/sweep_summary.json",
+      "original_sha256": "dad33576b94adc5b199207ff6e09c1d9252b5046e25096e5caac125593a940cf",
+      "packaged_sha256": "865e706cbe5e30ffd189849406629d36913bf2c995a8afc516890884095ef3b5",
+      "size_bytes": 54927,
+      "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 862
+    },
+    {
+      "path": "data/rebuttal/shared_cache/dog_common_state/pooled_policy_executed_s0.npz",
+      "role": "fixed signed mean/logstd cache for entropy-gradient replay",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/shared_cache/dog_common_state/pooled_policy_executed_s0.npz",
+      "original_sha256": "554a8ee9252ce2f595974deb859cfde49cca4f36b66f4fc8006e6e3993a870eb",
+      "packaged_sha256": "7c29060d4720ca7e34f0a80a1966b18cebaedb3315d7e4598dd258a3d74aa174",
+      "size_bytes": 2116880,
+      "transformation": "metadata_json path strings anonymized; numeric array bytes unchanged",
+      "arrays": {
+        "mu": {
+          "shape": [
+            15000,
+            38
+          ],
+          "dtype": "float32",
+          "raw_array_sha256": "329e6969344327c2b9c40a5464966d304fb2fcc8d7168549eddc2978ab181278"
+        },
+        "log_std": {
+          "shape": [
+            38
+          ],
+          "dtype": "float64",
+          "raw_array_sha256": "f7713c9158eeb1ee5cc715355b834bbc00e5a319396c86bb1e3808d4385a7da1"
+        }
+      }
+    },
+    {
+      "path": "data/rebuttal/shared_cache/dog_common_state/pooled_policy_executed_s1.npz",
+      "role": "fixed signed mean/logstd cache for entropy-gradient replay",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/shared_cache/dog_common_state/pooled_policy_executed_s1.npz",
+      "original_sha256": "13058389df57de75203bc7c4b8c805dded76ddb1d3ea2bbecb14d3f2f24efa3b",
+      "packaged_sha256": "dc74c1c78665c76e06f8c35f1ee8ac7cea721eb14f009b34151b1ec88371d3fa",
+      "size_bytes": 2115213,
+      "transformation": "metadata_json path strings anonymized; numeric array bytes unchanged",
+      "arrays": {
+        "mu": {
+          "shape": [
+            15000,
+            38
+          ],
+          "dtype": "float32",
+          "raw_array_sha256": "b7e3210edf681d1883a8d6632d3dfe17335ab518ee681394e2153137d807cf30"
+        },
+        "log_std": {
+          "shape": [
+            38
+          ],
+          "dtype": "float64",
+          "raw_array_sha256": "afe74fbea0379ce65629ec5ab11f31c323c5d128bdc294c140661f358deef3c2"
+        }
+      }
+    },
+    {
+      "path": "data/rebuttal/shared_cache/dog_common_state/pooled_policy_executed_s2.npz",
+      "role": "fixed signed mean/logstd cache for entropy-gradient replay",
+      "source_record": "<PROJECT_ROOT>/rebuttal_20261009/shared_cache/dog_common_state/pooled_policy_executed_s2.npz",
+      "original_sha256": "0fe1e1e18206d21fc89291e9aefe5597bbf1dd87fe3fab9883d6782a2cc28f7a",
+      "packaged_sha256": "649b6eac4745a6a300275686fa772fae7c9c8ce4d6fd290616c67b6a396971a2",
+      "size_bytes": 2115551,
+      "transformation": "metadata_json path strings anonymized; numeric array bytes unchanged",
+      "arrays": {
+        "mu": {
+          "shape": [
+            15000,
+            38
+          ],
+          "dtype": "float32",
+          "raw_array_sha256": "4e59aa57badd80ea5e8a453fb48712df93dc092197f775a448625fefd7b74dc3"
+        },
+        "log_std": {
+          "shape": [
+            38
+          ],
+          "dtype": "float64",
+          "raw_array_sha256": "fd31cd151414410403bee122e17eaee59bcdf4e98420997cfd31a794301733d3"
+        }
+      }
+    },
+    {
+      "path": "replay_estimator.py",
+      "role": "portable cached-input estimator replay",
+      "original_sha256": null,
+      "packaged_sha256": "f1771e9f54da6141bea458a1a7c017eb36ecafd0d7eaa89b9cef2081219be9d9",
+      "size_bytes": 20096,
+      "transformation": "new package helper/documentation",
+      "based_on_original_sha256": "caca51419abf5d3b8e9d4aa13d898037b60a67bb2b0248cf1bdec020ccef802c",
+      "modifications": [
+        "package-relative input/output and trainer paths",
+        "replace unavailable checkpoint-file hash verification with explicit packaged-cache manifest verification",
+        "record omitted-checkpoint limitation; all estimator mathematics/RNG unchanged"
+      ]
+    },
+    {
+      "path": "replot_figure7.py",
+      "role": "portable Figure 7 replay from packaged numeric records",
+      "original_sha256": null,
+      "packaged_sha256": "370f159918d14afaa6ecdc31f4c8e588a5efcb07fd4341d46144da1f27f5174a",
+      "size_bytes": 6215,
+      "transformation": "new package helper/documentation",
+      "based_on_original_sha256": "38c1739a81c92f002dce4548a92a2c0f6b6e755652a4c46c344af1530d9a4ea5",
+      "modifications": [
+        "input/output paths changed to package-relative locations only"
+      ]
+    },
+    {
+      "path": "verify_summaries.py",
+      "role": "self-contained offline aggregate and record verifier",
+      "original_sha256": null,
+      "packaged_sha256": "3ce525ed6047f882c68cefdb82fd0d6d1622f48d25534336e2fdb5c20abbcebd",
+      "size_bytes": 10678,
+      "transformation": "new offline verification helper"
+    }
+  ],
+  "coefficient_evaluations": [
+    {
+      "path": "data/original/dogeval_latent_s0.json",
+      "group": "latent_c0.001",
+      "mode": "latent",
+      "coefficient": 0.001,
+      "training_seed": 0,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_latent_c0.001_s0_3000320_final.pt",
+      "checkpoint_sha256": "7d3d74359400ed08ae68006dd5256628f4015081adbad6ab3bfeae7486e1ef01",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_latent_s1.json",
+      "group": "latent_c0.001",
+      "mode": "latent",
+      "coefficient": 0.001,
+      "training_seed": 1,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_latent_c0.001_s1_3000320_final.pt",
+      "checkpoint_sha256": "8d8998e6b371f17084b65f163dfdbb490a0201e0e882446e78505095bfd33411",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_latent_s2.json",
+      "group": "latent_c0.001",
+      "mode": "latent",
+      "coefficient": 0.001,
+      "training_seed": 2,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_latent_c0.001_s2_3000320_final.pt",
+      "checkpoint_sha256": "4d0adbac6f52dc3f16b620768d922bd8a2ebced6afcc139578bf8f16419f38a8",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_executed_s0.json",
+      "group": "executed_c0.001",
+      "mode": "executed",
+      "coefficient": 0.001,
+      "training_seed": 0,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_executed_c0.001_s0_3000320_final.pt",
+      "checkpoint_sha256": "dc59af1cbc043b94b22842dfd5e6731e4b01bbdd57e64557c0cd8e5f5535fb24",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_executed_s1.json",
+      "group": "executed_c0.001",
+      "mode": "executed",
+      "coefficient": 0.001,
+      "training_seed": 1,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_executed_c0.001_s1_3000320_final.pt",
+      "checkpoint_sha256": "1403034fee035986929644ebc19ac95814b24931df08bbbe0862e3e42f62b2ba",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_executed_s2.json",
+      "group": "executed_c0.001",
+      "mode": "executed",
+      "coefficient": 0.001,
+      "training_seed": 2,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_executed_c0.001_s2_3000320_final.pt",
+      "checkpoint_sha256": "da61995ec254a357fd86568d0e1267d620dcbdbd5d8b0cb8fe69d7dae882ff23",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_none_s0.json",
+      "group": "none_c0",
+      "mode": "none",
+      "coefficient": 0.0,
+      "training_seed": 0,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_none_c0_s0_3000320_final.pt",
+      "checkpoint_sha256": "d7fb78796ecb880bb5eeecd47d97c800fa34d34cf93e562933b6e5cbcb298d07",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_none_s1.json",
+      "group": "none_c0",
+      "mode": "none",
+      "coefficient": 0.0,
+      "training_seed": 1,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_none_c0_s1_3000320_final.pt",
+      "checkpoint_sha256": "b0b7aefba786e838123be1c0d8bf0fa8c57f7811a836b39d0df33ececf25bc5e",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/original/dogeval_none_s2.json",
+      "group": "none_c0",
+      "mode": "none",
+      "coefficient": 0.0,
+      "training_seed": 2,
+      "checkpoint": "<PROJECT_ROOT>\\dog_runs_final3m\\dog_none_c0_s2_3000320_final.pt",
+      "checkpoint_sha256": "cf52ad05aee740cfac91b255f43789458605d888fce92072a2bce0bfffd6715f",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s0_3000320.json",
+      "group": "latent_c0.0003",
+      "mode": "latent",
+      "coefficient": 0.0003,
+      "training_seed": 0,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient_retry_20261010_02\\dog_latent_c0.0003_s0_3000320_final.pt",
+      "checkpoint_sha256": "39e96a4c23f5b4286d3ae88861af96127c3c01d349bd3cc8eb6ab6233bb03bd9",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s1_3000320.json",
+      "group": "latent_c0.0003",
+      "mode": "latent",
+      "coefficient": 0.0003,
+      "training_seed": 1,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.0003_s1_3000320_final.pt",
+      "checkpoint_sha256": "c9b9f59cc4cdaa8bbe9e0236403740781811559456dbce56c7e7207732e9b561",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s2_3000320.json",
+      "group": "latent_c0.0003",
+      "mode": "latent",
+      "coefficient": 0.0003,
+      "training_seed": 2,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.0003_s2_3000320_final.pt",
+      "checkpoint_sha256": "af17b9f219236ac4550a9ec8e8196b7994ae929bdcce9976c4e48b89b7fbcb22",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s0_3000320.json",
+      "group": "executed_c0.0003",
+      "mode": "executed",
+      "coefficient": 0.0003,
+      "training_seed": 0,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient_retry_20261010_01\\dog_executed_c0.0003_s0_3000320_final.pt",
+      "checkpoint_sha256": "dcde2322780571eda06c8607535134de6f3a45e79d43501171f4531a1e5fc3e7",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s1_3000320.json",
+      "group": "executed_c0.0003",
+      "mode": "executed",
+      "coefficient": 0.0003,
+      "training_seed": 1,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.0003_s1_3000320_final.pt",
+      "checkpoint_sha256": "bf06b3eabf94dec38278789147d35a838b7ae261f19b2dafaf52cf4807277181",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s2_3000320.json",
+      "group": "executed_c0.0003",
+      "mode": "executed",
+      "coefficient": 0.0003,
+      "training_seed": 2,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.0003_s2_3000320_final.pt",
+      "checkpoint_sha256": "88e59c182f04959078ba3bc1e511c708990f0cee32ab2a8cc8e1f9831a2b1c6e",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s0_3000320.json",
+      "group": "latent_c0.003",
+      "mode": "latent",
+      "coefficient": 0.003,
+      "training_seed": 0,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.003_s0_3000320_final.pt",
+      "checkpoint_sha256": "0bf7f4af636eb11ef9b76a2ce878afb37efb7e55565c63a2f8424bfd24cc2175",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s1_3000320.json",
+      "group": "latent_c0.003",
+      "mode": "latent",
+      "coefficient": 0.003,
+      "training_seed": 1,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.003_s1_3000320_final.pt",
+      "checkpoint_sha256": "848d87406172da5851545216aeb5890414148051f4e91b02518ae9ad680da494",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s2_3000320.json",
+      "group": "latent_c0.003",
+      "mode": "latent",
+      "coefficient": 0.003,
+      "training_seed": 2,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_latent_c0.003_s2_3000320_final.pt",
+      "checkpoint_sha256": "81b971f161a416ffdc5785ddda3c82c9eacdf6d8fa4e0f5e7a883cfb6fae3aac",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s0_3000320.json",
+      "group": "executed_c0.003",
+      "mode": "executed",
+      "coefficient": 0.003,
+      "training_seed": 0,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.003_s0_3000320_final.pt",
+      "checkpoint_sha256": "9b1e8598f0e953e233074c4466c971cc7d515980adb2f6a30d7df88d9569eea1",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s1_3000320.json",
+      "group": "executed_c0.003",
+      "mode": "executed",
+      "coefficient": 0.003,
+      "training_seed": 1,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.003_s1_3000320_final.pt",
+      "checkpoint_sha256": "4f54f456a8c971e1bce60500fee469f1840462bd7be43a4649ba2900dc4e69ef",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    },
+    {
+      "path": "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s2_3000320.json",
+      "group": "executed_c0.003",
+      "mode": "executed",
+      "coefficient": 0.003,
+      "training_seed": 2,
+      "checkpoint": "<PROJECT_ROOT>\\rebuttal_20261009\\runs\\coefficient\\dog_executed_c0.003_s2_3000320_final.pt",
+      "checkpoint_sha256": "e06bcb9c36a3603b51109bc4ccd363501faf4d7e8c8fa347c4800c92b3ed2d12",
+      "recorded_evaluator_sha256_12": "d76de28055ba"
+    }
+  ],
+  "common_state_donor_checkpoint_hashes": [
+    {
+      "training_seed": 0,
+      "condition": "latent",
+      "checkpoint_sha256": "7d3d74359400ed08ae68006dd5256628f4015081adbad6ab3bfeae7486e1ef01"
+    },
+    {
+      "training_seed": 0,
+      "condition": "none",
+      "checkpoint_sha256": "d7fb78796ecb880bb5eeecd47d97c800fa34d34cf93e562933b6e5cbcb298d07"
+    },
+    {
+      "training_seed": 0,
+      "condition": "executed",
+      "checkpoint_sha256": "dc59af1cbc043b94b22842dfd5e6731e4b01bbdd57e64557c0cd8e5f5535fb24"
+    },
+    {
+      "training_seed": 0,
+      "condition": "tanh2",
+      "checkpoint_sha256": "9d2acccb8bc0d1a4adfd5753a22549682e0d84cf2eedb04381faa15d6a7e5b16"
+    },
+    {
+      "training_seed": 0,
+      "condition": "l2",
+      "checkpoint_sha256": "bf7df55816b902d7dd3b5f33651a2d08f209d9e0ae938e165c2e108a1fa435d9"
+    },
+    {
+      "training_seed": 1,
+      "condition": "latent",
+      "checkpoint_sha256": "8d8998e6b371f17084b65f163dfdbb490a0201e0e882446e78505095bfd33411"
+    },
+    {
+      "training_seed": 1,
+      "condition": "none",
+      "checkpoint_sha256": "b0b7aefba786e838123be1c0d8bf0fa8c57f7811a836b39d0df33ececf25bc5e"
+    },
+    {
+      "training_seed": 1,
+      "condition": "executed",
+      "checkpoint_sha256": "1403034fee035986929644ebc19ac95814b24931df08bbbe0862e3e42f62b2ba"
+    },
+    {
+      "training_seed": 1,
+      "condition": "tanh2",
+      "checkpoint_sha256": "540dbcc6ffd429143e5f279cb0a834018151676cdf557d4e43bb658c6b6e52bf"
+    },
+    {
+      "training_seed": 1,
+      "condition": "l2",
+      "checkpoint_sha256": "c7399edee2c8f320f06fd970f70e8cc015ddbfec63e381a8dff1afa6297a5931"
+    },
+    {
+      "training_seed": 2,
+      "condition": "latent",
+      "checkpoint_sha256": "4d0adbac6f52dc3f16b620768d922bd8a2ebced6afcc139578bf8f16419f38a8"
+    },
+    {
+      "training_seed": 2,
+      "condition": "none",
+      "checkpoint_sha256": "cf52ad05aee740cfac91b255f43789458605d888fce92072a2bce0bfffd6715f"
+    },
+    {
+      "training_seed": 2,
+      "condition": "executed",
+      "checkpoint_sha256": "da61995ec254a357fd86568d0e1267d620dcbdbd5d8b0cb8fe69d7dae882ff23"
+    },
+    {
+      "training_seed": 2,
+      "condition": "tanh2",
+      "checkpoint_sha256": "f016b7ec7e2b494d6d236dcd5f6978df8f15b93d657b1113fedcf99d6c725a10"
+    },
+    {
+      "training_seed": 2,
+      "condition": "l2",
+      "checkpoint_sha256": "9777d75101267224c42be12d53cab09d50ebd7b77cdeee64c58fb8ee5a761779"
+    }
+  ],
+  "output_crosswalk": {
+    "Table 4": {
+      "inputs": [
+        "data/original/dogeval_latent_s0.json",
+        "data/original/dogeval_latent_s1.json",
+        "data/original/dogeval_latent_s2.json",
+        "data/original/dogeval_executed_s0.json",
+        "data/original/dogeval_executed_s1.json",
+        "data/original/dogeval_executed_s2.json",
+        "data/original/dogeval_none_s0.json",
+        "data/original/dogeval_none_s1.json",
+        "data/original/dogeval_none_s2.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s2_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s2_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s2_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s2_3000320.json"
+      ],
+      "summary": "data/rebuttal/results/sweep_summary.json",
+      "code": [
+        "code_snapshots/ppo_dog_entropy_space.py",
+        "code_snapshots/eval_dog_checkpoints.py",
+        "code_snapshots/rebuttal/summarize_sweep.py",
+        "verify_summaries.py"
+      ],
+      "checkpoint_hash_records": "coefficient_evaluations"
+    },
+    "Table 11": {
+      "inputs": [
+        "data/original/dogeval_latent_s0.json",
+        "data/original/dogeval_latent_s1.json",
+        "data/original/dogeval_latent_s2.json",
+        "data/original/dogeval_executed_s0.json",
+        "data/original/dogeval_executed_s1.json",
+        "data/original/dogeval_executed_s2.json",
+        "data/original/dogeval_none_s0.json",
+        "data/original/dogeval_none_s1.json",
+        "data/original/dogeval_none_s2.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.0003_s2_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.0003_s2_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_latent_c0.003_s2_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s0_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s1_3000320.json",
+        "data/rebuttal/results/sweep/dogeval_dog_executed_c0.003_s2_3000320.json"
+      ],
+      "summary": "data/rebuttal/results/sweep_summary.json",
+      "code": [
+        "code_snapshots/rebuttal/summarize_sweep.py",
+        "verify_summaries.py"
+      ],
+      "checkpoint_hash_records": "coefficient_evaluations"
+    },
+    "Table 5": {
+      "inputs": [
+        "data/rebuttal/shared_cache/dog_common_state/pooled_policy_executed_s0.npz",
+        "data/rebuttal/shared_cache/dog_common_state/pooled_policy_executed_s1.npz",
+        "data/rebuttal/shared_cache/dog_common_state/pooled_policy_executed_s2.npz"
+      ],
+      "frozen_records": [
+        "data/rebuttal/results/estimator/estimator_audit.json",
+        "data/rebuttal/results/estimator/seed_summary.csv",
+        "data/rebuttal/results/estimator/batch_summary.csv"
+      ],
+      "code": [
+        "code_snapshots/rebuttal/estimator_variance.py",
+        "replay_estimator.py",
+        "verify_summaries.py"
+      ],
+      "checkpoint_hash_records": "coefficient_evaluations: executed_c0.001 seeds 0,1,2; NPZ metadata"
+    },
+    "Figure 7": {
+      "inputs": [
+        "data/rebuttal/results/per_actuator/per_actuator_results.json",
+        "data/rebuttal/results/per_actuator/per_actuator_all_donors.csv",
+        "data/original/common_state_dog.json"
+      ],
+      "code": [
+        "code_snapshots/common_state_dog.py",
+        "code_snapshots/rebuttal/per_actuator_analysis.py",
+        "code_snapshots/rebuttal/generate_per_actuator_revision.py",
+        "replot_figure7.py",
+        "verify_summaries.py"
+      ],
+      "checkpoint_hash_records": "common_state_donor_checkpoint_hashes"
+    },
+    "Original presentation corrections": {
+      "inputs": [
+        "data/original/verify_table1_CANONICAL_FINAL.json",
+        "data/original/verify_table1_beta_FIXED2.json",
+        "data/original/common_state_dog.json",
+        "data/original/tanh_eval_Ha_145M.json",
+        "data/original/tanh_eval_Ha_145M_s1.json",
+        "data/original/tanh_eval_Ha_145M_s2.json",
+        "data/original/tanh_eval_Hu_145M.json",
+        "data/original/tanh_eval_Hu_145M_s1.json",
+        "data/original/tanh_eval_Hu_145M_s2.json",
+        "data/original/tanh_eval_noent_145M.json",
+        "data/original/tanh_eval_noent_145M_s1.json",
+        "data/original/tanh_eval_noent_145M_s2.json",
+        "data/original/dogeval_tanh2_s0.json",
+        "data/original/dogeval_tanh2_s1.json",
+        "data/original/dogeval_tanh2_s2.json",
+        "data/original/mugrad_Hu145_s1786.json",
+        "data/original/mugrad_Hu145_s2795.json",
+        "data/original/mugrad_Hu145_s3804.json",
+        "data/original/mugrad_Hu145_s4813.json",
+        "data/original/mugrad_Hu145_s5822.json",
+        "data/original/mugrad_Hu145_s6831.json",
+        "data/original/mugrad_Hu145_s777.json",
+        "data/original/mugrad_Hu145_s7840.json",
+        "data/original/mugrad_Hu145_s8849.json",
+        "data/original/mugrad_Hu145_s9858.json",
+        "data/original/doggrad_executed_s0.json",
+        "data/original/doggrad_executed_s1.json",
+        "data/original/doggrad_executed_s2.json"
+      ],
+      "code": [
+        "verify_summaries.py"
+      ],
+      "note": "Original records are unchanged numerically; sample SD is recomputed from per-seed records rather than using legacy population-SD aggregates."
+    }
+  },
+  "omitted": [
+    "checkpoint weights",
+    "simulator/model/motion assets",
+    "complete training logs",
+    "raw donor-state buffers"
+  ],
+  "documentation_revision": {
+    "date": "2026-12-09",
+    "source_archive_sha256": "707a1f64b8f858a8766cddf63cf89d56d83bac79abcc9ccd171682b2d35c8ae3",
+    "files_updated": [
+      "README.txt"
+    ]
+  }
+}

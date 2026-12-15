@@ -1,0 +1,14 @@
+{
+ "seed": 1,
+ "checkpoint": ".\\checkpoints_motor_seed1\\ppo_78000000_steps.zip",
+ "checkpoint_sha256_12": "cf4626a42c22",
+ "checkpoint_steps": 78000000,
+ "protocol": "canonical (myoleg_eval_core)",
+ "eval_core_sha256_12": "19cebc1faa61",
+ "n_actions": 408128,
+ "R_stoch_mean": 13019.788861348554,
+ "pct_ge_090": 10.08360122314568,
+ "pct_ge_095": 9.398031989963933,
+ "core_saturation_pct": 9.398031989963933,
+ "selfcheck_pct95_equals_core": true
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/figures/
+/october/replayed_results/
+/original/checkpoints*/
+/original/rebuttal_20261009/
+/original/02_01.c3d
+/original/hybrid_model_path.txt
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.blg
+/paper/main.pdf
