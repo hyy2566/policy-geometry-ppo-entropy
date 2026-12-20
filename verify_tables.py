@@ -9,6 +9,7 @@ over ten frozen buffers, in units of 1e-3. Tables 9 and 10 describe settings.
 
 import csv
 import json
+import re
 from math import atanh, erfc, exp, sqrt
 from pathlib import Path
 from statistics import mean, stdev
@@ -198,7 +199,61 @@ def results():
     return tables
 
 
+def paper_rows():
+    """Read result cells in the order and precision used by the LaTeX manuscript."""
+    source = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    body = source.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    abstract = " ".join(line.strip() for line in body.splitlines()
+                        if line.strip() and not line.lstrip().startswith("%"))
+    if abstract.replace(r"\%", "%") != (ROOT / "paper" / "abstract.txt").read_text(encoding="utf-8").strip():
+        raise ValueError("The plain-text abstract differs from the manuscript")
+    tables = re.findall(r"\\begin\{tabular\}(.*?)\\end\{tabular\}", source, re.S)
+    if len(tables) != 11:
+        raise ValueError("Expected eleven tabular environments in paper/main.tex")
+    for number, reference in EXPECTED.items():
+        data = tables[number - 1].split(r"\midrule", 1)[1]
+        lines = []
+        for line in data.splitlines():
+            if "&" not in line:
+                continue
+            if number == 8 and line.lstrip().startswith("&"):
+                # Each condition's confidence intervals occupy a second line.
+                lines[-1] += line
+            else:
+                lines.append(line)
+        skip = 2 if number in (4, 6, 11) else 1
+        if len(lines) != len(reference):
+            raise ValueError(f"Unexpected number of rows in Table {number}")
+        for name, line in zip(reference, lines):
+            results = " ".join(line.split("&")[skip:])
+            printed = re.findall(r"-?\d+(?:\.\d+)?", results)
+            if printed != reference[name].split():
+                raise ValueError(f"Table {number}, row {name}: manuscript values differ from the release")
+    return source
+
+
+def verify_motor(source):
+    """Check both motor margins on one set of CPU rollouts and verify their citations."""
+    from motor_cpu.verify_cpu import run
+
+    margins = run(ROOT / "motor_cpu" / "records", ROOT)
+    mu, sd = margins["0.90"]
+    strict, strict_sd = margins["0.95"]
+    text = f"{mu:.2f}" + r"\%"
+    pair = text + r"\pm" + f"{sd:.2f}" + r"\%"
+    table = f"{strict:.2f}" + r"\pm" + f"{strict_sd:.2f}"
+    introduction = source.split(r"\section{Introduction}", 1)[1].split(r"\section{Related Work}", 1)[0]
+    motor_section = source.split(r"\label{sec:isolation}", 1)[1].split(r"\subsection{", 1)[0]
+    figure_a = source.split(r"\caption{Boundary occupancy in MyoLeg.", 1)[1].split(r"\emph{B.}", 1)[0]
+    if text not in introduction or table not in motor_section or pair not in motor_section:
+        raise ValueError("Motor results differ in the Introduction, Section 5.1 or Table 1")
+    if pair not in figure_a or f"{strict:.2f}" + r"\%" not in figure_a:
+        raise ValueError("Motor results differ in the Figure 2A caption")
+    print("PASS: CPU motor comparison agrees with the Introduction, Section 5.1, Table 1 and Figure 2A.")
+
+
 def main():
+    source = paper_rows()
     tables = results()
     total = 0
     for table, targets in EXPECTED.items():
@@ -215,6 +270,7 @@ def main():
         print(f"Table {table}: {count} values verified")
         total += count
     print(f"PASS: {total} values match at the precision printed in the paper.")
+    verify_motor(source)
 
 
 if __name__ == "__main__":

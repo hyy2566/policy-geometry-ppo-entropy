@@ -1,0 +1,272 @@
+{
+  "seed": 2,
+  "checkpoint": "checkpoints_motor_seed2/ppo_78000000_steps.zip",
+  "checkpoint_sha256": "bee60bf59cf7b6ad08f22b7d8f228275af1ff97af631e2d3536566554083196e",
+  "steps": 78000000,
+  "device": "cpu",
+  "execution": "stochastic",
+  "protocol": "canonical",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "stable_baselines3": "2.7.1",
+    "mujoco": "3.3.0",
+    "numpy": "2.0.2",
+    "gymnasium": "0.29.1",
+    "python": "3.9.25"
+  },
+  "inputs_sha256": {
+    "myoleg_eval_core.py": "19cebc1faa617ebe7a1376efa3c11fb694837ee830a3d2bb652fa0af11ae60a1",
+    "myoleg_hybrid_env.py": "1178da15996cd57889e500325e45a588ad626ab0129bb786934d4fe9dc3617a4",
+    "myoleg_torque_env_v3.py": "be467efdb638232a8c5c6b7f047956057a89e1d6cb7101b36a04a70c3fc35370",
+    "verify_table1_CANONICAL_FINAL.json": "1e9a081c95d4fb3742649c20e6b9e6940074c80d5bf16feb06b886815d2a9ff0",
+    "fig_traces.json": "0585cb6814f763b0628d37a9b029232bfca2f9dbc3ee7e214516fafc9f4f1462",
+    "02_01.c3d": "a272d142c2bdd3eed937238cb029a450ea46224cdaa500ab3b58f1c5e7308063",
+    "myolegs_hybrid.xml": "a05552ab67f999832283952e3d6ac9a8eb5c3d5f8a80e82012ff8a599430fd4f"
+  },
+  "actions_sha256": "6b5ff5e645be2ba1fa3e8c6c6ff70f0edd4cab92b6703a2bc0f8ffcc49ea7ecf",
+  "n_components": 398342,
+  "pct_ge_090": 10.391824110939845,
+  "pct_ge_095": 9.602301539882815,
+  "episodes": [
+    {
+      "episode_seed": 0,
+      "steps": 1000,
+      "return": 13175.473474982578,
+      "n_components": 14000,
+      "hits_090": 1424,
+      "hits_095": 1317
+    },
+    {
+      "episode_seed": 1,
+      "steps": 1000,
+      "return": 14167.892398311047,
+      "n_components": 14000,
+      "hits_090": 1361,
+      "hits_095": 1267
+    },
+    {
+      "episode_seed": 2,
+      "steps": 1000,
+      "return": 13378.49260839091,
+      "n_components": 14000,
+      "hits_090": 1300,
+      "hits_095": 1224
+    },
+    {
+      "episode_seed": 3,
+      "steps": 776,
+      "return": 6987.094836310271,
+      "n_components": 10864,
+      "hits_090": 1330,
+      "hits_095": 1225
+    },
+    {
+      "episode_seed": 4,
+      "steps": 1000,
+      "return": 13134.383860030035,
+      "n_components": 14000,
+      "hits_090": 1387,
+      "hits_095": 1291
+    },
+    {
+      "episode_seed": 5,
+      "steps": 1000,
+      "return": 11962.173396640615,
+      "n_components": 14000,
+      "hits_090": 1375,
+      "hits_095": 1252
+    },
+    {
+      "episode_seed": 6,
+      "steps": 1000,
+      "return": 12709.443132699793,
+      "n_components": 14000,
+      "hits_090": 1405,
+      "hits_095": 1278
+    },
+    {
+      "episode_seed": 7,
+      "steps": 1000,
+      "return": 9526.546270709736,
+      "n_components": 14000,
+      "hits_090": 1483,
+      "hits_095": 1354
+    },
+    {
+      "episode_seed": 8,
+      "steps": 981,
+      "return": 9081.02965131802,
+      "n_components": 13734,
+      "hits_090": 1653,
+      "hits_095": 1541
+    },
+    {
+      "episode_seed": 9,
+      "steps": 1000,
+      "return": 11602.691979935014,
+      "n_components": 14000,
+      "hits_090": 1539,
+      "hits_095": 1407
+    },
+    {
+      "episode_seed": 10,
+      "steps": 1000,
+      "return": 13711.240452853937,
+      "n_components": 14000,
+      "hits_090": 1366,
+      "hits_095": 1255
+    },
+    {
+      "episode_seed": 11,
+      "steps": 1000,
+      "return": 9981.618197904714,
+      "n_components": 14000,
+      "hits_090": 1597,
+      "hits_095": 1476
+    },
+    {
+      "episode_seed": 12,
+      "steps": 453,
+      "return": 4286.603131684783,
+      "n_components": 6342,
+      "hits_090": 759,
+      "hits_095": 688
+    },
+    {
+      "episode_seed": 13,
+      "steps": 1000,
+      "return": 13788.146665585811,
+      "n_components": 14000,
+      "hits_090": 1334,
+      "hits_095": 1239
+    },
+    {
+      "episode_seed": 14,
+      "steps": 1000,
+      "return": 13038.401361510403,
+      "n_components": 14000,
+      "hits_090": 1449,
+      "hits_095": 1341
+    },
+    {
+      "episode_seed": 15,
+      "steps": 1000,
+      "return": 13549.036755532035,
+      "n_components": 14000,
+      "hits_090": 1395,
+      "hits_095": 1291
+    },
+    {
+      "episode_seed": 16,
+      "steps": 814,
+      "return": 6911.283546430914,
+      "n_components": 11396,
+      "hits_090": 1414,
+      "hits_095": 1289
+    },
+    {
+      "episode_seed": 17,
+      "steps": 1000,
+      "return": 12663.113230105679,
+      "n_components": 14000,
+      "hits_090": 1337,
+      "hits_095": 1257
+    },
+    {
+      "episode_seed": 18,
+      "steps": 1000,
+      "return": 13635.935776455235,
+      "n_components": 14000,
+      "hits_090": 1331,
+      "hits_095": 1212
+    },
+    {
+      "episode_seed": 19,
+      "steps": 1000,
+      "return": 12699.200208270979,
+      "n_components": 14000,
+      "hits_090": 1443,
+      "hits_095": 1333
+    },
+    {
+      "episode_seed": 20,
+      "steps": 1000,
+      "return": 13751.240097143456,
+      "n_components": 14000,
+      "hits_090": 1377,
+      "hits_095": 1292
+    },
+    {
+      "episode_seed": 21,
+      "steps": 484,
+      "return": 3250.960632807918,
+      "n_components": 6776,
+      "hits_090": 993,
+      "hits_095": 926
+    },
+    {
+      "episode_seed": 22,
+      "steps": 1000,
+      "return": 13132.508715646165,
+      "n_components": 14000,
+      "hits_090": 1453,
+      "hits_095": 1337
+    },
+    {
+      "episode_seed": 23,
+      "steps": 1000,
+      "return": 13675.094998468736,
+      "n_components": 14000,
+      "hits_090": 1390,
+      "hits_095": 1301
+    },
+    {
+      "episode_seed": 24,
+      "steps": 1000,
+      "return": 14475.27657387671,
+      "n_components": 14000,
+      "hits_090": 1358,
+      "hits_095": 1263
+    },
+    {
+      "episode_seed": 25,
+      "steps": 1000,
+      "return": 10287.096241969308,
+      "n_components": 14000,
+      "hits_090": 1467,
+      "hits_095": 1337
+    },
+    {
+      "episode_seed": 26,
+      "steps": 1000,
+      "return": 12732.520174520592,
+      "n_components": 14000,
+      "hits_090": 1430,
+      "hits_095": 1326
+    },
+    {
+      "episode_seed": 27,
+      "steps": 1000,
+      "return": 13093.86305900805,
+      "n_components": 14000,
+      "hits_090": 1337,
+      "hits_095": 1240
+    },
+    {
+      "episode_seed": 28,
+      "steps": 1000,
+      "return": 13699.337169846878,
+      "n_components": 14000,
+      "hits_090": 1396,
+      "hits_095": 1298
+    },
+    {
+      "episode_seed": 29,
+      "steps": 945,
+      "return": 8854.659508927089,
+      "n_components": 13230,
+      "hits_090": 1512,
+      "hits_095": 1393
+    }
+  ]
+}
