@@ -51,7 +51,7 @@ C_HA = '#009E73'      # executed entropy H(a), green
 C_MOTOR = '#56B4E9'   # motor reference, sky blue
 C_FILTER = '#CC79A7'  # clipped-Gaussian muscle, reddish purple
 C_GREY = '#666666'
-COND = {'latent': (C_HU, r'$H(u)$ latent'), 'none': (C_NONE, 'no entropy'),
+COND = {'latent': (C_HU, r'$H(u)$ latent'), 'none': (C_NONE, 'No bonus'),
         'executed': (C_HA, r'$H(a)$ executed')}
 
 plt.rcParams.update({
@@ -346,7 +346,7 @@ def figure3(args):
     ax.set_xlim(90, 146)
     ax.set_xlabel('steps (millions)')
     ax.set_ylabel(r'$\overline{\log\sigma}$')
-    ax.set_title('Late training\n' + r'No entropy vs. $H(a)$', loc='left', fontsize=8)
+    ax.set_title('Late training\n' + r'No bonus vs. $H(a)$', loc='left', fontsize=8)
     panel_label(ax, 'A2', dx=-0.29)
 
     # -- B: the four-cell decomposition, the counter-intuitive part ----------
@@ -382,7 +382,7 @@ def figure3(args):
     ax.set_ylabel('near-boundary occupancy (%)')
     ax.set_ylim(0, 80)
     ax.set_title('Mean-only, variance-only and total occupancy\n'
-                 r'No entropy has lower $P_{01}$ but higher $P_{11}$ than $H(a)$',
+                 r'No bonus has lower $P_{01}$ but higher $P_{11}$ than $H(a)$',
                  loc='left', fontsize=7.9)
     axi = ax.inset_axes([0.508, 0.51, 0.174, 0.36])
     for ci, k in enumerate(('none', 'executed')):
@@ -392,7 +392,7 @@ def figure3(args):
         axi.plot([ci] * len(v), v, 'o', ms=2.2, mfc='white', mec='black',
                  mew=0.5, linestyle='none')
     axi.set_xticks([0, 1])
-    axi.set_xticklabels(['none', r'$H(a)$'], fontsize=6)
+    axi.set_xticklabels(['No bonus', r'$H(a)$'], fontsize=6)
     axi.tick_params(labelsize=6, length=2)
     axi.set_title(r'$P_{01}$ enlarged', fontsize=6.5, pad=2)
     for sp in axi.spines.values():
@@ -425,7 +425,7 @@ def figure3(args):
                         mew=0.6, zorder=3)
         ax.axhline(0, color='black', lw=0.8)
         ax.set_xticks(range(3))
-        ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
+        ax.set_xticklabels([r'$H(u)$', 'No bonus', r'$H(a)$'])
         ax.set_ylabel(r'$\partial L_{\mathrm{actor}}/\partial\log\sigma$',
                       fontsize=8)
         ax.ticklabel_format(axis='y',style='sci',scilimits=(-3,-3),useMathText=True)
@@ -494,8 +494,8 @@ def figure4(args):
     pe = np.mean([F[('executed', s)]['stochastic']['same_state']['P01']
                   for s in (0, 1, 2) if ('executed', s) in F])
     ax.set_ylim(0, 56)
-    ax.annotate(f'none: {pn:.3f}%\n' + rf'$H(a)$: {pe:.3f}%', xy=(2.13, 0.6),
-                xytext=(2.48, 27), fontsize=6.5, ha='right', va='center', color='#323232',
+    ax.annotate(f'No bonus: {pn:.3f}%\n' + rf'$H(a)$: {pe:.3f}%', xy=(2.13, 0.6),
+                xytext=(2.66, 29), fontsize=6.5, ha='right', va='center', color='#323232',
                 arrowprops=dict(arrowstyle='->', lw=0.55, color=C_GREY,
                                 shrinkA=1, shrinkB=2, connectionstyle='arc3,rad=-0.21'))
     ax.set_title('On-policy occupancy\n3 training seeds', loc='left', fontsize=7.8)
@@ -556,7 +556,7 @@ def figure4(args):
         ax.axhline(0, color='black', lw=0.8)
         ax.set_ylim(-0.08, 1.15)
         ax.set_xticks(range(3))
-        ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
+        ax.set_xticklabels([r'$H(u)$', 'No bonus', r'$H(a)$'])
         ax.set_ylabel(r'$\cos(\,g_{\mu,\mathrm{ent}},\ \mu\,)$')
         ax.set_title('Entropy-loss alignment\n' + r'Inward descent under $H(a)$',
                      loc='left', fontsize=7.5)
@@ -578,7 +578,7 @@ C_L2 = '#E69F00'        # orange, post-primary control
 # The figure carries no text about how they came to be run.
 OPPLANE = [
     ('latent',   C_HU,    'o', True,  r'$H(u)$'),
-    ('none',     C_NONE,  'o', True,  'no entropy'),
+    ('none',     C_NONE,  'o', True,  'No bonus'),
     ('executed', C_HA,    'o', True,  r'$H(a)$'),
     ('tanh2',    C_TANH2, 's', False, r'tanh$^2$ penalty'),
     ('l2',       C_L2,    'D', False, r'pre-tanh $\ell_2$'),
@@ -733,7 +733,7 @@ def figure6(args):
                     mew=0.55, zorder=3, linestyle='none')
     ax.set_yscale('log')
     ax.set_xticks(range(3))
-    ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
+    ax.set_xticklabels([r'$H(u)$', 'No bonus', r'$H(a)$'])
     ax.set_ylabel('opposite-boundary\nflips (Hz)')
     ax.legend(handles=[Patch(facecolor=C_GREY, alpha=0.80, label='stochastic'),
                        Patch(facecolor=C_GREY, alpha=0.35, hatch='///',
@@ -752,7 +752,7 @@ def figure6(args):
         ax.plot([ci] * len(v), v, 'o', ms=3.0, mfc='white', mec='black',
                 mew=0.7, zorder=3, linestyle='none')
     ax.set_xticks(range(3))
-    ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
+    ax.set_xticklabels([r'$H(u)$', 'No bonus', r'$H(a)$'])
     ax.set_ylabel('mean dwell in the\nnear-boundary set (steps)')
     ax.set_title('Near-boundary dwell\n(stochastic rollout)', loc='left', fontsize=8)
     panel_label(ax, 'B', dx=-0.32, dy=1.02)
@@ -766,7 +766,7 @@ def figure6(args):
         ax.plot([ci] * len(v), v, 'o', ms=3.0, mfc='white', mec='black',
                 mew=0.7, zorder=3, linestyle='none')
     ax.set_xticks(range(3))
-    ax.set_xticklabels([r'$H(u)$', 'none', r'$H(a)$'])
+    ax.set_xticklabels([r'$H(u)$', 'No bonus', r'$H(a)$'])
     ax.set_ylabel(r'deterministic $\langle |y_{t+1}-y_t| \rangle$')
     ax.set_title('Deterministic action\nvariation', loc='left', fontsize=8)
     panel_label(ax, 'C', dx=-0.32, dy=1.02)
