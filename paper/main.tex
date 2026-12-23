@@ -84,7 +84,7 @@ Continuous-control policies often map unbounded Gaussian samples to bounded actu
 a quadruped standing task with 38-dimensional
 actions, we recover the same ordering of total
 occupancy in separate sweeps of the boundary
-margin and entropy coefficient. Mean placement differences persist on shared states. Direct mean penalties and executed-action entropy can yield similar aggregate measures of mean placement yet substantially different variances and returns. Where PPO measures entropy shapes both mean placement and dispersion in ways that return alone can obscure.
+margin and entropy coefficient. Mean placement differences persist on shared states. Direct mean penalties and executed-action entropy can yield similar aggregate measures of mean placement yet substantially different variances and returns. Our findings reveal how the choice of entropy measurement space changes the direct gradients acting on the policy mean and dispersion, helping explain differences in policy geometry that return alone can obscure.
 \end{abstract}
 
 \clearpage
@@ -112,7 +112,7 @@ Figure~\ref{fig:overview} outlines the study. We make three contributions.
 \begin{itemize}[leftmargin=1.25em]
 \item \emph{Policy geometry diagnostics.} By varying mean placement and dispersion separately on the same states, we show that each can sustain high near-boundary occupancy in the 80-muscle MyoLeg policy.
 \item \emph{Direct effects of entropy regularization.} At fixed dispersion, latent entropy has zero direct gradient on the mean, while the executed-action entropy gradient points inward for each nonzero component. Measurements on frozen policies confirm this prediction.
-\item \emph{Cross-task evidence for policy design.} Across margins from 1\% to 10\%, two PPO implementations yield the same ordering of mean-only and total occupancy in MyoLeg and 38-dimensional Dog-Stand. In Dog-Stand, the pre-tanh $\ell_2$ penalty and \Ha{} yield similar aggregate measures of mean placement but different variances and returns.
+\item \emph{Cross-task evidence for policy design.} Across margins from 1\% to 10\%, two PPO implementations yield the same ordering of mean-only and total occupancy in MyoLeg and 38-dimensional Dog-Stand. In Dog-Stand, the pre-tanh $\ell_2$ penalty and \Ha{} yield similar aggregate measures of mean placement but different variances and returns. These findings motivate evaluating policy geometry alongside task return in bounded continuous control.
 \end{itemize}
 
 Code, evaluation records, and trained policy checkpoints are available at \url{https://github.com/hyy2566/policy-geometry-ppo-entropy}.
@@ -163,7 +163,7 @@ conditions to isolate the effect of measuring entropy before or after the action
 \subsection{Action regularization and policy behavior}
 Action regularization can also change the commands a controller issues. CAPS encourages smooth state-to-action mappings and control sequences~\citep{mysore2021caps}. Our tanh-squared and pre-tanh $\ell_2$ controls penalize the mean at each state. They test whether a direct penalty can reproduce the centering observed under executed-action entropy without penalizing temporal action differences or local sensitivity to changes in state.
 
-Musculoskeletal tasks illustrate why the actuator model matters when interpreting policy behavior. MyoSuite and related neuromusculoskeletal benchmarks model many bounded muscle activations on one articulated body~\citep{caggiano2022myosuite,kidzinski2018learning,caggiano2024myochallenge}. Specialized architectures address the challenges of exploration and control in these high-dimensional systems~\citep{schumacher2022deprl,chiappa2023lattice,lee2019scalable}. Muscle activation dynamics can themselves affect optimized trajectories~\citep{anderson2001dynamic,vandenbogert2025}. We therefore test the role of those dynamics before attributing frequent boundary actions to the learning objective.
+Musculoskeletal tasks illustrate why the actuator model matters when interpreting policy behavior. MyoSuite and related neuromusculoskeletal benchmarks model many bounded muscle activations on one articulated body~\citep{caggiano2022myosuite,kidzinski2018learning,caggiano2024myochallenge}. Specialized architectures address the challenges of exploration and control in these high-dimensional systems~\citep{schumacher2022deprl,chiappa2023lattice,lee2019scalable}. Muscle activation dynamics can themselves affect optimized trajectories~\citep{anderson2001dynamic,vandenbogert2025}. We therefore test the role of those dynamics before attributing frequent boundary actions to the learning objective. These approaches address different aspects of action generation and control. Our diagnostics complement them by separating the contributions of mean placement and dispersion to near-boundary action occupancy on the same visited states.
 
 \section{Theoretical Analysis and Policy Diagnostics}
 \label{sec:geometry}

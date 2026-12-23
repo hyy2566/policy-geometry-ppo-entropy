@@ -4,13 +4,13 @@
 
 Yiyang He, Zhichun Zhou, Ziwei Wang, Tao Xue and Haolin Fei
 
-[Paper](paper/11675_TMLR_CameraReady.pdf) · [OpenReview](https://openreview.net/forum?id=Wz8kfzhWWM) · [LaTeX](paper/main.tex) · [Downloads and checkpoints](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.2)
+[Paper](paper/11675_TMLR_CameraReady.pdf) · [OpenReview](https://openreview.net/forum?id=Wz8kfzhWWM) · [LaTeX](paper/main.tex) · [Downloads and checkpoints](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.3)
 
-[Download the LaTeX project](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.2/11675_TMLR_CameraReady_LaTeX.zip) · [CPU motor records](motor_cpu/) · [October supplement](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.2/11675_October_supplement.zip) · [SHA-256 checksums](SHA256SUMS.txt)
+[Download the LaTeX project](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.3/11675_TMLR_CameraReady_LaTeX.zip) · [CPU motor records](motor_cpu/) · [October supplement](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.3/11675_October_supplement.zip) · [SHA-256 checksums](SHA256SUMS.txt)
 
 Why does a bounded policy keep reaching its action limits? The learned mean can lie near a bound, or sampling noise can push actions there. We separate these effects on the same visited states in MyoLeg and Dog-Stand. For a tanh-transformed Gaussian at fixed dispersion, maximizing entropy after the transform has a direct gradient that pulls a free nonzero latent mean toward zero. The return ranking varies between tasks.
 
-Version 1.1.2 contains the 28-page camera-ready paper and its [abstract](paper/abstract.txt). Section 5.1 separates mean placement from dispersion on the same states. Sections 5.2 and 5.3 report the entropy comparisons. Sections 5.4–5.6 cover mean penalties, temporal behavior, and sensitivity analyses.
+Version 1.1.3 contains the 28-page camera-ready paper and its [abstract](paper/abstract.txt). Section 5.1 separates mean placement from dispersion on the same states. Sections 5.2 and 5.3 report the entropy comparisons. Sections 5.4–5.6 cover mean penalties, temporal behavior, and sensitivity analyses.
 
 The figures and tables label the stochastic baseline **No bonus**. This condition uses no entropy bonus or direct mean penalty. The archived data use the keys `none` and `noent` for this baseline.
 
@@ -48,7 +48,7 @@ python verify_files.py
 | Tables 6 and 7 | [MyoLeg margins](original/margin_myoleg.json), [Dog-Stand margins](original/margin_dog.json) and [shared states](original/common_state_dog.json) |
 | Tables 9 and 10 | [Environment and checkpoint metadata](original/release_manifest.json), [MyoLeg training](original/step2_train_muscle_tanh_env.py) and [Dog-Stand training](original/ppo_dog_entropy_space.py) |
 
-The original and October archives are byte-identical to those in v1.0.0. The August README, table numbering, anonymous URL, checkpoint plans and plotting scripts in `original/` describe that earlier snapshot. Use this page, the root scripts and the [v1.1.2 release](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.2) for the camera-ready paper.
+The original and October archives are byte-identical to those in v1.0.0. The August README, table numbering, anonymous URL, checkpoint plans and plotting scripts in `original/` describe that earlier snapshot. Use this page, the root scripts and the [v1.1.3 release](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.3) for the camera-ready paper.
 
 ## Recreate the plots and estimator analysis
 
@@ -64,13 +64,13 @@ The figure scripts write to `figures/`. Figure 1 is a TikZ diagram in the paper.
 
 ## Download trained policies
 
-[Release v1.1.2](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.2) includes the paper, LaTeX, [CPU replay package](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.2/11675_Motor_CPU_Records.zip), October supplement and the following three checkpoint archives. The checkpoint archives and October supplement have the same hashes as in v1.0.0.
+[Release v1.1.3](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.3) includes the paper, LaTeX, [CPU replay package](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.3/11675_Motor_CPU_Records.zip), October supplement and the following three checkpoint archives. The checkpoint archives and October supplement have the same hashes as in v1.0.0.
 
 | Download | Files | Contents |
 | --- | ---: | --- |
-| [MyoLeg controls](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.2/MyoLeg_controls.zip) | 18 | Table 1 configurations, including both terminal and selected symmetric-time-constant checkpoints |
-| [MyoLeg entropy comparison](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.2/MyoLeg_entropy.zip) | 9 | Three entropy conditions, three training seeds, 145,022,976 environment steps |
-| [Dog-Stand sweep](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.2/DogStand_sweep.zip) | 12 | Two additional nonzero coefficients, two entropy objectives and three seeds |
+| [MyoLeg controls](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.3/MyoLeg_controls.zip) | 18 | Table 1 configurations, including both terminal and selected symmetric-time-constant checkpoints |
+| [MyoLeg entropy comparison](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.3/MyoLeg_entropy.zip) | 9 | Three entropy conditions, three training seeds, 145,022,976 environment steps |
+| [Dog-Stand sweep](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.3/DogStand_sweep.zip) | 12 | Two additional nonzero coefficients, two entropy objectives and three seeds |
 
 The original [Dog-Stand checkpoints](original/dog_runs_final3m/) are already in the repository. They include 15 final policies and their intermediate saves. The October sweep reuses the original no-entropy runs and the two original entropy conditions at 0.001.
 
