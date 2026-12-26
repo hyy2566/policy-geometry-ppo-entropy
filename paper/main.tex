@@ -17,14 +17,10 @@
 \usepackage[section]{placeins}
 \usepackage{etoolbox}
 \renewcommand{\floatpagefraction}{0.82}
-\renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.88}
-\renewcommand{\textfraction}{0.08}
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
 \setlength{\intextsep}{11pt plus 2pt minus 2pt}
 \setlength{\floatsep}{11pt plus 2pt minus 2pt}
-\clubpenalty=5000
-\widowpenalty=5000
 \displaywidowpenalty=5000
 \makeatletter
 \setlength{\@fptop}{0pt}
@@ -80,42 +76,52 @@
 \begin{abstract}
 % Continuous-control policies often sample actions from Gaussian distributions with unbounded support and subsequently transform them to satisfy prescribed action bounds. The space in which PPO measures entropy affects where the state-conditioned policy mean lies relative to the action bounds. In an 80-muscle MyoLeg walking task, a clipped Gaussian policy places 89.07\% of individual action components within 5\% of a bound, and a counterfactual decomposition on the same visited states shows that both mean placement and dispersion are individually sufficient for high occupancy. For a tanh-transformed Gaussian, latent entropy \Hu{} has zero direct gradient with respect to the mean. The gradient of executed-action entropy \Ha{} with respect to the mean is $-2\mathbb{E}[\tanh u]$, so entropy maximization pulls nonzero means toward zero. Across three matched MyoLeg seeds, total near-boundary occupancy of individual action components is 71.42\%, 29.76\%, and 18.83\% under \Hu{}, no entropy, and \Ha{}, respectively. At the 5\% margin, no entropy yields the lowest variance-only occupancy, while \Ha{} yields the lowest mean-only occupancy. A 38-dimensional Dog-Stand replication with an independent, CleanRL-based PPO implementation reproduces the descending order (\Hu{}, no entropy, \Ha{}) for both mean-only and total occupancy at the tested boundary margins from 1\% to 10\%. The mean-only ordering also holds on shared states. Both orderings persist across three entropy coefficients in Dog-Stand. The \Ha{} policy trained with entropy coefficient $10^{-3}$ and the pre-tanh $\ell_2$ control have similar aggregate mean-action summaries, yet the policies differ by 0.60 in mean log standard deviation and 129 points in stochastic return. Entropy measurement space is therefore a coupled mean--variance design choice that task return alone does not reveal.
 
-Continuous-control policies often map unbounded Gaussian samples to bounded actuator commands. Gaussian entropy alone need not reflect how much those commands vary. We study how measuring entropy before or after this mapping affects policies learned by proximal policy optimization (PPO). In an 80-muscle MyoLeg walking task, a clipped Gaussian PPO policy achieves high return while placing 89.07\% of individual action components within 5\% of either bound, relative to the full action range. On the same visited states, we remove sampling noise in one test and center the mean while retaining the noise in another. Mean placement and dispersion can each sustain high near-boundary occupancy. We then replace clipping with a tanh transform and hold it fixed across three entropy conditions. We derive the direct entropy gradients and measure them on frozen policies. Latent Gaussian entropy increases with dispersion and is independent of the mean. At fixed dispersion, the gradient of executed-action entropy with respect to each nonzero latent mean points toward zero. Across three matched MyoLeg seeds, occupancy is 71.42\% with latent entropy, 29.76\% without an entropy bonus, and 18.83\% with executed-action entropy. Removing the bonus yields lower dispersion yet higher occupancy than rewarding executed-action entropy. Using a second PPO implementation on Dog-Stand,
-a quadruped standing task with 38-dimensional
-actions, we recover the same ordering of total
-occupancy in separate sweeps of the boundary
-margin and entropy coefficient. Mean placement differences persist on shared states. Direct mean penalties and executed-action entropy can yield similar aggregate measures of mean placement yet substantially different variances and returns. Our findings reveal how the choice of entropy measurement space changes the direct gradients acting on the policy mean and dispersion, helping explain differences in policy geometry that return alone can obscure.
+Continuous-control policies often map unbounded Gaussian samples to bounded actuator commands. Gaussian entropy alone need not reflect how much those commands vary. We study how measuring entropy before or after this mapping affects policies learned by proximal policy optimization (PPO). In an 80-muscle MyoLeg walking task, a clipped Gaussian PPO policy achieves high return while placing 89.07\% of individual action components within 5\% of either bound, relative to the full action range. On the same visited states, we remove sampling noise in one test and center the mean while retaining noise in the other. Mean placement and dispersion can each sustain high occupancy near the boundary. We then replace clipping with a tanh transform and hold it fixed across three entropy conditions. We derive the direct entropy gradients and measure them on frozen policies. Latent Gaussian entropy increases with dispersion and is independent of the mean. At fixed dispersion, the gradient of executed-action entropy with respect to each nonzero latent mean points toward zero. Across three matched MyoLeg seeds, occupancy is 71.42\% with latent entropy, 29.76\% without an entropy bonus, and 18.83\% with executed-action entropy. Removing the bonus yields lower dispersion yet higher occupancy than rewarding executed-action entropy. Using a second PPO implementation on Dog-Stand, a quadruped standing task with 38-dimensional actions, we recover the same ordering of total occupancy in separate sweeps of the boundary margin and entropy coefficient. Mean placement differences persist on shared states. Direct mean penalties and executed-action entropy can yield similar aggregate measures of mean placement yet substantially different variances and returns. Our findings reveal how the choice of entropy measurement space changes the direct gradients acting on the policy mean and dispersion, helping explain differences in policy geometry that return alone can obscure.
 \end{abstract}
 
 \clearpage
 
 \section{Introduction}
-Many continuous-control policies draw a \emph{latent} action from an unbounded Gaussian. Clipping or another transformation maps this sample to the bounded \emph{executed} action. Return alone can conceal how often that action approaches a limit.
+% Many continuous-control policies draw a \textit{latent} action from an unbounded Gaussian, with clipping or another transformation mapping this sample to the bounded \textit{executed} action. Return alone can conceal the extent to which the executed actions approach their limits. In an 80-muscle MyoLeg walking task with the standard activation filter, clipped-Gaussian PPO achieved high returns, yet roughly 89\% of individual muscle commands fell within 0.05 of either bound of $[0,1]$. At the same relative margin, the 14-actuator motor policies averaged 10.21\% near-boundary occupancy. Bypassing the muscle activation filter or making activation and deactivation time constants symmetric left occupancy nearly unchanged.
 
-In an 80-muscle MyoLeg walking task with the standard activation filter, clipped-Gaussian PPO achieved high returns, yet roughly 89\% of individual muscle commands fell within 0.05 of either bound of $[0,1]$. At the same relative margin, the 14-actuator motor policies averaged 10.21\% near-boundary occupancy (Section~\ref{sec:isolation}). Bypassing the muscle activation filter or making activation and deactivation time constants symmetric left occupancy nearly unchanged.
+% Such frequent near-boundary actions can arise from sampling noise or from the state-conditioned latent mean itself mapping near a limit. We call the latter \emph{mean extrusion}. In the clipped muscle policy, 82.12\% of latent mean components lie outside the executable interval. On the same visited states, removing sampling noise leaves 83.82\% of components near a bound, while centering the mean and retaining the learned dispersion leaves 77.51\% near a bound. Thus, reducing sampling noise alone is insufficient to eliminate near-boundary commands from the learned policy.
 
-Sampling noise can push a command toward a limit, or the state-conditioned latent mean can itself map near a limit. We call the latter \emph{mean extrusion}. In the clipped muscle policy, 82.12\% of latent mean components lie outside the executable interval. On the same visited states, removing sampling noise leaves 83.82\% of components near a bound. Centering the mean while retaining the learned dispersion leaves 77.51\% near a bound.
+% In PPO, rewarding latent entropy favors dispersion without acting directly on the mean. For a diagonal Gaussian $u\sim\mathcal{N}(\mu,\operatorname{diag}(\sigma^2))$,
+% \begin{equation}
+% H(u)=\sum_i\left(\log\sigma_i+\tfrac{1}{2}\log(2\pi e)\right),
+% \end{equation}
+% so the entropy loss has zero direct derivative with respect to $\mu_i$ and a constant derivative with respect to $\log\sigma_i$. The tanh map compresses samples near the bounds. Its log-Jacobian makes executed-action entropy depend on the mean and changes the derivative with respect to $\log\sigma_i$. At fixed dispersion, the executed-action entropy gradient points toward zero for every nonzero latent mean. Soft Actor-Critic (SAC) uses this Jacobian correction~\citep{haarnoja2018sac}. Its inclusion in the PPO entropy objective introduces a direct centering effect on the latent mean and modifies the incentive for dispersion. We investigate the consequences of these gradient differences for the learned \emph{policy geometry}. Holding the Gaussian family, tanh map, and PPO importance-ratio calculation fixed, we compare latent entropy \(\Hu{}\), executed-action entropy \(\Ha{}\), and stochastic sampling without an entropy bonus.\footnote{Code, evaluation records, and trained policy checkpoints are publicly available at \url{https://github.com/hyy2566/policy-geometry-ppo-entropy}.}
 
-In PPO, rewarding latent entropy favors dispersion without acting directly on the mean. For a diagonal Gaussian $u\sim\mathcal{N}(\mu,\operatorname{diag}(\sigma^2))$,
+% Across three MyoLeg seeds, \Hu{} produces the greatest dispersion and mean extrusion. Omitting the bonus gives the lowest variance-only occupancy at the default margin, yet both mean-only and total occupancy exceed those under \Ha{}. In 38-dimensional Dog-Stand, CleanRL PPO yields the same mean-only occupancy ranking across three seeds and three late checkpoints. The ranking persists on shared states and across margins from 1\% to 10\%. Both direct mean penalties in Dog-Stand yield lower mean-only occupancy than \Ha{}. These findings motivate reporting mean-only occupancy $P_{10}$ and variance-only occupancy $P_{01}$ alongside total occupancy and return. A high $P_{10}$ means that many commands remain near a limit without sampling noise. Both executed-action entropy and direct penalties can encourage more interior means, but the return ranking varies by task.
+
+Gaussian policies are widely used in continuous-control reinforcement learning, where an unbounded \textit{latent} action is mapped to a bounded \textit{executed} action through clipping or a nonlinear transformation. This mapping allows policies with markedly different latent distributions to achieve similar task returns while exhibiting substantially different patterns of actuator use. An illustrative example arises in an 80-muscle MyoLeg walking task with the standard activation filter: despite achieving high returns, a clipped-Gaussian PPO policy places roughly 89\% of individual muscle commands within 0.05 of either bound of $[0,1]$. The corresponding occupancy for the 14-actuator motor policies is only 10.21\% when measured at the same relative margin. Moreover, the high occupancy of the muscle policy persists when the activation filter is bypassed or the activation and deactivation time constants are made symmetric. 
+
+Near-boundary occupancy depends on the state-conditioned latent mean as well as the dispersion of samples around it. We use \textit{mean extrusion} to describe the tendency of the latent mean to map to actions near the execution bounds. In the clipped muscle policy, 82.12\% of latent mean components lie outside the executable interval. Evaluating the policy on the same set of states reveals that removing sampling noise leaves 83.82\% of action components near a bound, whereas centering the mean while retaining the learned dispersion leaves 77.51\% near a bound. The persistence of high occupancy under either intervention demonstrates that mean placement and dispersion can independently sustain boundary-dominated behavior in this policy. This distinction raises a question about entropy regularization in PPO: does the space in which entropy is measured affect the optimization incentives governing these two aspects of the policy distribution?
+
+For a diagonal Gaussian $u\sim\mathcal{N}(\mu,\operatorname{diag}(\sigma^2))$, the latent entropy is given by
 \begin{equation}
 H(u)=\sum_i\left(\log\sigma_i+\tfrac{1}{2}\log(2\pi e)\right),
 \end{equation}
-so the entropy loss has zero direct derivative with respect to $\mu_i$ and a constant derivative with respect to $\log\sigma_i$. The tanh map compresses samples near the bounds. Its log-Jacobian makes executed-action entropy depend on the mean and changes the derivative with respect to $\log\sigma_i$. At fixed dispersion, the executed-action entropy gradient points toward zero for every nonzero latent mean.
+which is invariant to shifts in the mean and increases with each standard deviation. Consequently, rewarding latent entropy in PPO directly encourages greater dispersion while exerting no direct gradient on the mean. This invariance no longer holds when entropy is evaluated after a nonlinear action transformation. Under the tanh map, the log-Jacobian accounts for the compression of Gaussian samples near the execution bounds, making executed-action entropy dependent on both mean placement and dispersion. At fixed dispersion, its gradient with respect to each nonzero latent mean points toward zero. Although the Jacobian correction is already used in Soft Actor-Critic (SAC)~\citep{haarnoja2018sac}, its implications for the \emph{policy geometry} learned by PPO warrant separate investigation. We isolate the effect of entropy measurement by holding the Gaussian policy family and tanh transformation fixed and retaining the same PPO importance-ratio calculation. Under these conditions, we compare latent entropy \(\Hu{}\) and executed-action entropy \(\Ha{}\) against a stochastic policy trained without an entropy bonus.\footnote{Code, evaluation records, and trained policy checkpoints are publicly available at \url{https://github.com/hyy2566/policy-geometry-ppo-entropy}.}
 
-Soft Actor-Critic (SAC) uses this Jacobian correction~\citep{haarnoja2018sac}. We study how it shapes \emph{policy geometry} in PPO, including both mean placement and dispersion. Holding the Gaussian family, tanh map, and PPO importance-ratio calculation fixed, we compare latent entropy (\Hu{}), executed-action entropy (\Ha{}), and stochastic sampling without an entropy bonus.
+The resulting policies reveal a distinction between reducing dispersion and reducing boundary occupancy. Across three MyoLeg seeds, \Hu{} produces the greatest dispersion and mean extrusion. Removing the entropy bonus yields lower variance-only occupancy than \Ha{} at the default boundary margin, yet the resulting policy exhibits higher mean-only and total occupancy. The same ordering of mean-only and total occupancy is recovered in 38-dimensional Dog-Stand using an independent PPO implementation, with the mean-only ordering persisting on shared states and both orderings holding across boundary margins from 1\% to 10\%. Further experiments in Dog-Stand show that direct mean regularization can achieve comparable or lower mean-only occupancy than \Ha{}, while producing substantially different dispersion and task returns. Taken together, these results motivate the joint use of mean-only occupancy $P_{10}$ and variance-only occupancy $P_{01}$ alongside total occupancy and return. These diagnostics distinguish changes in the placement of the learned mean from changes in sampling dispersion, whose effects on task performance vary across environments.
 
-Across three MyoLeg seeds, \Hu{} produces the greatest dispersion and mean extrusion. Omitting the bonus gives the lowest variance-only occupancy at the default margin, yet both mean-only and total occupancy exceed those under \Ha{}. In 38-dimensional Dog-Stand, CleanRL PPO yields the same mean-only occupancy ranking across three seeds and three late checkpoints. The ranking persists on shared states and across margins from 1\% to 10\%. Both direct mean penalties in Dog-Stand yield lower mean-only occupancy than \Ha{}.
+Figure~\ref{fig:overview} summarizes the experimental design used to investigate these relationships. The principal contributions of this work are as follows.
+% \begin{itemize}[leftmargin=1.25em]
+% \item \emph{Policy geometry diagnostics.} By varying mean placement and dispersion separately on the same states, we show that each can sustain high near-boundary occupancy in the 80-muscle MyoLeg policy.
+% \item \emph{Direct effects of entropy regularization.} At fixed dispersion, latent entropy has zero direct gradient on the mean, while the executed-action entropy gradient points inward for each nonzero component. Measurements on frozen policies confirm this prediction.
+% \item \emph{Cross-task evidence for policy design.} Across margins from 1\% to 10\%, two PPO implementations yield the same ordering of mean-only and total occupancy in MyoLeg and 38-dimensional Dog-Stand. In Dog-Stand, the pre-tanh $\ell_2$ penalty and \Ha{} yield similar aggregate measures of mean placement but different variances and returns. These findings motivate evaluating policy geometry alongside task return in bounded continuous control.
+% \end{itemize}
 
-We suggest reporting mean-only occupancy $P_{10}$ and variance-only occupancy $P_{01}$ alongside total occupancy and return. A high $P_{10}$ means that many commands remain near a limit without sampling noise. Both executed-action entropy and direct penalties can encourage more interior means, but the return ranking varies by task (Section~\ref{sec:practical}).
-
-Figure~\ref{fig:overview} outlines the study. We make three contributions.
 \begin{itemize}[leftmargin=1.25em]
-\item \emph{Policy geometry diagnostics.} By varying mean placement and dispersion separately on the same states, we show that each can sustain high near-boundary occupancy in the 80-muscle MyoLeg policy.
-\item \emph{Direct effects of entropy regularization.} At fixed dispersion, latent entropy has zero direct gradient on the mean, while the executed-action entropy gradient points inward for each nonzero component. Measurements on frozen policies confirm this prediction.
-\item \emph{Cross-task evidence for policy design.} Across margins from 1\% to 10\%, two PPO implementations yield the same ordering of mean-only and total occupancy in MyoLeg and 38-dimensional Dog-Stand. In Dog-Stand, the pre-tanh $\ell_2$ penalty and \Ha{} yield similar aggregate measures of mean placement but different variances and returns. These findings motivate evaluating policy geometry alongside task return in bounded continuous control.
-\end{itemize}
 
-Code, evaluation records, and trained policy checkpoints are available at \url{https://github.com/hyy2566/policy-geometry-ppo-entropy}.
+\item We introduce a same-state counterfactual decomposition of near-boundary occupancy to distinguish the effects of mean placement from those of sampling dispersion. Applied to the clipped-Gaussian MyoLeg policy, this decomposition reveals that substantial boundary occupancy persists even in the absence of sampling noise, exposing a limitation of explanations based solely on exploration variance.
+
+\item We establish a mechanistic distinction between entropy regularization in the latent and executed action spaces. Although both objectives reward entropy, only executed-action entropy exerts a direct centering effect on the latent mean under the fixed tanh transformation. Analytical derivations and frozen-policy gradient measurements identify this difference as a mechanism through which the choice of entropy objective can influence learned policy geometry in PPO.
+
+\item We show that the relationship between mean placement and dispersion cannot be inferred from either quantity alone. Across MyoLeg and Dog-Stand, removing the entropy bonus reduces variance-only occupancy at the default boundary margin but leaves greater mean-only and total occupancy than rewarding executed-action entropy. Further comparisons with direct mean regularization reveal that similar aggregate measures of mean placement can coexist with substantially different dispersions and returns.
+
+\end{itemize}
 
 \begin{figure}[!htbp]
 \centering
@@ -136,100 +142,156 @@ arr/.style={-{Latex[length=2mm]},thick}
 \node[align=center,font=\footnotesize,below=0.6cm of ent] {Direct gradients connect the\\objective to mean--variance geometry};
 \node[align=center,font=\footnotesize,below=0.6cm of gen] {Dog-Stand, common states,\\margin sweep, mean penalties};
 \end{tikzpicture}}
-\caption{Study design. We first separate mean placement and dispersion on states visited by an 80-muscle PPO policy with frequent near-boundary commands. With the tanh map fixed, we then vary the entropy objective and compare analytical and measured gradients. An independent PPO implementation reproduces the occupancy ordering in 38-dimensional Dog-Stand.}
+\caption{Study design. Same-state counterfactual analysis isolates the effects of mean placement and dispersion on near-boundary occupancy. With the tanh transformation fixed, variation of the entropy objective reveals its direct gradient effects on policy geometry. Replication in 38-dimensional Dog-Stand using an independent PPO implementation tests the generality of the observed occupancy ordering.}
 \label{fig:overview}
 \end{figure}
 
 \section{Related Work}
 \subsection{Policy parameterization in bounded continuous control}
-An unbounded Gaussian can assign probability to actions that the environment cannot execute. One response is to change the policy distribution. Beta policies have bounded support~\citep{chou2017beta} and have been evaluated with PPO on bounded tasks~\citep{petrazzini2021beta}. Another response is to change the gradient estimator. Clipped-action policy gradient accounts for clipping to reduce estimator variance~\citep{fujita2018clipped}. Marginal policy gradients unify estimators for clipped and directional bounded-action policies~\citep{eisenach2019marginal}.
+% An unbounded Gaussian can assign probability to actions that the environment cannot execute. One response is to change the policy distribution. Beta policies have bounded support~\citep{chou2017beta} and have been evaluated with PPO on bounded tasks~\citep{petrazzini2021beta}. Another response is to change the gradient estimator. Clipped-action policy gradient accounts for clipping to reduce estimator variance~\citep{fujita2018clipped}. Marginal policy gradients unify estimators for clipped and directional bounded-action policies~\citep{eisenach2019marginal}.
+The mismatch between the unbounded support of a Gaussian policy and the finite action range of a continuous-control environment has motivated changes to both policy parameterization and policy gradient estimation. Beta policies provide bounded support by construction~\citep{chou2017beta} and have been evaluated within PPO~\citep{petrazzini2021beta}. For policies that retain an unbounded sampling distribution, clipped-action policy gradients account explicitly for action clipping to reduce estimator variance~\citep{fujita2018clipped}. Marginal policy gradients provide a common framework for gradient estimation under clipping and directional action transformations~\citep{eisenach2019marginal}.
 
-A smooth alternative to clipping is to transform Gaussian samples with tanh, as in SAC~\citep{haarnoja2018sac}. In work closely related to ours, \citet{lee2025truncated} analyze how an unbounded Gaussian biases sampling toward boundary actions in bounded tasks, including under PPO. They mitigate this bias with a truncated Gaussian.
+% A smooth alternative to clipping is to transform Gaussian samples with tanh, as in SAC~\citep{haarnoja2018sac}. In work closely related to ours, \citet{lee2025truncated} analyze how an unbounded Gaussian biases sampling toward boundary actions in bounded tasks, including under PPO. They mitigate this bias with a truncated Gaussian.
 
-\citet{lin2025gac} argues that squashing a Gaussian distorts the geometry of a bounded action space and creates gradient pathologies near saturation. The proposed alternative uses a spherical distribution parameterized by direction and concentration. Our comparison keeps the squashed Gaussian fixed as a policy family and changes where PPO measures entropy. We then assess the roles of mean placement and dispersion separately on the same states.
+% \citet{lin2025gac} argues that squashing a Gaussian distorts the geometry of a bounded action space and creates gradient pathologies near saturation. The proposed alternative uses a spherical distribution parameterized by direction and concentration. Our comparison keeps the squashed Gaussian fixed as a policy family and changes where PPO measures entropy. We then assess the roles of mean placement and dispersion separately on the same states.
 
-Frequent boundary actions can be effective. \citet{seyde2021bangbang} showed that bang-bang and Bernoulli policies can solve a range of continuous-control tasks. A high return can therefore tell us little about how a Gaussian PPO policy came to favor boundary actions.
+% Frequent boundary actions can be effective. \citet{seyde2021bangbang} showed that bang-bang and Bernoulli policies can solve a range of continuous-control tasks. A high return can therefore tell us little about how a Gaussian PPO policy came to favor boundary actions.
+
+The tanh transformation provides a smooth alternative to hard clipping and is widely used in continuous-control algorithms such as SAC~\citep{haarnoja2018sac}. Nevertheless, the resulting action distribution remains sensitive to the geometry of the underlying Gaussian. \citet{lee2025truncated} examine the tendency of unbounded Gaussian policies to favor boundary actions in bounded control, including under PPO, and address this sampling bias through a truncated Gaussian distribution. \citet{lin2025gac} associates Gaussian squashing with distortions of bounded action-space geometry and gradient pathologies near saturation, proposing a spherical distribution parameterized by direction and concentration. These studies modify the policy distribution to address undesirable properties of bounded action generation. Our study retains the tanh-Gaussian parameterization and examines the extent to which the entropy objective itself affects the learned distribution.
+
+Boundary-dominated behavior does not necessarily compromise task performance. \citet{seyde2021bangbang} demonstrate that bang-bang and Bernoulli policies can achieve competitive performance across continuous-control tasks. For a Gaussian policy, however, frequent boundary actions may result from the placement of the latent mean or from the dispersion of the sampling distribution. Task return provides little information about their respective contributions.
 
 \subsection{Entropy regularization and exploration}
-PPO~\citep{schulman2017ppo} often uses an entropy bonus to maintain stochasticity. This practice dates to REINFORCE-style policy search~\citep{williams1991entropy} and became widespread through asynchronous actor--critic methods~\citep{mnih2016a3c}. In maximum-entropy formulations~\citep{ziebart2008maxent,haarnoja2017softq}, entropy is part of the objective itself. SAC is a continuous-control example~\citep{haarnoja2018sac}.
+% PPO~\citep{schulman2017ppo} often uses an entropy bonus to maintain stochasticity. This practice dates to REINFORCE-style policy search~\citep{williams1991entropy} and became widespread through asynchronous actor--critic methods~\citep{mnih2016a3c}. In maximum-entropy formulations~\citep{ziebart2008maxent,haarnoja2017softq}, entropy is part of the objective itself. SAC is a continuous-control example~\citep{haarnoja2018sac}.
 
-The distinction between latent and executed entropy already arises in practice. SAC evaluates the transformed action density, including the tanh Jacobian~\citep{haarnoja2018sac}. Its entropy is therefore measured in the executed action space. PPO often evaluates entropy in the latent Gaussian, before bounding the action. This convention varies across implementations. The default tanh-Gaussian PPO policy in Brax includes the change-of-variables correction in its entropy estimate~\citep{freeman2021brax}.\footnote{See the official Brax \href{https://github.com/google/brax/blob/main/brax/training/agents/ppo/networks.py}{PPO policy}, \href{https://github.com/google/brax/blob/main/brax/training/distribution.py}{distribution}, and \href{https://github.com/google/brax/blob/main/brax/training/agents/ppo/losses.py}{loss implementations}, accessed 11 October 2026.} A different approach uses the output activation to guarantee a lower bound on sampling entropy for PPO and SAC policies~\citep{kang2025era}.
+Entropy regularization has long been used to maintain stochasticity in policy gradient methods, from early REINFORCE formulations~\citep{williams1991entropy} to asynchronous actor–critic algorithms~\citep{mnih2016a3c} and PPO~\citep{schulman2017ppo}. Maximum-entropy reinforcement learning incorporates entropy into the optimization objective itself~\citep{ziebart2008maxent,haarnoja2017softq}, with SAC providing a formulation for continuous control~\citep{haarnoja2018sac}.
 
-Policy initialization, network architecture, and other implementation choices can substantially affect on-policy learning~\citep{andrychowicz2021what}. In PPO, code-level details can dominate the reported advantage over other algorithms~\citep{engstrom2020implementation}. We identify a measurable consequence of one such choice for the placement and dispersion of actions.
+% The distinction between latent and executed entropy already arises in practice. SAC evaluates the transformed action density, including the tanh Jacobian~\citep{haarnoja2018sac}. Its entropy is therefore measured in the executed action space. PPO often evaluates entropy in the latent Gaussian, before bounding the action. This convention varies across implementations. The default tanh-Gaussian PPO policy in Brax includes the change-of-variables correction in its entropy estimate~\citep{freeman2021brax}.\footnote{See the official Brax \href{https://github.com/google/brax/blob/main/brax/training/agents/ppo/networks.py}{PPO policy}, \href{https://github.com/google/brax/blob/main/brax/training/distribution.py}{distribution}, and \href{https://github.com/google/brax/blob/main/brax/training/agents/ppo/losses.py}{loss implementations}, accessed 11 October 2026.} A different approach uses the output activation to guarantee a lower bound on sampling entropy for PPO and SAC policies~\citep{kang2025era}.
 
-Other approaches control exploration directly. \citet{zhou2026gaussian} study Gaussian variance in PPO and propose a procedure for managing it. Exploration can also use state-dependent, temporally persistent noise (gSDE)~\citep{raffin2022gsde}, temporally correlated pink noise~\citep{eberhard2023pink}, or correlations across time and actuators~\citep{chiappa2023lattice}. Within each task, we use the same state-independent Gaussian noise model across entropy
-conditions to isolate the effect of measuring entropy before or after the action transform.
+% Policy initialization, network architecture, and other implementation choices can substantially affect on-policy learning~\citep{andrychowicz2021what}. In PPO, code-level details can dominate the reported advantage over other algorithms~\citep{engstrom2020implementation}. We identify a measurable consequence of one such choice for the placement and dispersion of actions.
 
-\subsection{Action regularization and policy behavior}
-Action regularization can also change the commands a controller issues. CAPS encourages smooth state-to-action mappings and control sequences~\citep{mysore2021caps}. Our tanh-squared and pre-tanh $\ell_2$ controls penalize the mean at each state. They test whether a direct penalty can reproduce the centering observed under executed-action entropy without penalizing temporal action differences or local sensitivity to changes in state.
+For a Gaussian policy with a tanh action transformation, entropy regularization can be applied to either the latent Gaussian or the transformed action distribution. SAC uses the latter by incorporating the log-Jacobian of the transformation into the action log-density~\citep{haarnoja2018sac}. Both conventions are found in PPO implementations: some use the analytical entropy of the latent Gaussian, while Brax estimates the entropy of the transformed distribution in its tanh-Gaussian PPO implementation~\citep{freeman2021brax}.\footnote{The entropy correction can be traced through the Brax source code in \href{https://github.com/google/brax/blob/main/brax/training/agents/ppo/networks.py}{\texttt{networks.py}}, \href{https://github.com/google/brax/blob/main/brax/training/distribution.py}{\texttt{distribution.py}}, and \href{https://github.com/google/brax/blob/main/brax/training/agents/ppo/losses.py}{\texttt{losses.py}}.} Previous studies have established the sensitivity of PPO to implementation choices~\citep{andrychowicz2021what,engstrom2020implementation}. The choice of entropy objective has a specific mathematical consequence: the transformation introduces a dependence on the latent mean that is absent from Gaussian entropy. We examine the implications of this difference for the learned policy distribution and the prevalence of near-boundary actions.
 
-Musculoskeletal tasks illustrate why the actuator model matters when interpreting policy behavior. MyoSuite and related neuromusculoskeletal benchmarks model many bounded muscle activations on one articulated body~\citep{caggiano2022myosuite,kidzinski2018learning,caggiano2024myochallenge}. Specialized architectures address the challenges of exploration and control in these high-dimensional systems~\citep{schumacher2022deprl,chiappa2023lattice,lee2019scalable}. Muscle activation dynamics can themselves affect optimized trajectories~\citep{anderson2001dynamic,vandenbogert2025}. We therefore test the role of those dynamics before attributing frequent boundary actions to the learning objective. These approaches address different aspects of action generation and control. Our diagnostics complement them by separating the contributions of mean placement and dispersion to near-boundary action occupancy on the same visited states.
+% Other approaches control exploration directly. \citet{zhou2026gaussian} study Gaussian variance in PPO and propose a procedure for managing it. Exploration can also use state-dependent, temporally persistent noise (gSDE)~\citep{raffin2022gsde}, temporally correlated pink noise~\citep{eberhard2023pink}, or correlations across time and actuators~\citep{chiappa2023lattice}. Within each task, we use the same state-independent Gaussian noise model across entropy
+% conditions to isolate the effect of measuring entropy before or after the action transform.
+A complementary line of research modifies the exploration process itself. \citet{zhou2026gaussian} examine the role of Gaussian variance in PPO and propose a procedure for its regulation. \citet{kang2025era} use the policy output activation to guarantee a lower bound on sampling entropy. Exploration can also be structured through state-dependent noise~\citep{raffin2022gsde}, temporal correlations~\citep{eberhard2023pink}, or correlations across time and actuators~\citep{chiappa2023lattice}. To isolate the effect of entropy measurement, our comparisons within each task retain the same state-independent Gaussian noise model across entropy conditions.
+
+\subsection{Action regularization and actuator dynamics}
+% Action regularization can also change the commands a controller issues. CAPS encourages smooth state-to-action mappings and control sequences~\citep{mysore2021caps}. Our tanh-squared and pre-tanh $\ell_2$ controls penalize the mean at each state. They test whether a direct penalty can reproduce the centering observed under executed-action entropy without penalizing temporal action differences or local sensitivity to changes in state.
+Action regularization has been used to shape the behavior of learned controllers. For example, Conditioning for Action Policy Smoothness (CAPS) penalizes temporal action differences and local variations in the state-to-action mapping to encourage smooth control~\citep{mysore2021caps}. The tanh-squared and pre-tanh $\ell_2$ penalties considered in our study act directly on the state-conditioned mean. These penalties allow us to examine whether explicit mean regularization reproduces the policy geometry observed under executed-action entropy.
+
+% Musculoskeletal tasks illustrate why the actuator model matters when interpreting policy behavior. MyoSuite and related neuromusculoskeletal benchmarks model many bounded muscle activations on one articulated body~\citep{caggiano2022myosuite,kidzinski2018learning,caggiano2024myochallenge}. Specialized architectures address the challenges of exploration and control in these high-dimensional systems~\citep{schumacher2022deprl,chiappa2023lattice,lee2019scalable}. Muscle activation dynamics can themselves affect optimized trajectories~\citep{anderson2001dynamic,vandenbogert2025}. We therefore test the role of those dynamics before attributing frequent boundary actions to the learning objective. These approaches address different aspects of action generation and control. Our diagnostics complement them by separating the contributions of mean placement and dispersion to near-boundary action occupancy on the same visited states.
+In musculoskeletal control, the distribution of executed actions must also be interpreted in the context of the actuator model. MyoSuite and related neuromusculoskeletal benchmarks involve the coordinated control of multiple bounded muscle activations~\citep{caggiano2022myosuite,kidzinski2018learning,caggiano2024myochallenge}. The challenges of exploration and coordination in these systems have motivated specialized policy architectures and exploration mechanisms~\citep{schumacher2022deprl,chiappa2023lattice,lee2019scalable}. Muscle activation dynamics can also influence the control trajectories obtained through optimization~\citep{anderson2001dynamic,vandenbogert2025}. This motivates our comparison of near-boundary occupancy under different activation dynamics to establish the sensitivity of the observed boundary behavior to the actuator model.
 
 \section{Theoretical Analysis and Policy Diagnostics}
 \label{sec:geometry}
 
 \subsection{Latent and executed actions}
-The policy draws a latent action from a diagonal Gaussian at state $s$,
+At state $s$, the policy $u$ samples a latent action from a diagonal Gaussian,
 \begin{equation}
 u=\mu_\theta(s)+\sigma\odot\epsilon,\qquad \epsilon\sim\mathcal{N}(0,I),
 \label{eq:latent}
 \end{equation}
-where $\mu_\theta(s)$ is the latent mean and $\sigma$ is a learned vector of state-independent standard deviations. Within each policy, we summarize dispersion by averaging the log standard deviations over the $D$ action dimensions, $\meanlogsig=D^{-1}\sum_{i=1}^{D}\log\sigma_i$.
+where $\mu_\theta(s)$ is the state-conditioned latent mean, $\sigma$ is a learned vector of state-independent standard deviations, and $\odot$ denotes elementwise multiplication. For a $D$-dimensional action space, we summarize policy dispersion by their average across action dimensions, $\meanlogsig=D^{-1}\sum_{i=1}^{D}\log\sigma_i$.
 
-The execution map $a=f(u)$ either clips each component or transforms it with tanh. For muscle commands in $[0,1]$, the ideal tanh map is
+The execution map $a=f(u)$ maps the latent sample to the bounded action space through componentwise clipping or a tanh transformation. For muscle commands in $[0,1]$, the ideal tanh map is
 \begin{equation}
 a=\frac{\tanh u+1}{2}.
 \end{equation}
-This map compresses the tails of the Gaussian into small regions near the limits. We measure near-boundary occupancy by counting individual action components within a specified margin of either bound. A 5\% margin, $a\le0.05$ or $a\ge0.95$, is equivalent to
+
+We define near-boundary occupancy as the proportion of individual action components whose distance to the nearest bound does not exceed a specified margin. Let $m\in(0,0.5)$ denote this margin as a fraction of the full action range. Under the tanh transformation, the near-boundary criterion becomes
 \begin{equation}
-\begin{aligned}
-|\tanh u|&\ge0.9 \Longleftrightarrow |u|\ge\ustar,\\
-\ustar&=\operatorname{atanh}(0.9)\approx 1.472.
-\end{aligned}
+|\tanh u_i|\geq 1-2m
+\quad\Longleftrightarrow\quad
+|u_i|\geq u^\star(m),
+\qquad
+u^\star(m)=\operatorname{atanh}(1-2m).
 \label{eq:ustar}
 \end{equation}
-For tanh policies in both MyoLeg and Dog-Stand, let $y=\tanh u$ denote the normalized action. A margin $m$ expressed as a fraction of the full action range gives the criterion $|y|\ge 1-2m$. At the default $m=0.05$, this is $|y|\ge0.9$.
+At the default margin of $m=0.05$, the corresponding latent threshold is $u^\star\approx1.472$. This criterion applies to the tanh policies in both MyoLeg and Dog-Stand.
 
-The initial MyoLeg comparisons in Table~\ref{tab:isolation} instead use an \emph{absolute} distance of 0.05 from either bound. This corresponds to 5\% of the muscle range $[0,1]$ and 2.5\% of the motor range $[-1,1]$. Section~\ref{sec:isolation} also reports motor occupancy at the common 5\% margin.
+% This map compresses the tails of the Gaussian into small regions near the limits. We measure near-boundary occupancy by counting individual action components within a specified margin of either bound. A 5\% margin, $a\le0.05$ or $a\ge0.95$, is equivalent to
+% \begin{equation}
+% \begin{aligned}
+% |\tanh u|&\ge0.9 \Longleftrightarrow |u|\ge\ustar,\\
+% \ustar&=\operatorname{atanh}(0.9)\approx 1.472.
+% \end{aligned}
+% \label{eq:ustar}
+% \end{equation}
+% For tanh policies in both MyoLeg and Dog-Stand, let $y=\tanh u$ denote the normalized action. A margin $m$ expressed as a fraction of the full action range gives the criterion $|y|\ge 1-2m$. At the default $m=0.05$, this is $|y|\ge0.9$.
 
-\begingroup
+% The initial MyoLeg comparisons in Table~\ref{tab:isolation} instead use an \emph{absolute} distance of 0.05 from either bound. This corresponds to 5\% of the muscle range $[0,1]$ and 2.5\% of the motor range $[-1,1]$. Section~\ref{sec:isolation} also reports motor occupancy at the common 5\% margin.
+
+
 \subsection{Entropy regularization in PPO}
 \label{sec:ppo}
-PPO~\citep{schulman2017ppo} alternates between collecting transitions under an old policy and updating the actor with a clipped surrogate objective. The importance ratio compares the new and old policy densities at the same stored sample. Let $p_\theta(u\mid s)$ denote the latent-action density, $\widehat A_t$ a fixed advantage estimate, and $\epsilon_{\mathrm{clip}}$ the clipping coefficient. For a stored latent action $u_t$, the actor loss is
-\begin{align}
-\rho_t(\theta)&=\frac{p_\theta(u_t\mid s_t)}{p_{\mathrm{old}}(u_t\mid s_t)},\\
-L_{\mathrm{surr}}(\theta)&=-\widehat{\mathbb E}_t\!\left[\min\!\left(\rho_t\widehat A_t,
-\operatorname{clip}(\rho_t,1-\epsilon_{\mathrm{clip}},1+\epsilon_{\mathrm{clip}})\widehat A_t\right)\right],\\
-L_{\mathrm{actor}}(\theta)&=L_{\mathrm{surr}}(\theta)+L_{\mathrm{ent}}(\theta),\qquad
+% PPO~\citep{schulman2017ppo} alternates between collecting transitions under an old policy and updating the actor with a clipped surrogate objective. The importance ratio compares the new and old policy densities at the same stored sample. 
+
+Let $p_\theta(u\mid s)$ denote the latent-action density of the current policy and $p_{\mathrm{old}}(u\mid s)$ that of the policy used to collect the transitions. For a stored state-action pair $(s_t,u_t)$, the importance ratio is
+\begin{equation}
+\rho_t(\theta)=
+\frac{p_\theta(u_t\mid s_t)}
+{p_{\mathrm{old}}(u_t\mid s_t)}.
+\end{equation}
+Given a fixed advantage estimate $\hat{A}_t$ and a clipping parameter $\epsilon{\mathrm{clip}}>0$, the surrogate loss is
+\begin{equation}
+L_{\mathrm{surr}}(\theta)=-\widehat{\mathbb E}_t\!\left[\min\!\left(\rho_t\widehat A_t,
+\operatorname{clip}(\rho_t,1-\epsilon_{\mathrm{clip}},1+\epsilon_{\mathrm{clip}})\widehat A_t\right)\right].
+\end{equation}
+
+The actor loss with entropy regularization is
+\begin{equation}
+    L_{\mathrm{actor}}(\theta)=L_{\mathrm{surr}}(\theta)+L_{\mathrm{ent}}(\theta),\qquad
 L_{\mathrm{ent}}=-c_{\mathrm{ent}}\widehat{\mathbb E}_t[H_\theta(s_t)].
 \label{eq:ppoactor}
-\end{align}
-Here $\widehat{\mathbb E}_t$ denotes the minibatch average. We minimize the loss, so a positive $c_{\mathrm{ent}}$ rewards higher entropy. The critic has a separate value-fitting loss. We hold generalized advantage estimation~\citep{schulman2016gae} and the other optimization settings fixed within each comparison.
+\end{equation}
+where $\hat{\mathbb{E}}_t$ denotes the minibatch average and $c_{\mathrm{ent}}\geq0$ is the entropy coefficient. Minimizing the actor loss rewards higher entropy when $c_{\mathrm{ent}}>0$. The critic is trained using a separate value-fitting loss. For a Gaussian policy with a fixed tanh transformation, the entropy term can be evaluated in the latent space, $H_\theta(s)=H(u\mid s)$, or in the executed action space, $H_\theta(s)=H(a\mid s)$. Setting $c_{\mathrm{ent}}=0$ removes the entropy bonus while retaining stochastic action sampling.
 
-In bounded control, PPO can reward entropy before or after the latent sample is mapped to a bounded command. For a fixed invertible transform, the Jacobian cancels from the PPO importance ratio but remains in executed-action entropy (Section~\ref{sec:entropy}). We can therefore change the entropy objective while keeping the sampling rule and surrogate calculation fixed. The entropy identities apply more generally, and we test their consequences here in PPO.
-\endgroup
+For a fixed invertible action transformation, the Jacobian factors cancel from the importance ratio but contribute to the entropy of the transformed distribution, as derived in Section~\ref{sec:entropy}. Consequently, the two entropy objectives can be compared using the same policy parameterization and PPO surrogate formulation. Within each task, we hold the action transformation, generalized advantage estimation~\citep{schulman2016gae}, and all other optimization settings fixed across the primary entropy conditions.
 
-\subsection{Entropy gradients before and after the action transform}
+% \begin{align}
+% \rho_t(\theta)&=\frac{p_\theta(u_t\mid s_t)}{p_{\mathrm{old}}(u_t\mid s_t)},\\
+% L_{\mathrm{surr}}(\theta)&=-\widehat{\mathbb E}_t\!\left[\min\!\left(\rho_t\widehat A_t,
+% \operatorname{clip}(\rho_t,1-\epsilon_{\mathrm{clip}},1+\epsilon_{\mathrm{clip}})\widehat A_t\right)\right],\\
+% L_{\mathrm{actor}}(\theta)&=L_{\mathrm{surr}}(\theta)+L_{\mathrm{ent}}(\theta),\qquad
+% L_{\mathrm{ent}}=-c_{\mathrm{ent}}\widehat{\mathbb E}_t[H_\theta(s_t)].
+% \label{eq:ppoactor}
+% \end{align}
+% Here $\widehat{\mathbb E}_t$ denotes the minibatch average. We minimize the loss, so a positive $c_{\mathrm{ent}}$ rewards higher entropy. The critic has a separate value-fitting loss. We hold generalized advantage estimation~\citep{schulman2016gae} and the other optimization settings fixed within each comparison.
+
+% In bounded control, PPO can reward entropy before or after the latent sample is mapped to a bounded command. For a fixed invertible transform, the Jacobian cancels from the PPO importance ratio but remains in executed-action entropy (Section~\ref{sec:entropy}). We can therefore change the entropy objective while keeping the sampling rule and surrogate calculation fixed. The entropy identities apply more generally, and we test their consequences here in PPO.
+
+
+\subsection{Entropy gradients in latent and executed action spaces}
 \label{sec:entropy}
-At a fixed state, shifting a Gaussian changes where its samples lie relative to the action bounds while leaving its entropy unchanged. The derivatives of latent Gaussian entropy are
+% At a fixed state, shifting a Gaussian changes where its samples lie relative to the action bounds while leaving its entropy unchanged. The derivatives of latent Gaussian entropy are
+At a fixed state, the entropy of a diagonal Gaussian is invariant to changes in its mean. Its derivatives with respect to the distribution parameters are
 \begin{equation}
 \frac{\partial H(u)}{\partial\mu_i}=0,
 \qquad
 \frac{\partial H(u)}{\partial\log\sigma_i}=1.
 \label{eq:latentgrad}
 \end{equation}
-The sign reverses when we write the entropy bonus as the single-state loss $\ell_{\mathrm{ent}}(s)=-c_{\mathrm{ent}}H(s)$. For latent entropy, the derivative with respect to each log standard deviation is the same before minibatch averaging,
+% The sign reverses when we write the entropy bonus as the single-state loss $\ell_{\mathrm{ent}}(s)=-c_{\mathrm{ent}}H(s)$. For latent entropy, the derivative with respect to each log standard deviation is the same before minibatch averaging,
+% \begin{equation}
+% \frac{\partial \ell_{\mathrm{ent}}(s)}{\partial\log\sigma_i}=-c_{\mathrm{ent}}.
+% \end{equation}
+
+% Thus descent on this term alone favors greater dispersion for a positive entropy coefficient. To measure entropy after transforming the action, we must also account for how the transform changes the density. For an invertible differentiable transform $a=f(u)$, the change of variables gives
+For the single-state entropy loss $\ell_{\mathrm{ent}}(s)=-c_{\mathrm{ent}}H(s)$, this gives
 \begin{equation}
-\frac{\partial \ell_{\mathrm{ent}}(s)}{\partial\log\sigma_i}=-c_{\mathrm{ent}}.
+\frac{\partial\ell_{\mathrm{ent}}(s)}
+{\partial\log\sigma_i}
+=-c_{\mathrm{ent}}.
 \end{equation}
 
-Thus descent on this term alone favors greater dispersion for a positive entropy coefficient. To measure entropy after transforming the action, we must also account for how the transform changes the density. For an invertible differentiable transform $a=f(u)$, the change of variables gives
+With $c_{\mathrm{ent}}>0$, this term consistently favors increasing the latent standard deviation, irrespective of the location of the mean. For an invertible differentiable transformation $a=f(u)$ with a nonsingular Jacobian, the change-of-variables identity for differential entropy gives
 \begin{equation}
-H(a)=H(u)+\mathbb{E}_{u}\!\left[\log|\det J_f(u)|\right].
+H(a)=H(u)+\mathbb{E}_{u}\!\left[\log|\det J_f(u)|\right], \qquad J_f(u)=\partial f(u)/\partial u,
 \label{eq:ha}
 \end{equation}
-The second term measures the change in entropy due to the transform. In MyoLeg the formula applies to the ideal tanh transform of the unclipped latent sample. The additional clipping at $\pm10$ affects only the copy sent to the environment (Appendix~\ref{app:interface}).
-For the componentwise map $a_i=(\tanh u_i+1)/2$, reparameterization gives
+where the second term measures the change in entropy due to the transform. 
+For the componentwise map $a_i=(\tanh u_i+1)/2$, differentiation through the reparameterized sample gives
 \begin{align}
 \frac{\partial H(a)}{\partial\mu_i}
 &=-2\,\mathbb{E}[\tanh u_i],
@@ -238,9 +300,14 @@ For the componentwise map $a_i=(\tanh u_i+1)/2$, reparameterization gives
 &=1-2\sigma_i^2\mathbb{E}[\operatorname{sech}^2u_i].
 \label{eq:havar}
 \end{align}
-\emph{Direct effect on the mean.} The entropy bonus enters the loss with a minus sign. The derivative of the entropy loss with respect to $\mu_i$ is $+2c_{\mathrm{ent}}\mathbb{E}[\tanh u_i]$. With positive $c_{\mathrm{ent}}$ and fixed dispersion, descent on this loss moves each nonzero mean output toward zero when we vary the outputs independently. An update to shared network parameters also depends on other states and on the PPO surrogate. For dispersion, Eq.~\eqref{eq:havar} shows that the entropy derivative with respect to $\log\sigma_i$ depends on the latent distribution.
 
-The Jacobian also appears in both densities used to compute the PPO importance ratio. For a fixed invertible transform, the ratio at a stored latent sample $u$ is
+Since $\tanh$ is odd and strictly increasing and the Gaussian perturbation is symmetric about zero, $\mathbb{E}_{u_i}[\tanh u_i]$ has the same sign as $\mu_i$ and vanishes at $\mu_i=0$. For a fixed $\sigma_i$, the executed-action entropy is therefore uniquely maximized with respect to $\mu_i$ at zero. The corresponding entropy-loss gradient is $2c_{\mathrm{ent}}\mathbb{E}_{u_i}[\tanh u_i]$. Gradient descent on this term in isolation favors moving each nonzero latent mean toward the center of the action range when the mean outputs are varied independently. Updates to shared network parameters also depend on gradients evaluated at other states and on the PPO surrogate. Eq.~\eqref{eq:havar} shows that the gradient with respect to $\log\sigma_i$ depends on both the mean and the standard deviation through the expectation of $\operatorname{sech}^2 u_i$. The Jacobian contribution is nonpositive and can offset or exceed the unit derivative of the latent Gaussian entropy. Consequently, maximizing executed-action entropy can favor either increasing or decreasing latent dispersion, depending on the current distribution. The entropy objective thus couples mean placement with dispersion through the nonlinear action transformation.
+
+% \emph{Direct effect on the mean.} The entropy bonus enters the loss with a minus sign. The derivative of the entropy loss with respect to $\mu_i$ is $+2c_{\mathrm{ent}}\mathbb{E}[\tanh u_i]$. With positive $c_{\mathrm{ent}}$ and fixed dispersion, descent on this loss moves each nonzero mean output toward zero when we vary the outputs independently. An update to shared network parameters also depends on other states and on the PPO surrogate. For dispersion, Eq.~\eqref{eq:havar} shows that the entropy derivative with respect to $\log\sigma_i$ depends on the latent distribution.
+
+% The Jacobian also appears in both densities used to compute the PPO importance ratio. 
+
+For a fixed invertible action transformation, let $\pi_\theta(a\mid s)$ denote the executed-action density induced by $p_\theta(u\mid s)$. At the same stored latent sample $u$, with $a=f(u)$, the importance ratio satisfies
 \begin{equation}
 \frac{\pi_{\mathrm{new}}(a)}{\pi_{\mathrm{old}}(a)}
 =
@@ -250,46 +317,69 @@ The Jacobian also appears in both densities used to compute the PPO importance r
 \frac{p_{\mathrm{new}}(u)}{p_{\mathrm{old}}(u)}.
 \label{eq:ratio}
 \end{equation}
-The two Jacobian factors cancel. The \Ha{} intervention therefore changes the entropy calculation while preserving the latent sampling rule and PPO ratio. This cancellation relies on invertibility and does not apply to hard clipping. A fixed invertible affine rescaling adds a constant to \Ha{} and leaves its policy gradients unchanged.
+% The two Jacobian factors cancel. The \Ha{} intervention therefore changes the entropy calculation while preserving the latent sampling rule and PPO ratio. This cancellation relies on invertibility and does not apply to hard clipping. A fixed invertible affine rescaling adds a constant to \Ha{} and leaves its policy gradients unchanged.
+
+
+% In MyoLeg, the entropy calculation uses the ideal tanh transformation of the unclipped latent sample. The additional clipping at $\pm10$ is applied only to the sample used for environment execution, as described in Appendix~D.1.
+
+The Jacobian cancels from the importance ratio while remaining in the entropy objective. This permits a comparison of latent and executed-action entropy under the same policy parameterization and PPO surrogate formulation. These identities apply to the ideal tanh transformation. In MyoLeg, the additional clipping at $\pm10$ is applied only to the latent-action copy sent to the environment (Appendix~\ref{app:interface}). The density transformation and Jacobian cancellation do not extend to noninvertible clipping operations.
 
 \subsection{Same-state decomposition of boundary occupancy}
 \label{sec:decomposition}
-To find out whether a trained policy would still issue near-boundary commands without noise, we hold its visited states fixed and remove sampling noise. A complementary test centers the mean while retaining the learned dispersion. Together with the original policy and a centered, noise-free baseline, these tests give four Gaussian counterfactuals on the same states visited during stochastic execution.
+% To find out whether a trained policy would still issue near-boundary commands without noise, we hold its visited states fixed and remove sampling noise. A complementary test centers the mean while retaining the learned dispersion. Together with the original policy and a centered, noise-free baseline, these tests give four Gaussian counterfactuals on the same states visited during stochastic execution.
 
-The first subscript is 1 for the learned mean and 0 for a centered mean. The second is 1 when we retain sampling noise and 0 when we remove it.
+% The first subscript is 1 for the learned mean and 0 for a centered mean. The second is 1 when we retain sampling noise and 0 when we remove it.
+Near-boundary occupancy depends on the state-conditioned latent mean as well as the dispersion of samples around it. To distinguish these effects, we evaluate four counterfactual action distributions on the same set of states collected during stochastic execution of a trained policy. The first subscript indicates whether the learned mean is retained ($1$) or replaced by the latent center ($0$), and the second indicates whether sampling noise is retained ($1$) or removed ($0$):
 \begin{align}
 P_{11}&:\ (\mu,\sigma)\text{ actual},\\
 P_{10}&:\ (\mu,0)\text{ mean only},\\
-P_{01}&:\ (\mu_c,\sigma)\text{ variance only},\\
+P_{01}&:\ (\mu_c,\sigma)\text{ dispersion only},\\
 P_{00}&:\ (\mu_c,0)\text{ centered baseline}.
 \end{align}
-Here $\mu_c$ is the latent center. It equals $0.5$ for clipping to $[0,1]$ and zero for the tanh map. For a single component at a given state, the near-boundary probability under tanh is the sum of the two Gaussian tail probabilities,
+Here, $\mu_c$ denotes the latent input corresponding to the midpoint of the action range. Componentwise, $\mu_c=0.5$
+for clipping to $[0,1]$ and $\mu_c=0$ for the tanh transformation. For a single action component $i$ at state $s$, the near-boundary probability under the original tanh policy follows directly from the Gaussian tail probabilities:
 \begin{equation}
-P_{11}=\Phi\!\left(\frac{-\ustar-\mu}{\sigma}\right)
-+1-\Phi\!\left(\frac{\ustar-\mu}{\sigma}\right),
-\label{eq:p11}
+q_{11,i}(s)= \Phi\left(
+\frac{-u^\star-\mu_i(s)}{\sigma_i}\right)+1-\Phi\left(
+\frac{u^\star-\mu_i(s)}{\sigma_i}\right),
 \end{equation}
-where $\Phi$ is the standard normal cumulative distribution function. We average these probabilities over states and action dimensions. Setting $\mu=0$ gives the variance-only probability $P_{01}$. Removing sampling noise gives the indicator $\mathbf{1}(|\mu|\ge\ustar)$, whose average is $P_{10}$. With both interventions the action is centered and $P_{00}=0$.
+where $\Phi$ is the standard normal cumulative distribution function. Setting $\mu_i(s)=0$ gives the dispersion-only probability $q_{01,i}(s)$. Setting $\sigma_i=0$ yields the deterministic indicator
+$q_{10,i}(s)=\mathbf{1}\{|\mu_i(s)|\geq u^\star\}$. The centered baseline satisfies $q_{00,i}(s)=0$. For a collection of $N$ states $\{s_n\}_{n=1}^{N}$ and $D$ action dimensions, the aggregate occupancy under each condition is
+\begin{equation}
+    P_{jk}=(ND)^{-1}\sum_{n=1}^{N}\sum_{i=1}^{D}q_{jk,i}(s_n),
+    \label{eq:p11}
+\end{equation}
+where $j,k\in\{0,1\}$. In particular, $P_{10}$ measures the prevalence of near-boundary commands attributable to the learned mean when sampling noise is removed on the recorded states. This quantity differs from occupancy measured in a deterministic rollout, where executing the mean action can alter subsequent state visitation.
 
-The states used to compute $P_{10}$ come from the original stochastic rollout. In a deterministic rollout, the controller executes $f(\mu_\theta(s))$ at every step. This can change the subsequent states and hence the measured occupancy.
 
-For clipping to $[0,1]$, the near-boundary thresholds are 0.05 and 0.95. We also measure the probability of clipping exactly to 0 or 1, which we call the \emph{exact atom mass}. Mean placement and dispersion can account for overlapping occupancy. We quantify their interaction as
+% \begin{equation}
+% P_{11}=\Phi\!\left(\frac{-\ustar-\mu}{\sigma}\right)
+% +1-\Phi\!\left(\frac{\ustar-\mu}{\sigma}\right),
+% \label{eq:p11}
+% \end{equation}
+% where $\Phi$ is the standard normal cumulative distribution function. We average these probabilities over states and action dimensions. Setting $\mu=0$ gives the variance-only probability $P_{01}$. Removing sampling noise gives the indicator $\mathbf{1}(|\mu|\ge\ustar)$, whose average is $P_{10}$. With both interventions the action is centered and $P_{00}=0$.
+
+% The states used to compute $P_{10}$ come from the original stochastic rollout. In a deterministic rollout, the controller executes $f(\mu_\theta(s))$ at every step. This can change the subsequent states and hence the measured occupancy.
+
+% For clipping to $[0,1]$, the near-boundary thresholds are 0.05 and 0.95. We also measure the probability of clipping exactly to 0 or 1, which we call the \emph{exact atom mass}. Mean placement and dispersion can account for overlapping occupancy. We quantify their interaction as
+
+For clipping to $[0,1]$, the corresponding near-boundary probabilities are obtained using the latent thresholds $0.05$ and $0.95$ at the default margin. We additionally measure the probability mass mapped exactly to either action bound by clipping, referred to as the \textit{exact atom mass}. To quantify the departure from additivity between mean placement and sampling dispersion, we compute the factorial interaction contrast
 \begin{equation}
 I=P_{11}-P_{10}-P_{01}+P_{00}.
 \end{equation}
-Under the 100\% ceiling, a large negative $I$ indicates substantial overlap. We report all four cells because the mean-only and variance-only occupancies need not add up to the total.
+% Under the 100\% ceiling, a large negative $I$ indicates substantial overlap. We report all four cells because the mean-only and variance-only occupancies need not add up to the total.
+A negative $I$ indicates a subadditive interaction between mean placement and sampling dispersion. Such an interaction can arise because sampling noise may move actions either into or out of the near-boundary region, depending on the location of the latent mean.
 
 \section{Experimental Design}
 \label{sec:methods}
 \subsection{Experimental environments}
-\emph{MyoLeg.} The primary task is to track a walking motion with a hybrid MyoLeg model based on MyoSuite~\citep{caggiano2022myosuite} and MuJoCo~\citep{todorov2012mujoco}. The same skeleton has 80 muscle actuators and 14 motor actuators. Muscle commands lie in $[0,1]^{80}$ and motor commands in $[-1,1]^{14}$. The observation has 101 dimensions. A 1\,ms physics timestep and a frame skip of 4 give a control frequency of 250\,Hz. Episodes last at most 1,000 control steps and can terminate early if the center-of-mass height or pelvis orientation violates its limits.
-
-All MyoLeg entropy conditions use the same reward for tracking joint angles and the positions of both talus bodies relative to the center of mass. Appendix~\ref{app:interface} gives the reference motion and reward function.
+\emph{MyoLeg.} The primary task is to track a walking motion with a hybrid MyoLeg model based on MyoSuite~\citep{caggiano2022myosuite} and MuJoCo~\citep{todorov2012mujoco}. The same skeleton has 80 muscle actuators and 14 motor actuators. Muscle commands lie in $[0,1]^{80}$ and motor commands in $[-1,1]^{14}$. The observation has 101 dimensions. A 1\,ms physics timestep and a frame skip of 4 give a control frequency of 250\,Hz. Episodes last at most 1,000 control steps and can terminate early if the center-of-mass height or pelvis orientation violates its limits. All MyoLeg entropy conditions use the same reward for tracking joint angles and the positions of both talus bodies relative to the center of mass. Appendix~\ref{app:interface} gives the reference motion and reward function.
 
 \emph{Dog-Stand.} A simulated dog in the DeepMind Control Suite~\citep{tassa2020dmcontrol} must maintain an upright stance. The reward depends on torso and pelvis height, body orientation, and foot contact forces. The policy maps a 223-dimensional observation to 38 bounded action components. We access the task through Gymnasium~\citep{towers2024gymnasium} and Shimmy~\citep{shimmy2023}. Dog-Stand episodes last 15~s, or 1,000 control steps at 0.015~s per step (66.67~Hz).
 
 \subsection{Policy configurations and baselines}
-\emph{MyoLeg.} The primary comparison isolates the entropy term by holding the tanh action map fixed. We train Stable-Baselines3 PPO~\citep{raffin2021sb3} with separate actor and critic networks and a learned, state-independent $\log\sigma$. All three conditions use the same latent Gaussian family, PPO importance-ratio calculation, training seeds, and budget of 145,022,976 environment steps.
+\emph{MyoLeg.} The primary MyoLeg experiment varies the entropy objective while keeping the policy parameterization, tanh action
+transformation, and PPO surrogate formulation fixed. We train Stable-Baselines3 PPO~\citep{raffin2021sb3} with separate actor and critic networks and a learned, state-independent $\log\sigma$. All three conditions use the same latent Gaussian family, PPO importance-ratio calculation, training seeds, and budget of 145,022,976 environment steps.
 
 For latent entropy, we evaluate \Hu{} analytically. For executed-action entropy, we estimate \Ha{} in Eq.~\eqref{eq:ha} using four antithetic samples per state. Both bonuses use $c_{\mathrm{ent}}=10^{-3}$. The baseline without an entropy bonus (No bonus in the figures and tables) sets $c_{\mathrm{ent}}=0$ and retains stochastic action sampling. Appendix~\ref{app:config} gives the training settings and describes the execution-side clip.
 
@@ -310,10 +400,9 @@ Both losses sum over action dimensions and average over states. We match the per
 \subsection{Evaluation metrics and protocols}
 \label{sec:evaluation}
 For Gaussian policies in both tasks, we evaluate each checkpoint over 30 stochastic and 30 deterministic episodes. We use reset seeds 0--29 and at most 1,000 control steps per episode. MyoLeg episodes can end early. Episode return is the undiscounted sum of raw environment rewards, $R=\sum_{t=0}^{T-1}r_t$.
-
-For Gaussian policies, $\Rstoch$ is the mean episode return when we sample $u_t\sim p_\theta(\cdot\mid s_t)$ and execute $f(u_t)$. To measure $\Rdet$, we execute the deterministic action $a_t=f(\mu_\theta(s_t))$. Applying the transform to the latent mean, $f(\mu_\theta(s))$, generally gives a different value from averaging the transformed samples, $\mathbb E[f(u)\mid s]$. For Beta policies, we sample directly from the bounded distribution for 30 stochastic episodes and average raw returns in the same way. Table~\ref{tab:isolation} reports only stochastic return for this condition.
-
-We average returns first across episodes and then across training runs. For each Dog-Stand checkpoint, we restore and freeze the observation normalizer and report raw rewards. MyoLeg uses neither observation nor reward normalization. We evaluate occupancy on states visited by the stochastic policy and report occupancy on deterministic rollouts separately (Appendix~\ref{app:release}).
+% For Gaussian policies, $\Rstoch$ is the mean episode return when we sample $u_t\sim p_\theta(\cdot\mid s_t)$ and execute $f(u_t)$. To measure $\Rdet$, we execute the deterministic action $a_t=f(\mu_\theta(s_t))$. Applying the transform to the latent mean, $f(\mu_\theta(s))$, generally gives a different value from averaging the transformed samples, $\mathbb E[f(u)\mid s]$. For Beta policies, we sample directly from the bounded distribution for 30 stochastic episodes and average raw returns in the same way. Table~\ref{tab:isolation} reports only stochastic return for this condition.
+% We average returns first across episodes and then across training runs.
+Stochastic return $R_{\mathrm{stoch}}$ is obtained by sampling $u_t\sim p_\theta(\cdot\mid s_t)$ and executing $f(u_t)$, while deterministic return $R_{\mathrm{det}}$ is obtained by executing $a_t=f(\mu_\theta(s_t))$. The latter action generally differs from the conditional expectation $\mathbb{E}[f(u_t)\mid s_t]$. Beta policies are evaluated over 30 stochastic episodes by sampling directly from the bounded distribution. For each Dog-Stand checkpoint, we restore and freeze the observation normalizer and report raw rewards. MyoLeg uses neither observation nor reward normalization. We evaluate occupancy on states visited by the stochastic policy and report occupancy on deterministic rollouts separately (Appendix~\ref{app:release}).
 
 The initial MyoLeg controls use a seeded Torch sampler. The tanh policies use per-episode Gaussian draws from NumPy. In stochastic Dog-Stand episode $i=0,\ldots,29$, the environment reset and a separate NumPy \texttt{RandomState} generator for action noise both use seed $i$. All conditions and training seeds share this schedule. The stochastic estimates for Dog-Stand are conditional on this shared-seed protocol.
 
@@ -324,16 +413,14 @@ The initial MyoLeg controls use a seeded Torch sampler. The tanh policies use pe
 
 \subsection{Mechanistic and robustness analyses}
 \label{sec:gradients}
-\emph{Gradient diagnostics.} The analytical derivatives describe one term in the PPO update. To compare it with the surrogate term, we freeze a minibatch of $B$ states and differentiate each loss with respect to the mean output at each state. Let $g_{\mu,\mathrm{ent}}^{(b)}=\partial L_{\mathrm{ent}}/\partial\mu_\theta(s_b)$ and $g_{\mu,\mathrm{surr}}^{(b)}=\partial L_{\mathrm{surr}}/\partial\mu_\theta(s_b)$. These output derivatives differ from network-parameter gradients and already include the factor $1/B$ from the minibatch average.
-
-We average the radial projection $\sum_i g_{\mu,\mathrm{ent},i}^{(b)}\mu_i(s_b)$ across states and likewise average the per-state cosines. We use the same convention for the surrogate loss. Gradient descent moves opposite to the loss gradient, so a positive radial projection indicates inward descent on average.
+\emph{Gradient diagnostics.} To examine the direct contribution of entropy regularization relative to the PPO surrogate, we differentiate the two loss terms with respect to the policy outputs on frozen minibatches. For a minibatch of $B$ states, let $g_{\mu,\mathrm{ent}}^{(b)}=\partial L_{\mathrm{ent}}/\partial\mu_\theta(s_b)$ and $g_{\mu,\mathrm{surr}}^{(b)}=\partial L_{\mathrm{surr}}/\partial\mu_\theta(s_b)$. These output derivatives differ from network-parameter gradients and already include the factor $1/B$ from the minibatch average. We compute the radial projection $\sum_i g_{\mu,\mathrm{ent},i}^{(b)}\mu_i(s_b)$ across states and likewise average the per-state cosines. The same convention is applied to the surrogate gradient. A positive radial projection indicates an inward radial component under gradient descent. The cosine is undefined when the gradient is zero, as occurs for the direct entropy gradient on the mean under $H(u)$ and in the absence of an entropy bonus.
 
 For each MyoLeg entropy condition, we freeze the late-training seed-0 checkpoint and collect 10 independent on-policy buffers. We check that the buffer fingerprints are distinct before computing statistics across buffers. We separate the actor-loss gradient into PPO surrogate and entropy contributions for both $\mu$ and $\log\sigma$. We write the average radial projection as $\langle g_{\mu,\mathrm{ent}},\mu\rangle$ and report the average cosine when the gradient is nonzero. Under \Hu{} and in the baseline without a bonus, the direct entropy gradient on the mean is exactly zero, so its cosine with the mean is undefined.
 
 For each primary Dog-Stand condition and training seed, we evaluate the direct mean gradient on 30 independent buffers at the final checkpoint.
 
 \phantomsection\label{sec:robustness}
-Different policies can visit different states. The \emph{common-state audit} tests whether the ordering in mean-only occupancy persists when the policies see the same observations. Within each Dog-Stand training seed, each of the five original policies contributes 10 episodes of raw observations. We evaluate all five policies on each donor set and on an equal-mixture pool. Each evaluated policy uses its own frozen observation normalizer.
+Differences in on-policy occupancy may reflect differences in state visitation.  The \emph{common-state audit} tests whether the ordering in mean-only occupancy persists when the policies see the same observations. Within each Dog-Stand training seed, each of the five original policies contributes 10 episodes of raw observations. We evaluate all five policies on each donor set and on an equal-mixture pool. Each evaluated policy uses its own frozen observation normalizer.
 
 The \emph{boundary-margin analysis} tests whether the occupancy ordering depends on the choice of boundary margin. For each checkpoint, we collect a fresh set of states over 30 on-policy episodes. We recompute $P_{11}$, $P_{10}$, and $P_{01}$ analytically on this same set at margins of 1\%, 2.5\%, 5\%, and 10\%. The sweeps use the same NumPy action-noise convention as the canonical evaluators. At 5\%, they reproduce the primary comparison in Tables~\ref{tab:myo3} and~\ref{tab:dog5}. Appendix~\ref{app:margin} reports the sweep values.
 
@@ -368,7 +455,7 @@ At the same 5\%-of-range margin used for muscles, the motor threshold is $|a|\ge
 
 All configurations use $c_{\mathrm{ent}}=10^{-3}$. The bonus applies to latent Gaussian entropy for the Gaussian policies and to Beta entropy for the bounded control. For Beta, log dispersion is $D^{-1}\sum_i\log\mathbb E_s[\sigma_{\mathrm{Beta},i}(s)]$. The Gaussian entries report $\meanlogsig$.
 
-\emph{Mean placement and dispersion.} If sampling noise alone accounted for the frequent near-boundary commands, removing it would leave few such commands. Figure~\ref{fig:phenomenon}B tests this possibility on the states visited by the Filter policy. With both the learned mean and dispersion, occupancy is $P_{11}=89.06\%\pm0.10\%$. Setting the variance to zero still leaves $P_{10}=83.82\%\pm1.10\%$. Conversely, centering the mean while retaining the learned variance gives $P_{01}=77.51\%\pm0.43\%$. The interaction of about $-72$ percentage points reflects substantial overlap near the occupancy ceiling.
+\emph{Mean placement and dispersion.} If sampling noise alone accounted for the frequent near-boundary commands, removing it would leave few such commands. For Figure~\ref{fig:phenomenon}B, we collected separate stochastic rollouts from the same Filter checkpoints as in Table~\ref{tab:isolation} and evaluated all four conditions on those states. With both the learned mean and dispersion, occupancy is $P_{11}=89.06\%\pm0.10\%$. Setting the variance to zero still leaves $P_{10}=83.82\%\pm1.10\%$. Conversely, centering the mean while retaining the learned variance gives $P_{01}=77.51\%\pm0.43\%$. Restoring noise increases occupancy by 5.24 percentage points at the learned means and by 77.51 points at the centered means. Their difference gives an interaction contrast of about $-72$ percentage points. Since $P_{10}+P_{01}$ exceeds $100\%$ and $P_{00}=0$, the occupancy ceiling constrains this contrast to be negative.
 
 Across the three runs, $82.12\%\pm1.26\%$ of the state-conditioned mean components lie outside $[0,1]$. Hard clipping puts probability mass exactly at the endpoints, but the latent means already favor the boundaries. Reducing exploration variance alone cannot move those means into the interior for this fixed controller.
 
@@ -380,9 +467,9 @@ Across the three runs, $82.12\%\pm1.26\%$ of the state-conditioned mean componen
 \end{figure}
 
 \subsection{Effects of entropy measurement on policy geometry}
-The clipped policy shows that mean placement and dispersion can each sustain high occupancy. To isolate the role of the entropy objective, we compare three training conditions with a fixed tanh action map. All three \Hu{} runs end with greater dispersion than the matched runs without a bonus and with \Ha{}. Variation across seeds prevents a clear comparison of training slopes between the clipped and tanh policies.
+The clipped policy shows that mean placement and dispersion can each sustain high occupancy. To isolate the role of the entropy objective, we compare three training conditions with a fixed tanh action map. All three \Hu{} runs end with greater dispersion than the matched runs without a bonus and with \Ha{}.
 
-Figure~\ref{fig:myomech} shows how dispersion evolves in the three matched tanh conditions. Under \Hu{}, $\meanlogsig$ rises to $+0.883\pm0.050$. Without an entropy bonus it falls to $-0.692\pm0.011$. Under \Ha{} it falls early and changes little late in training, reaching $-0.575\pm0.007$ at 145 million steps. Section~\ref{sec:gradients} describes how we measure the local contributions of the entropy and surrogate losses to these updates.
+Figure~\ref{fig:myomech} shows how dispersion evolves in the three matched tanh conditions. Under \Hu{}, $\meanlogsig$ rises to $+0.883\pm0.050$. Without an entropy bonus it falls to $-0.692\pm0.011$. Under \Ha{} it falls early and changes little late in training, reaching $-0.575\pm0.007$ at 145 million steps. Section~\ref{sec:gradients} describes how we measure the local contributions of the entropy and surrogate losses at the final checkpoint.
 
 \begin{figure}[!htbp]
 \centering
@@ -391,7 +478,7 @@ Figure~\ref{fig:myomech} shows how dispersion evolves in the three matched tanh 
 \label{fig:myomech}
 \end{figure}
 
-The policy trained without a bonus has the least dispersion, yet it issues more near-boundary commands than the policy trained with \Ha{} (Table~\ref{tab:myo3}). The two counterfactuals show how this can happen. At the 5\% margin, centering the mean yields lower variance-only occupancy without a bonus (1.535\% versus 2.433\%). Removing noise reverses the comparison. Mean-only occupancy is 25.67\% without the bonus versus 11.62\% with executed-action entropy. Total occupancy follows the mean-only ordering, at 29.76\% versus 18.83\%.
+The policy trained without a bonus has the least dispersion, yet it issues more near-boundary commands than the policy trained with \Ha{} (Table~\ref{tab:myo3}). The two counterfactuals show how this can happen. At the 5\% margin, centering the mean yields lower variance-only occupancy without a bonus (1.535\% versus 2.433\%). Retaining the learned means and removing noise instead reverses this ordering. Mean-only occupancy is 25.67\% without the bonus versus 11.62\% with executed-action entropy. Total occupancy follows the mean-only ordering, at 29.76\% versus 18.83\%.
 
 The policy without a bonus achieves the highest stochastic and deterministic returns in each matched seed. The \Ha{} policy has the lowest occupancy under both execution modes.
 
@@ -414,23 +501,23 @@ No bonus & $-0.692\pm0.011$ & \emph{16011\,$\pm$\,55} & $29.76\pm2.54$ & $25.67\
 \end{table}
 
 \FloatBarrier
-\emph{Direct gradients on the mean.} To interpret the occupancy differences, we compare the direction and magnitude of the mean gradients from the entropy and PPO surrogate losses. At fixed variance, the \Hu{} entropy loss has zero direct derivative with respect to $\mu$. Under \Ha{}, descent on the entropy loss points toward zero for each nonzero mean output. On the frozen MyoLeg buffers, the mean radial projection of the entropy-loss gradient under \Ha{} is
+\emph{Direct gradients on the mean.} To interpret the occupancy differences, we compare the direction and magnitude of the mean gradients from the entropy and PPO surrogate losses. At fixed variance, the \Hu{} entropy loss has zero direct derivative with respect to $\mu$. Under \Ha{}, descent on the entropy loss points toward zero for each nonzero mean output. At the frozen seed-0 MyoLeg checkpoint trained with \Ha{}, the mean radial projection (the average inner product of the entropy-loss gradient with $\mu$) is
 \begin{equation}
 \langle g_{\mu,\mathrm{ent}},\mu\rangle
 =5.98\times10^{-4}
 \end{equation}
-with a mean cosine of $+0.979$ between the loss gradient and $\mu$. The positive projection indicates inward descent. At the component level, descent points inward for essentially every mean output evaluated. Under \Hu{} and without a bonus, the direct mean gradient from the entropy term is zero.
+with a mean cosine of $+0.979$ between the loss gradient and $\mu$. The positive inner product indicates that descent on this loss term points inward. For each antithetic pair, the sum of the two tanh values has the sign of the corresponding nonzero mean in exact arithmetic. This explains the inward direction observed for essentially every nonzero component. The cosine quantifies how closely the gradient aligns with the mean vector.
 
 The PPO surrogate gradient has a near-zero cosine with $\mu$, and descent points inward for about half of the components. Under \Ha{}, the average radial projections of the entropy and surrogate gradients have opposite signs and comparable magnitudes, although the 95\% interval for the surrogate projection spans zero.
 
-At the late-training MyoLeg seed-0 checkpoints, only the baseline without a bonus has a net loss gradient on $\log\sigma$ whose 95\% interval excludes zero. Its positive sign is consistent with continued variance reduction. Under \Hu{}, the entropy term offsets a positive surrogate contribution. Under \Ha{}, the net estimate is near zero. These gradients help interpret the differences in dispersion, but a single checkpoint cannot explain the full training trajectory (Appendix~\ref{app:grad}).
+Figure~\ref{fig:myomech}C and Table~\ref{tab:grad-detail} show the loss gradients on $\log\sigma$ at the frozen MyoLeg seed-0 checkpoints. Under \Ha{}, descent on the entropy term alone favors both centering the means and increasing the mean log standard deviation. The surrogate contribution to $\log\sigma$ has the opposite sign, and the 95\% interval for the net gradient includes zero. Under \Hu{}, the entropy term offsets a positive surrogate contribution. Only the policy trained without a bonus has a positive net gradient whose interval excludes zero.
 
 \subsection{Cross-task replication and common-state evaluation}
-The occupancy ordering persists when we repeat the comparison in Dog-Stand with an independent PPO implementation. At the final checkpoint, mean-only occupancy $P_{10}$ is 36.99\% under \Hu{}, 22.25\% without an entropy bonus, and 1.91\% under \Ha{}. Total occupancy follows the same order, at 45.57\%, 23.64\%, and 5.26\%, respectively (Figure~\ref{fig:dogrep}A). The ordering holds in all three seeds at all three late checkpoints examined, covering nine of nine checkpoint--seed comparisons (Figure~\ref{fig:dogrep}B).
+The occupancy ordering persists when we repeat the comparison in Dog-Stand with an independent PPO implementation. At the final checkpoint, mean-only occupancy $P_{10}$ is 36.99\% under \Hu{}, 22.25\% without an entropy bonus, and 1.91\% under \Ha{}. Total occupancy follows the same order, at 45.57\%, 23.64\%, and 5.26\%, respectively (Figure~\ref{fig:dogrep}A). Both orderings hold in all nine combinations of three training seeds and three late checkpoints. Figure~\ref{fig:dogrep}B shows total occupancy across these checkpoints.
 
-The dispersion trajectories show why the direct gradient alone cannot predict each PPO update. Under \Hu{}, the mean log standard deviation ends well above its value without a bonus ($-0.164$ versus $-1.313$), even though it decreases late in training. The constant \Hu{} loss derivative $-c_{\mathrm{ent}}$ with respect to $\log\sigma_i$ favors greater dispersion, but the combined PPO update need not increase the mean log standard deviation at each step. At the terminal Dog-Stand checkpoints, the confidence intervals for the net loss gradient on $\log\sigma$ span zero under all three primary conditions.
+The dispersion trajectories show why the direct gradient alone cannot predict each PPO update. Under \Hu{}, the mean log standard deviation ends well above its value without a bonus ($-0.164$ versus $-1.313$), even though it decreases late in training. The constant \Hu{} loss derivative $-c_{\mathrm{ent}}$ with respect to $\log\sigma_i$ favors greater dispersion, but the combined PPO update need not increase the mean log standard deviation at each step. At each of the nine terminal Dog-Stand checkpoints, the 95\% interval across 30 frozen buffers for the net loss gradient averaged over the $\log\sigma$ components includes zero.
 
-In Dog-Stand, descent on the executed-action entropy loss also points inward. Across the three seeds, the mean cosine between the \Ha{} entropy-loss gradient and $\mu$ is approximately $+0.987$ (Figure~\ref{fig:dogrep}C). Under \Ha{}, the entropy-loss projections range from $+2.95\times10^{-4}$ to $+3.51\times10^{-4}$, indicating inward descent. Under \Hu{} and without a bonus, the direct entropy gradient on the mean is zero. The direct mean effect of \Ha{} thus replicates across tasks even though dispersion evolves differently over training. Appendix~\ref{app:grad} reports the surrogate projections by seed.
+In Dog-Stand, descent on the executed-action entropy loss also points inward. Across the three seeds, the mean cosine between the \Ha{} entropy-loss gradient and $\mu$ is approximately $+0.987$ (Figure~\ref{fig:dogrep}C). The corresponding mean inner products range from $+2.95\times10^{-4}$ to $+3.51\times10^{-4}$. Under \Hu{} and without a bonus, the direct mean gradient from the entropy term is zero. Appendix~\ref{app:grad} reports the surrogate projections by seed for \Ha{} and the no-bonus baseline.
 
 \begin{figure}[!htbp]
 \centering
@@ -450,7 +537,7 @@ This ordering holds for all 18 combinations of the six state sets and three trai
 \subsection{Direct mean regularization and policy dispersion}
 In Dog-Stand, we use the penalties in Eqs.~\eqref{eq:tanhpen} and~\eqref{eq:l2pen} to test whether similar centering also yields dispersion and return comparable to those under executed-action entropy. We expected both controls to have dispersion close to that of the unpenalized baseline without a bonus. We also expected weak centering under the tanh-squared penalty and a return cost under pre-tanh $\ell_2$ regularization.
 
-Both penalties yield lower mean-only occupancy than \Ha{} (Table~\ref{tab:dog5}). The tanh-squared penalty reduces $P_{10}$ to 0.09\%, and pre-tanh $\ell_2$ reduces it to 1.60\%. Under \Ha{}, $P_{10}$ is 1.91\%. Both policies also have lower mean log standard deviations than the unpenalized baseline without an entropy bonus. Yet each penalty has zero direct derivative with respect to $\log\sigma$. Regularizing the mean alone can therefore change dispersion indirectly over the course of PPO training.
+Averaged over the three seeds, both penalties yield lower mean-only occupancy than \Ha{} (Table~\ref{tab:dog5}). The tanh-squared penalty reduces $P_{10}$ to 0.09\%, and pre-tanh $\ell_2$ reduces it to 1.60\%. Under \Ha{}, $P_{10}$ is 1.91\%. Both policies also have lower mean log standard deviations than the unpenalized baseline without an entropy bonus. Yet each penalty has zero direct derivative with respect to $\log\sigma$. Regularizing the mean alone can therefore change dispersion indirectly over the course of PPO training. The predicted return cost of pre-tanh $\ell_2$ relative to the no-bonus baseline is inconsistent across seeds.
 
 \begin{table}[!htbp]
 \centering
@@ -486,10 +573,10 @@ On the shared state pool, mean-only occupancy $P_{10}$ is 4.13\% under the pre-t
 \end{figure}
 
 \FloatBarrier
-The return ranking changes across tasks even though the three entropy conditions have the same ordering of mean-only and total occupancy. At $c_{\mathrm{ent}}=10^{-3}$ in Dog-Stand, \Ha{} achieves the highest stochastic return among all five conditions in every matched seed. In MyoLeg, the policy without an entropy bonus achieves the highest stochastic return in every matched seed.
+The return ranking changes across tasks even though the three entropy conditions have the same ordering of mean-only and total occupancy. At $c_{\mathrm{ent}}=10^{-3}$ in Dog-Stand, \Ha{} achieves the highest stochastic return among all five conditions in every matched seed. In MyoLeg, the policy without an entropy bonus achieves the highest stochastic return among the three tanh conditions in every matched seed.
 
 \subsection{Temporal patterns of bounded actions}
-A controller can remain near one limit for many steps or switch rapidly between opposite limits. Occupancy alone cannot distinguish these behaviors. Figure~\ref{fig:temporal} compares these behaviors over the same 1,000-step horizon in Dog-Stand.
+A controller can remain near one limit for many steps or switch rapidly between opposite limits. Occupancy alone cannot distinguish these behaviors. Figure~\ref{fig:temporal} compares the three primary Dog-Stand conditions over 1,000 steps. We report flips per action component per second. A near-boundary visit lasts as long as $|y|\geq0.9$ on consecutive steps, even if the component switches directly between opposite bounds.
 
 In these exploratory simulations, \Hu{} combines high occupancy with frequent switches between opposite limits. Under \Ha{}, both are lower. The difference in switching persists during deterministic execution, so sampling noise alone cannot explain it. Appendix~\ref{app:temporal} reports the rates and action differences.
 
@@ -535,9 +622,9 @@ Return and variance-only occupancy are less consistent. At $c_{\mathrm{ent}}=3\t
 
 \FloatBarrier
 \phantomsection\label{sec:estimatornoise}
-\emph{Entropy-gradient estimation noise.} To measure the noise in a single entropy-gradient estimate, we vary $K\in\{2,4,8\}$ on the three frozen Dog-Stand \Ha{} policies at the original coefficient. Doubling the sample count approximately halves the estimator variance (Table~\ref{tab:estimatornoise}). All \Ha{} policies were trained with $K=4$, so this comparison addresses estimation noise only.
+\emph{Entropy-gradient estimation noise.} To measure the noise in a single entropy-gradient estimate, we vary $K\in\{2,4,8\}$ on the three frozen Dog-Stand \Ha{} policies at the original coefficient. For both gradients, doubling $K$ reduces the relative root mean squared error to about $1/\sqrt{2}$ of its previous value (Table~\ref{tab:estimatornoise}). All \Ha{} policies were trained with $K=4$, so this comparison addresses estimation noise only.
 
-We report relative root mean squared error for the mean outputs and the shared $\log\sigma$ vector. We normalize each error by the root mean square of the corresponding converged Gauss--Hermite reference gradient. Appendix~\ref{app:noise} gives the sampling protocol, derivatives, and aggregation.
+For the mean outputs and the shared $\log\sigma$ vector, we normalize each error by the root mean square of the corresponding converged Gauss--Hermite reference gradient. Appendix~\ref{app:noise} gives the sampling protocol, derivatives, and aggregation.
 
 \begin{table}[!htbp]
 
@@ -573,38 +660,22 @@ The stronger three-condition ordering $H(u)>\text{no bonus}>H(a)$ holds in 28/38
 \endgroup
 
 \section{Discussion}
-\subsection{What entropy measurement changes}
-The two entropy objectives differ in how they respond to a shift in the latent mean. Latent Gaussian entropy acts directly on variance and is unchanged by a shift in the state-conditioned mean. Executed-action entropy depends on the bounded transform and therefore acts on both mean placement and dispersion. For tanh at fixed dispersion, the executed-action entropy gradient with respect to each nonzero mean output points toward zero. We observe this direct effect in the frozen gradients in both MyoLeg and Dog-Stand.
+\subsection{What the entropy gradient can explain}
+At fixed dispersion, maximizing entropy after the tanh transform favors moving each freely varying nonzero latent mean toward zero. Its effect on dispersion depends on the current policy. The frozen MyoLeg policy trained with \Ha{} illustrates how low boundary occupancy can coexist with a local incentive to increase dispersion (Table~\ref{tab:grad-detail}).
 
-SAC uses a maximum-entropy objective~\citep{ziebart2008maxent,haarnoja2017softq} and accounts for the tanh Jacobian~\citep{haarnoja2018sac}. In PPO, replacing clipping with tanh still allows high latent variance. If the entropy bonus omits the Jacobian correction, it leaves mean placement directly unconstrained. The action map alone therefore cannot explain the observed differences.
-
-The direct gradient describes only part of what happens over training. In Dog-Stand, \Hu{} contributes a constant incentive to increase variance, yet the mean log standard deviation decreases late in training. Final dispersion still exceeds that of the matched runs without an entropy bonus. Executed-action entropy adds both an inward contribution to the mean and a state-dependent term to the variance gradient. The PPO surrogate, the states visited, the optimizer's history, and shared gradient clipping also shape the final policy.
-
-\subsection{Centering the mean with and without executed-action entropy}
-Direct penalties also produce interior means. The tanh-squared penalty gives even lower $P_{10}$ than \Ha{} in Dog-Stand. These controls act on the policy mean at each state. By comparison, CAPS~\citep{mysore2021caps} regularizes the smoothness of the state-to-action mapping and temporal action sequences.
-
-The pre-tanh $\ell_2$ policy and \Ha{} have similar aggregate measures of mean placement late in training. Their mean-only occupancies remain close even on shared states. These similarities coexist with substantial differences in dispersion and return. Because the objectives also change the training trajectory, the comparison cannot attribute the return difference to dispersion alone.
-
-\subsection{Why return alone cannot identify policy geometry}
-The three entropy conditions have the same ordering of mean-only occupancy in both tasks, but the highest-return policy differs. In the primary MyoLeg comparison, the policy without a bonus has the highest return of the three tanh conditions, while \Ha{} has the lowest mean-only occupancy. At the original Dog-Stand coefficient, \Ha{} has the highest return of all five conditions. Selecting by return therefore favors different mean placements in the two tasks.
-
-Frequent boundary actions alone also cannot explain the gap between stochastic and deterministic returns. In MyoLeg, deterministic return is lower than stochastic return for all three tanh conditions. In Dog-Stand, the ratio of group-mean deterministic return to group-mean stochastic return is at least one in four of the five conditions, including the \Hu{} policy with high boundary occupancy. Only the tanh-squared control falls slightly below one (Table~\ref{tab:dog5}).
+These derivatives describe policy outputs at fixed states. An optimizer step also depends on the PPO surrogate, gradients from other states through shared parameters, gradient clipping, and optimizer history. Some mean outputs can therefore move outward even when the direct entropy contribution favors centering.
 
 \subsection{Diagnosing frequent boundary actions}
 \label{sec:practical}
-For a controller that frequently issues near-boundary commands, report mean-only occupancy $P_{10}$ and variance-only occupancy $P_{01}$ on the same states alongside total occupancy and return. The four-cell comparison helps determine which part of the distribution to examine. If $P_{01}$ is large and $P_{10}$ is small, dispersion is the main contributor and tuning variance may suffice. If $P_{10}$ is large, many means already map close to a bound. Executed-action entropy or a direct mean penalty can then target mean placement. Changing dispersion during retraining may also affect the mean indirectly.
+For a controller that frequently issues near-boundary commands, compare total occupancy $P_{11}$ with mean-only occupancy $P_{10}$ on the same stochastic rollout states. Their difference measures the net change due to sampling at the learned means. Centering the means while retaining dispersion gives $P_{01}$. When $P_{01}$ is high and $P_{10}$ is low, inspect dispersion first. Both can be high, as in the clipped MyoLeg policy, so they cannot be interpreted as additive shares of total occupancy.
 
-The control objective determines which comparisons matter. Maximizing stochastic return favors different entropy conditions in our two tasks. When switching or action variation matters, measure these quantities directly alongside occupancy, dispersion, and return.
+If $P_{10}$ is high and interior commands are desirable, compare executed-action entropy with a direct mean penalty. In Dog-Stand, pre-tanh $\ell_2$ and \Ha{} yielded similar aggregate measures of mean placement but different dispersion and returns. Because the objectives also changed the training trajectories, this comparison cannot isolate the effect of dispersion on return. If switching matters, measure it directly. A sustained command and repeated switches between opposite limits can produce identical occupancy.
 
 \subsection{Scope}
 \label{sec:scope}
-The experiments establish a reproducible pattern under a specific set of conditions. Which of these conditions are necessary remains open. Both primary comparisons use PPO, a diagonal Gaussian with a learned state-independent $\log\sigma$, bounded actions, and MuJoCo-family simulation. Other implementations often use state-dependent standard deviations~\citep{andrychowicz2021what}. Generalized state-dependent exploration (gSDE) also makes the noise persistent over time~\citep{raffin2022gsde}. We tested neither alternative. The tasks differ in action dimension, but without a controlled dimension sweep we cannot isolate its causal role. The results also leave open how the effect changes with other algorithms or policy families.
+The three primary conditions had the same ordering of mean-only and total occupancy in both tasks, but the return ranking differed. Both simulations used PPO with diagonal Gaussian policies and state-independent $\log\sigma$. The tasks also differed in dynamics and training setup, so we cannot isolate the role of action dimension.
 
-The primary comparisons use $c_{\mathrm{ent}}=10^{-3}$ for both bonuses. We tested a wider coefficient range only in Dog-Stand (Section~\ref{sec:coefficient}). The sweep establishes neither the ordering at arbitrary coefficients nor equivalence under gradient-matched regularization. The estimator analysis measures gradient noise on frozen policies. How retraining with another Monte Carlo budget would affect the learned policies remains untested.
-
-The inward direction applies to descent on the entropy loss when a mean output varies independently at fixed dispersion. An update to shared network parameters couples states and can couple the mean and variance branches. Some mean outputs can therefore move outward. When the two outputs share parameters, latent entropy can affect the mean indirectly through those parameters. The PPO surrogate, optimizer history, and gradient clipping also influence the update. How state-dependent variance would affect training remains open.
-
-The Dog-Stand conclusions apply to the performance range attained here. Across the tested coefficients, group-mean stochastic returns under the canonical protocol span roughly 309--594 over 1,000-step episodes. Whether substantially stronger training, a different optimizer schedule, or another algorithm would preserve the same geometry remains open. We conducted no hardware experiments. These conditions limit how far the matched comparisons generalize.
+We varied the entropy coefficient only in Dog-Stand, where group-mean stochastic returns ranged from roughly 309 to 594 over 1,000 steps. The stochastic estimates are conditional on the shared seed schedule (Section~\ref{sec:evaluation}). Matching coefficients across objectives does not ensure equal gradient magnitudes. Varying $K$ on frozen policies quantifies estimation noise. Its effect on training remains open.
 
 \section{Conclusion}
 In both tasks, return alone can conceal how often the transformed policy means lie near the action limits. Mean placement and dispersion can each sustain frequent near-boundary actions in MyoLeg. Latent entropy favors greater dispersion, while entropy measured after the ideal bounded transform also acts directly on the latent mean.
@@ -907,6 +978,6 @@ The archived environment snapshot records Windows 10 with Python 3.9.25, PyTorch
 
 MyoLeg uses a physics timestep of 1\,ms and a frame skip of 4. The resulting control period is 4\,ms, corresponding to a control frequency of 250\,Hz. For Dog-Stand, \texttt{dm\_control} fixes the control period at 0.015\,s (66.67\,Hz).
 
-In MyoLeg, the seed-0 runs without a bonus and with \Ha{} resume from 30M-step pilot checkpoints of the same configurations. The symmetric-$\tau$ runs for seeds 1 and 2 continue from 100M steps to the matched budget. Earlier single-run drivers trained the Filter and Override policies for run 0. The release includes those drivers alongside the seeded multi-run scripts.
+In MyoLeg, the seed-0 runs without a bonus and with \Ha{} resume from 30M-step pilot checkpoints of the same configurations. The symmetric-$\tau$ runs for seeds 0, 1, and 2 continue from 100M steps to the matched budget. Earlier single-run drivers trained the Filter and Override policies for run 0. The release includes those drivers alongside the seeded multi-run scripts.
 
 \end{document}
