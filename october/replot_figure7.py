@@ -87,13 +87,13 @@ def main():
         ax.set_yticks(ys, [names[i] for i in dims])
         ax.tick_params(axis="y", length=2, pad=3)
         ax.tick_params(axis="x", length=3, pad=3)
-        ax.set_title(f"Actuators {dims[0]+1}\N{EN DASH}{dims[-1]+1}", pad=7)
+        ax.set_title(f"Actuators {dims[0]+1}-{dims[-1]+1}", pad=7)
         ax.grid(axis="x", color="#d9d9d9", linewidth=.55, alpha=.8)
         for spine in ax.spines.values():
             spine.set_linewidth(.6)
     assert plotted_points == 114
     fig.text(.5, .095,
-             r"$P_{10,i}[H(u)]-P_{10,i}[H(a)]$ (percentage points)",
+             r"$P_{10,i}^{H(u)}-P_{10,i}^{H(a)}$ (percentage points)",
              ha="center", va="center", fontsize=9)
     handles = [Line2D([], [], marker="o", color="none", markeredgewidth=0,
                       markerfacecolor=colors[s], markersize=3.5, label=f"Seed {s}")

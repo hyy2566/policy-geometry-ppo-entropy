@@ -779,12 +779,13 @@
       "path": "replot_figure7.py",
       "role": "portable Figure 7 replay from packaged numeric records",
       "original_sha256": null,
-      "packaged_sha256": "370f159918d14afaa6ecdc31f4c8e588a5efcb07fd4341d46144da1f27f5174a",
-      "size_bytes": 6215,
+      "packaged_sha256": "aca3acc4f0d01e70e0ab79477eed003f63563b561d2ce5e2bf209c85bbca7384",
+      "size_bytes": 6207,
       "transformation": "new package helper/documentation",
       "based_on_original_sha256": "38c1739a81c92f002dce4548a92a2c0f6b6e755652a4c46c344af1530d9a4ea5",
       "modifications": [
-        "input/output paths changed to package-relative locations only"
+        "input and output paths are package-relative",
+        "panel titles and horizontal-axis notation match camera-ready Figure 7"
       ]
     },
     {
@@ -1232,5 +1233,13 @@
     "files_updated": [
       "README.txt"
     ]
+  },
+  "figure_revision": {
+    "date": "2026-12-29",
+    "source_archive_sha256": "124ee84e729fd14f569cece18ecdc62744c3c019150841004e38ed4445d9aa4e",
+    "files_updated": [
+      "replot_figure7.py"
+    ],
+    "scope": "Figure 7 labels only. All data, analysis inputs, and training and evaluation code snapshots are unchanged."
   }
 }

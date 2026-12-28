@@ -1,16 +1,13 @@
-"""Draw the audited 38-actuator difference figure as two publication-size panels.
-
-Use the camera-ready panel titles and the frozen October data.
-"""
+#!/usr/bin/env python3
+"""Recreate Figure 7 and verify the pooled differences against the CSV."""
+import argparse
 import csv
 import hashlib
 import json
 from pathlib import Path
-import warnings
 
 import numpy as np
 
-warnings.filterwarnings("ignore", category=DeprecationWarning)
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -26,8 +23,18 @@ def sha(path):
 
 
 def main():
-    source = DATA / "per_actuator_results.json"
-    csv_path = DATA / "per_actuator_all_donors.csv"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--datadir", type=Path, default=DATA,
+                        help="Directory containing the October per-actuator JSON and CSV")
+    parser.add_argument("--outdir", type=Path, default=OUT,
+                        help="Output directory (default: figures/)")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("Run without -O to enable the CSV and plot checks")
+    if args.outdir.resolve() == (ROOT / "paper" / "figures").resolve():
+        parser.error("Use a different output directory to preserve the published figures")
+    source = args.datadir / "per_actuator_results.json"
+    csv_path = args.datadir / "per_actuator_all_donors.csv"
     result = json.loads(source.read_text(encoding="utf-8"))
     names = result["actuator_names"]
     assert len(names) == 38 and len(set(names)) == 38
@@ -93,7 +100,7 @@ def main():
             spine.set_linewidth(.6)
     assert plotted_points == 114
     fig.text(.5, .095,
-             r"$P_{10,i}[H(u)]-P_{10,i}[H(a)]$ (percentage points)",
+             r"$P_{10,i}^{H(u)}-P_{10,i}^{H(a)}$ (percentage points)",
              ha="center", va="center", fontsize=9)
     handles = [Line2D([], [], marker="o", color="none", markeredgewidth=0,
                       markerfacecolor=colors[s], markersize=3.5, label=f"Seed {s}")
@@ -102,10 +109,10 @@ def main():
                           markerfacecolor="black", markersize=3.6, label="Seed mean"))
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, .020),
                ncol=4, frameon=False, fontsize=8, handletextpad=.35, columnspacing=1.8)
-    OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / "figure7_dog_per_actuator.pdf")
-    fig.savefig(OUT / "figure7_dog_per_actuator.png", dpi=240)
-    # Check rendered text stays inside the canvas and retains requested type size.
+    args.outdir.mkdir(parents=True, exist_ok=True)
+    fig.savefig(args.outdir / "figure7_dog_per_actuator.pdf")
+    fig.savefig(args.outdir / "figure7_dog_per_actuator.png", dpi=240)
+    # Check that axis labels fit the canvas.
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     canvas = fig.bbox
@@ -122,11 +129,9 @@ def main():
              "seed_points_checked": plotted_points, "mean_points_checked": 38,
              "csv_json_exact_match": True, "x_limits": [0, 80],
              "actuator_label_font_pt": 8,
-             "pdf_sha256": sha(OUT / "figure7_dog_per_actuator.pdf"),
-             "png_sha256": sha(OUT / "figure7_dog_per_actuator.png")}
-    audit_dir = OUT
-    audit_dir.mkdir(parents=True, exist_ok=True)
-    (audit_dir / "figure7_revision_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+             "pdf_sha256": sha(args.outdir / "figure7_dog_per_actuator.pdf"),
+             "png_sha256": sha(args.outdir / "figure7_dog_per_actuator.png")}
+    (args.outdir / "figure7_revision_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
     print(json.dumps(audit, indent=2))
 
 
