@@ -179,8 +179,13 @@ def original_display_checks():
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable the archive checks")
+    from verify_interactions import verify as verify_interactions
+
     manifest = verify_hashes()
     result = {"status": "passed", "packaged_file_hashes_verified": len(manifest["files"]),
+              "interactions": verify_interactions(manifest),
               "coefficient": coefficient_check(manifest), "estimator_Table5": estimator_check(),
               "per_actuator_Figure7": actuator_check(), "original_display_checks": original_display_checks(),
               "scope": "Offline aggregate and cache validation; no checkpoint or simulator execution."}

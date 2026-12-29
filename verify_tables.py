@@ -1,10 +1,10 @@
-"""Verify the 365 results in Tables 1–8 and 11 of paper/main.tex.
+"""Verify the 375 results in Tables 1–8 and 11 of paper/main.tex.
 
 Run python verify_tables.py from a checkout. Only Python's standard library
-is needed. Tables 9 and 10 describe the training configurations. Table 2's
-interaction is calculated within each training seed, before rounding, and
-its SD is the sample SD of the three contrasts. Occupancies in the archived
-records are already percentages. Differences are in percentage points.
+is needed. We check key settings in Tables 9 and 10 separately. In Tables
+2 and 3 we compute the interaction within each training seed and report the
+sample SD of the three unrounded contrasts. The archived occupancies are
+already percentages. Differences are in percentage points.
 """
 
 import csv
@@ -30,7 +30,8 @@ HEADERS = {
     1: r"Condition & \Rstoch & Near-boundary occupancy (\%) & Log dispersion",
     2: (r"Condition & \meanlogsig & \Rstoch & P_{11} (\%) & P_{10} (\%) & P_{01} (\%)"
         r" & I (pp) & \mathbb{E}|\mu| & \Rdet & Det.\ occ.\ (\%)"),
-    3: r"Condition & \meanlogsig & \Rstoch & \Rdet & P_{11} & P_{10} & P_{01} & \mathbb{E}|\mu|",
+    3: (r"Condition & \meanlogsig & \Rstoch & \Rdet & P_{11} (\%) & P_{10} (\%) & P_{01} (\%)"
+        r" & I (pp) & \mathbb{E}|\mu|"),
     4: r"Condition & c_{\mathrm{ent}} & \meanlogsig & \Pten & \Peleven & \Rstoch",
     5: r"K & Mean-output gradient & Shared \log\sigma gradient",
     6: r"Task & Margin & \Hu{} & No bonus & \Ha{}",
@@ -44,7 +45,7 @@ COLUMNS = {
     2: (("logstd", 3), ("stochastic", 0), ("P11", 2), ("P10", 2), ("P01", 3),
         ("I", 2), ("abs_mu", 3), ("deterministic", 0), ("det_occ", 2)),
     3: (("logstd", 3), ("stochastic", 1), ("deterministic", 1), ("P11", 2),
-        ("P10", 2), ("P01", 3), ("abs_mu", 3)),
+        ("P10", 2), ("P01", 3), ("I", 2), ("abs_mu", 3)),
     4: (("logstd", 3), ("P10", 2), ("P11", 2), ("stochastic", 1)),
     5: (("output_mu", 2), ("shared_logstd", 2)),
     11: (("P01", 3), ("deterministic", 1), ("abs_mu", 3)),
@@ -74,6 +75,7 @@ def myoleg(mode, seed, checkpoints):
     condition = {"Hu": "H(u)", "noent": "none", "Ha": "H(a)"}[mode]
     if (md["condition"] != condition or md["checkpoint_steps"] != 145022976
             or md["saturation_margin_abs"] != 0.05 or checkpoint["resolved"]["seed"] != seed
+            or checkpoint["resolved"]["ent_coef"] != (0 if mode == "noent" else 0.001)
             or checkpoint["sha256_12"] != md["checkpoint_sha256_12"]):
         raise ValueError(f"Invalid MyoLeg {mode} checkpoint for seed {seed}")
     st, det = record["stochastic"], record["deterministic"]
@@ -274,8 +276,8 @@ def verify_tables(source, expected):
             count += sum(len(re.findall(r"[+-]?\d+(?:\.\d+)?", c)) for c in values)
         print(f"Table {number}: {count} values verified")
         total += count
-    if total != 365:
-        raise ValueError(f"Verified {total} results instead of 365")
+    if total != 375:
+        raise ValueError(f"Verified {total} results instead of 375")
     return total
 
 
@@ -311,6 +313,106 @@ def verify_contrasts(source, myo, dogs):
               f"I {interaction_gap:+.2f}, P11 {p11:+.2f} (computed before rounding)")
 
 
+def verify_configuration(source):
+    """Check key settings and architecture counts outside the statistics total."""
+    # Settings are read from the nine trained MyoLeg policies and Dog-Stand
+    # training logs, independently of the statistics in the other tables.
+    checkpoints = read(ORIGINAL / "release_manifest.json")["sb3_checkpoints"]
+    records = [c["resolved"] for c in checkpoints]
+    if len(records) != 9 or any(c["net_arch"] != {"pi": [512, 512], "vf": [512, 512]}
+                                or c["activation_fn"] != "ReLU" or c["log_std_shape"] != [80]
+                                or "(101,)" not in c["observation_space"] for c in checkpoints):
+        raise ValueError("Check the nine MyoLeg architectures in the manifest")
+    dog_code = (ORIGINAL / "ppo_dog_entropy_space.py").read_text(encoding="utf-8")
+    widths = re.findall(r"nn\.Linear\(obs_dim, (\d+)\)", dog_code)
+    if widths != ["64", "64"] or dog_code.count("nn.Linear(64, 64)") != 2:
+        raise ValueError("Check the Dog-Stand network widths")
+    for mode in MODES + PENALTIES:
+        for seed in SEEDS:
+            path = ORIGINAL / f"dog_final_{mode}_s{seed}.log"
+            log = " ".join(path.read_text(encoding="utf-8").split())
+            details = ("action dim 38", "obs dim 223", f"seed {seed} steps",
+                       "actual 3,000,320 = 1465 x 2048", "lr 0.0003 annealed",
+                       "batch 2048 minibatch 64 epochs 10 iterations 1465")
+            if not all(x in log for x in details):
+                raise ValueError(f"Check the Dog-Stand configuration in {path.name}")
+
+    def setting(key):
+        values = {x[key] for x in records}
+        if len(values) != 1:
+            raise ValueError(f"Inconsistent MyoLeg setting: {key}")
+        return values.pop()
+
+    def network_size(obs, width, action):
+        # Both MLPs include biases. Add one learned log SD per action.
+        trunk = (obs + 1) * width + (width + 1) * width
+        return 2 * trunk + (width + 1) * (action + 1) + action
+
+    def require(table, key, left, right):
+        block = source.split(r"\label{tab:" + LABELS[table - 1] + "}", 1)[1].split(r"\end{table}", 1)[0]
+        row = compact(f"{key} & {left} & {right}") + r"\\"
+        if compact(block).count(row) != 1:
+            raise ValueError(f"Table {table}: check the {key} row")
+
+    steps = setting("n_steps")
+    require(9, "Observation / action dimensions", "101 / 80 latent muscle actions", "223 / 38 latent actions")
+    require(9, "Rollout length", f"{steps:,} per environment", "2,048")
+    require(9, "Rollout batch", f"{steps * setting('n_envs'):,} transitions", "2,048 transitions")
+    require(9, "Minibatch size", setting("batch_size"), f"{2048 // 32} (32 minibatches)")
+    require(9, "Update epochs", setting("n_epochs"), 10)
+    seed_list = ", ".join(map(str, SEEDS))
+    require(9, "Training seeds", seed_list, seed_list)
+    require(9, "Environment steps completed", f"{setting('num_timesteps'):,}", f"{1465 * 2048:,}")
+    require(10, "Actor mean", r"101\rightarrow512\rightarrow512\rightarrow80, ReLU hidden layers",
+            r"223\rightarrow64\rightarrow64\rightarrow38, tanh hidden layers")
+    require(10, "Critic", r"101\rightarrow512\rightarrow512\rightarrow1, ReLU hidden layers",
+            r"223\rightarrow64\rightarrow64\rightarrow1, tanh hidden layers")
+    require(10, "Trainable parameters", f"{network_size(101, 512, 80):,}", f"{network_size(223, 64, 38):,}")
+    print("Tables 9 and 10: checked rollouts, epochs, seeds, steps, network sizes and parameter counts.")
+
+
+def verify_dog_summaries(source, myo, dogs):
+    """Cross-check the aggregate comparisons in Section 5.4."""
+    section = source.split(r"\subsection{Direct mean regularization and policy dispersion}", 1)[1]
+    section = section.split(r"\subsection{", 1)[0]
+    # Do not accept values that occur only in Table 3.
+    prose = re.sub(r"\\begin\{(table|figure)\}.*?\\end\{\1\}", "", section, flags=re.S)
+    pooled = read(ORIGINAL / "common_state_dog.json")["cells"]
+
+    def average(mode, key):
+        return mean(row[key] for row in dogs[mode])
+
+    def shared(mode):
+        return mean(pooled[f"{s}|pooled|{mode}"]["P10"] for s in SEEDS)
+
+    def percent(value):
+        return f"{value:.2f}" + r"\%"
+
+    # Sigma is positive and has 38 coordinates in each run. Exponentiating
+    # the mean log-SD difference gives the ratio of the two geometric means.
+    l2, ha = "l2", "executed"
+    gap = average(ha, "logstd") - average(l2, "logstd")
+    ratio = exp(gap)
+    # Match each reported value in prose order, including both presentations
+    # of the own-rollout comparison. Numbers in captions are excluded above.
+    own = [percent(average(mode, "P10")) for mode in (l2, ha)]
+    expected = [percent(average("tanh2", "P10")), *own,
+                *(f"{average(mode, 'logstd'):.3f}" for mode in ("tanh2", l2, "none")),
+                *own, *(f"{average(mode, 'abs_mu'):.3f}" for mode in (l2, ha)),
+                percent(shared(l2)), percent(shared(ha)),
+                f"{gap:.2f}", f"{ratio:.2f}",
+                f"{average(ha, 'stochastic'):.1f}", f"{average(l2, 'stochastic'):.1f}"]
+    given = re.findall(r"[+-]?\d+\.\d+(?:\\%)?", prose)
+    if given != expected:
+        raise ValueError(f"Section 5.4: got {given}, expected {expected}")
+    for rows, best in ((dogs, ha), (myo, "none")):
+        for seed in SEEDS:
+            if not all(rows[best][seed]["stochastic"] > row[seed]["stochastic"]
+                       for mode, row in rows.items() if mode != best):
+                raise ValueError(f"Stochastic return ranking disagrees in seed {seed}")
+    print(f"Dog-Stand, H(a) vs. pre-tanh L2: log-SD gap {gap:.6f}, geometric mean SD ratio {ratio:.6f}")
+
+
 def verify_motor(source):
     """Check both CPU thresholds and the separate trace definition in Figure 2A."""
     from motor_cpu.verify_cpu import run
@@ -336,10 +438,14 @@ def main():
     source = paper_source()
     tables, myo, dogs = results()
     total = verify_tables(source, tables)
-    for mode in MODES:
-        values = [row["I"] for row in myo[mode]]
-        print(f"Table 2, {mode}: I per seed (pp) = {', '.join(f'{v:+.6f}' for v in values)}"
-              f", mean +/- sample SD = {mean(values):+.2f} +/- {stdev(values):.2f}")
+    verify_configuration(source)
+    for number, runs in ((2, myo), (3, dogs)):
+        for mode, rows in runs.items():
+            values = [row["I"] for row in rows]
+            line = ", ".join(f"{v:+.6f}" for v in values)
+            print(f"Table {number}, {mode}: I per seed (pp) = {line}, "
+                  f"mean +/- sample SD = {mean(values):+.2f} +/- {stdev(values):.2f}")
+    verify_dog_summaries(source, myo, dogs)
     verify_contrasts(source, myo, dogs)
     verify_motor(source)
     print(f"PASS: {total} results match the manuscript at its printed precision.")

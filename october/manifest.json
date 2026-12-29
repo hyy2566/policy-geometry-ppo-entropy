@@ -2,7 +2,7 @@
   "schema": "tmlr11675-anonymous-revision-supplement-v1",
   "submission": 11675,
   "created_utc": "2026-10-11T09:32:34.432384+00:00",
-  "scope": "Tables 4/5/11, Figure 7, and selected original presentation corrections only",
+  "scope": "Interaction contrasts in Tables 2 and 3, Tables 4, 5 and 11, Figures 6 and 7, and selected numerical checks",
   "anonymization": {
     "numeric_values_preserved": true,
     "npz_numeric_arrays_bitwise_preserved": true,
@@ -13,8 +13,8 @@
     ],
     "original_hashes_are_pre_anonymization": true,
     "preservation_checks": {
-      "json_files_checked": 52,
-      "numeric_leaves_unchanged": 39204,
+      "json_files_checked": 55,
+      "numeric_leaves_unchanged": 39930,
       "npz_files_checked": 3,
       "npz_arrays_bitwise_unchanged": 6
     }
@@ -24,8 +24,8 @@
       "path": "README.txt",
       "role": "supplement instructions",
       "original_sha256": null,
-      "packaged_sha256": "adaab68bf04ab79ddf25e91a90a3dc78644f24f54ef879f69e2aeccb1862ebfb",
-      "size_bytes": 2447,
+      "packaged_sha256": "fecadf98c65ba4ddbef144494279580121a6a783135087523c120a568ea15516",
+      "size_bytes": 4686,
       "transformation": "new package helper/documentation"
     },
     {
@@ -137,6 +137,14 @@
       "transformation": "path-string anonymization only"
     },
     {
+      "path": "data/interaction_by_seed.csv",
+      "role": "three seeds per condition for the two same-state decompositions",
+      "original_sha256": null,
+      "packaged_sha256": "1c30b74e68007384b07d96554e3b25d0d0f88663481e3406790e51119c70c405",
+      "size_bytes": 3294,
+      "transformation": "computed from the packaged evaluations with verify_interactions.py"
+    },
+    {
       "path": "data/original/common_state_dog.json",
       "role": "original canonical record for presentation/rounding audit",
       "source_record": "<PROJECT_ROOT>/common_state_dog.json",
@@ -174,6 +182,36 @@
       "packaged_sha256": "0b6e8bd82c44dba853442e117b5705df6a44abe2de7637efabb84e62c285ef55",
       "size_bytes": 8088,
       "transformation": "recursively anonymized path strings only; JSON formatting normalized",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_l2_s0.json",
+      "role": "canonical pre-tanh L2 evaluation for the Dog-Stand interaction contrast",
+      "original_sha256": "1f5430da6a23016dac2430e45bddb5f487a9a0f618671cbef1a822b5f932214a",
+      "packaged_sha256": "1f5430da6a23016dac2430e45bddb5f487a9a0f618671cbef1a822b5f932214a",
+      "size_bytes": 8397,
+      "transformation": "byte-identical copy with relative checkpoint path",
+      "source_record": "<PROJECT_ROOT>/dogeval_l2_s0.json",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_l2_s1.json",
+      "role": "canonical pre-tanh L2 evaluation for the Dog-Stand interaction contrast",
+      "original_sha256": "aa3bb4f6001174b6048b36f42d27c1bd30568949d57fbfc762cb568c046bddd3",
+      "packaged_sha256": "aa3bb4f6001174b6048b36f42d27c1bd30568949d57fbfc762cb568c046bddd3",
+      "size_bytes": 8387,
+      "transformation": "byte-identical copy with relative checkpoint path",
+      "source_record": "<PROJECT_ROOT>/dogeval_l2_s1.json",
+      "numeric_leaves_unchanged": 242
+    },
+    {
+      "path": "data/original/dogeval_l2_s2.json",
+      "role": "canonical pre-tanh L2 evaluation for the Dog-Stand interaction contrast",
+      "original_sha256": "a7e006e546de16900581ecd2dac8fe421034ce1b59e9dd2f50eebedd5b47abfc",
+      "packaged_sha256": "a7e006e546de16900581ecd2dac8fe421034ce1b59e9dd2f50eebedd5b47abfc",
+      "size_bytes": 8409,
+      "transformation": "byte-identical copy with relative checkpoint path",
+      "source_record": "<PROJECT_ROOT>/dogeval_l2_s2.json",
       "numeric_leaves_unchanged": 242
     },
     {
@@ -789,11 +827,19 @@
       ]
     },
     {
+      "path": "verify_interactions.py",
+      "role": "interaction, dispersion ratio and Dog-Stand temporal summary verification",
+      "original_sha256": null,
+      "packaged_sha256": "6149169122c2c313f73f770e20a39fcfc9a8551b41d02fecd7b00dc516fb8e66",
+      "size_bytes": 8906,
+      "transformation": "new verification helper"
+    },
+    {
       "path": "verify_summaries.py",
       "role": "self-contained offline aggregate and record verifier",
       "original_sha256": null,
-      "packaged_sha256": "3ce525ed6047f882c68cefdb82fd0d6d1622f48d25534336e2fdb5c20abbcebd",
-      "size_bytes": 10678,
+      "packaged_sha256": "5a1dc946611bf233fad6f899a3da8b594afa04d2fed8e58a274da4c3fdeaf83b",
+      "size_bytes": 10902,
       "transformation": "new offline verification helper"
     }
   ],
@@ -1219,6 +1265,72 @@
         "verify_summaries.py"
       ],
       "note": "Original records are unchanged numerically; sample SD is recomputed from per-seed records rather than using legacy population-SD aggregates."
+    },
+    "Table 2": {
+      "inputs": [
+        "data/original/tanh_eval_Hu_145M.json",
+        "data/original/tanh_eval_Hu_145M_s1.json",
+        "data/original/tanh_eval_Hu_145M_s2.json",
+        "data/original/tanh_eval_noent_145M.json",
+        "data/original/tanh_eval_noent_145M_s1.json",
+        "data/original/tanh_eval_noent_145M_s2.json",
+        "data/original/tanh_eval_Ha_145M.json",
+        "data/original/tanh_eval_Ha_145M_s1.json",
+        "data/original/tanh_eval_Ha_145M_s2.json"
+      ],
+      "summary": "data/interaction_by_seed.csv",
+      "code": [
+        "verify_interactions.py",
+        "verify_summaries.py"
+      ],
+      "checkpoint_hash_records": "myoleg_interaction_checkpoint_hashes",
+      "scope": "Occupancy components, seed-specific interactions and sample standard deviations at a margin of 5% of the action range."
+    },
+    "Table 3": {
+      "inputs": [
+        "data/original/dogeval_latent_s0.json",
+        "data/original/dogeval_latent_s1.json",
+        "data/original/dogeval_latent_s2.json",
+        "data/original/dogeval_none_s0.json",
+        "data/original/dogeval_none_s1.json",
+        "data/original/dogeval_none_s2.json",
+        "data/original/dogeval_tanh2_s0.json",
+        "data/original/dogeval_tanh2_s1.json",
+        "data/original/dogeval_tanh2_s2.json",
+        "data/original/dogeval_l2_s0.json",
+        "data/original/dogeval_l2_s1.json",
+        "data/original/dogeval_l2_s2.json",
+        "data/original/dogeval_executed_s0.json",
+        "data/original/dogeval_executed_s1.json",
+        "data/original/dogeval_executed_s2.json"
+      ],
+      "summary": "data/interaction_by_seed.csv",
+      "code": [
+        "verify_interactions.py",
+        "verify_summaries.py"
+      ],
+      "checkpoint_hash_records": "common_state_donor_checkpoint_hashes",
+      "scope": "Occupancy components, seed-specific interactions and sample standard deviations at a margin of 5% of the action range."
+    },
+    "Figure 6": {
+      "inputs": [
+        "data/original/dogeval_latent_s0.json",
+        "data/original/dogeval_latent_s1.json",
+        "data/original/dogeval_latent_s2.json",
+        "data/original/dogeval_none_s0.json",
+        "data/original/dogeval_none_s1.json",
+        "data/original/dogeval_none_s2.json",
+        "data/original/dogeval_executed_s0.json",
+        "data/original/dogeval_executed_s1.json",
+        "data/original/dogeval_executed_s2.json"
+      ],
+      "code": [
+        "code_snapshots/eval_dog_checkpoints.py",
+        "verify_interactions.py",
+        "verify_summaries.py"
+      ],
+      "checkpoint_hash_records": "common_state_donor_checkpoint_hashes",
+      "scope": "Seed-level flip rates, mean stochastic dwell length and deterministic mean absolute first differences from the canonical temporal_secondary summaries."
     }
   },
   "omitted": [
@@ -1241,5 +1353,68 @@
       "replot_figure7.py"
     ],
     "scope": "Figure 7 labels only. All data, analysis inputs, and training and evaluation code snapshots are unchanged."
+  },
+  "myoleg_interaction_checkpoint_hashes": [
+    {
+      "training_seed": 0,
+      "condition": "latent",
+      "checkpoint_sha256": "6912af5669c6a5a9f801b8921a4b7a5146805da157934e470d49f6fdfd530fa0"
+    },
+    {
+      "training_seed": 1,
+      "condition": "latent",
+      "checkpoint_sha256": "246abbb9996647e5a78d37ff04389f2c4d5e566f360baf700fb7723fb6ccb876"
+    },
+    {
+      "training_seed": 2,
+      "condition": "latent",
+      "checkpoint_sha256": "684ee30f6d052955cfab3cd24ce0da983babb1228a4ed3578a73389c6cdb0876"
+    },
+    {
+      "training_seed": 0,
+      "condition": "none",
+      "checkpoint_sha256": "a46bc123303e1a7e93122e8b5d764076394efdf0a42c0a8e228f477f994a4d97"
+    },
+    {
+      "training_seed": 1,
+      "condition": "none",
+      "checkpoint_sha256": "8939584d7f09389bcab4f53f4826a3abceb1481068a7438eac02fe4cb8df5757"
+    },
+    {
+      "training_seed": 2,
+      "condition": "none",
+      "checkpoint_sha256": "93db528b530d20a6a24d3950551b6aba31baaeaf93097812bbe58e0c60687f5a"
+    },
+    {
+      "training_seed": 0,
+      "condition": "executed",
+      "checkpoint_sha256": "26112b6bd58c95d3a9952bae187d750ce9bd0097dd7dc728964f8035915d7d51"
+    },
+    {
+      "training_seed": 1,
+      "condition": "executed",
+      "checkpoint_sha256": "234223c58ce6b9917e8798f467074623a7a0d7eb0109acf2c78f2a2caf218a42"
+    },
+    {
+      "training_seed": 2,
+      "condition": "executed",
+      "checkpoint_sha256": "8a94309b35a631638b5e052df87188974b211edeff710141f65860831f4fa6cd"
+    }
+  ],
+  "interaction_revision": {
+    "date": "2026-12-29",
+    "source_archive_sha256": "fbd1747bceeebd7920c6fc97555fe6966abf140f305ca91e839610f4cd49d4bc",
+    "files_added": [
+      "data/original/dogeval_l2_s0.json",
+      "data/original/dogeval_l2_s1.json",
+      "data/original/dogeval_l2_s2.json",
+      "verify_interactions.py",
+      "data/interaction_by_seed.csv"
+    ],
+    "files_updated": [
+      "README.txt",
+      "verify_summaries.py"
+    ],
+    "scope": "Add three pre-tanh L2 evaluations and reproduce the occupancy contrasts, the Dog-Stand dispersion ratio and Figure 6 summaries. All previously distributed experimental records and code snapshots are unchanged."
   }
 }
