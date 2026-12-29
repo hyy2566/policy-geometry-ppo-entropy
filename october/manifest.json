@@ -24,8 +24,8 @@
       "path": "README.txt",
       "role": "supplement instructions",
       "original_sha256": null,
-      "packaged_sha256": "fecadf98c65ba4ddbef144494279580121a6a783135087523c120a568ea15516",
-      "size_bytes": 4686,
+      "packaged_sha256": "295b24eaaaf063bc1e33d7be54b97deae4b265d437ebb0d400eefbc7bc94ab37",
+      "size_bytes": 5418,
       "transformation": "new package helper/documentation"
     },
     {

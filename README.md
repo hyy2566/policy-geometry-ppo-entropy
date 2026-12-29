@@ -4,13 +4,13 @@
 
 Yiyang He, Zhichun Zhou, Ziwei Wang, Tao Xue and Haolin Fei
 
-[Paper](paper/11675_TMLR_CameraReady.pdf) · [OpenReview](https://openreview.net/forum?id=Wz8kfzhWWM) · [LaTeX](paper/main.tex) · [Downloads and checkpoints](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.7)
+[Paper](paper/11675_TMLR_CameraReady.pdf) · [OpenReview](https://openreview.net/forum?id=Wz8kfzhWWM) · [LaTeX](paper/main.tex) · [Downloads and checkpoints](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.8)
 
-[Download the LaTeX project](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.7/11675_TMLR_CameraReady_LaTeX.zip) · [CPU motor records](motor_cpu/) · [October supplement](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.7/11675_October_supplement.zip) · [SHA-256 checksums](SHA256SUMS.txt)
+[Download the LaTeX project](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.8/11675_TMLR_CameraReady_LaTeX.zip) · [CPU motor records](motor_cpu/) · [October supplement](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.8/11675_October_supplement.zip) · [SHA-256 checksums](SHA256SUMS.txt)
 
 Why does a bounded policy keep reaching its action limits? The learned mean can lie near a bound, or sampling noise can push actions there. We separate these effects on the same visited states in MyoLeg and Dog-Stand. For a tanh-transformed Gaussian at fixed dispersion, maximizing entropy after the transform has a direct gradient that pulls a free nonzero latent mean toward zero. The return ranking varies between tasks.
 
-Version 1.1.7 contains the 29-page camera-ready paper and its [abstract](paper/abstract.txt). Section 5.1 separates mean placement from dispersion on the same states. Sections 5.2 and 5.3 report the entropy comparisons. Sections 5.4–5.6 cover mean penalties, temporal behavior, and sensitivity analyses.
+Version 1.1.8 contains the 29-page camera-ready paper and its [abstract](paper/abstract.txt). Section 5.1 separates mean placement from dispersion on the same states. Sections 5.2 and 5.3 report the entropy comparisons. Sections 5.4–5.6 cover mean penalties, temporal behavior, and sensitivity analyses.
 
 The figures and tables label the stochastic baseline **No bonus**. This condition uses no entropy bonus or direct mean penalty. The archived data use the keys `none` and `noent` for this baseline.
 
@@ -73,7 +73,11 @@ The script also reproduces the 1.82 ratio of geometric mean standard deviations 
 | Tables 6 and 7 | [MyoLeg margins](original/margin_myoleg.json), [Dog-Stand margins](original/margin_dog.json) and [shared states](original/common_state_dog.json) |
 | Tables 9 and 10 | [Environment and checkpoint metadata](original/release_manifest.json), [MyoLeg training](original/step2_train_muscle_tanh_env.py) and [Dog-Stand training](original/ppo_dog_entropy_space.py) |
 
-All earlier evaluation records and training code snapshots are unchanged. The [October supplement](october/README.txt) also includes the three pre-tanh ℓ₂ evaluations, the [24 seed-level contrasts](october/data/interaction_by_seed.csv) and a [standalone verification script](october/verify_interactions.py). Its [manifest](october/manifest.json) maps each analysis to its source records. The August README, table numbering, anonymous URL, checkpoint plans and plotting scripts in `original/` describe that earlier snapshot. Use this page, the root scripts and the [v1.1.7 release](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.7) for the camera-ready paper.
+Table 1 uses the three fixed-step symmetric-τ checkpoints at 145,001,172 steps in the `symtau` entry of [verify_table1_CANONICAL_FINAL.json](original/verify_table1_CANONICAL_FINAL.json). The [best-checkpoint evaluations](original/symtau_best_canonical.json) are separate. Use the repository-level `verify_tables.py` for the camera-ready results.
+
+For Table 7, each donor contributes episodes 0–9. The diagonal entries in [common_state_dog.json](original/common_state_dog.json) therefore use the first ten stochastic episodes of each policy in Table 3, which uses episodes 0–29. Each episode includes the observation immediately after reset and before the first action. The extra autoreset observation after the last action is excluded.
+
+All earlier evaluation records and training code snapshots are unchanged. The [October supplement](october/README.txt) also includes the three pre-tanh ℓ₂ evaluations, the [24 seed-level contrasts](october/data/interaction_by_seed.csv) and a [standalone verification script](october/verify_interactions.py). Its [manifest](october/manifest.json) maps each analysis to its source records. The August README, table numbering, anonymous URL, checkpoint plans and plotting scripts in `original/` describe that earlier snapshot. Use this page, the root scripts and the [v1.1.8 release](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.8) for the camera-ready paper.
 
 ## Recreate the plots and estimator analysis
 
@@ -89,13 +93,13 @@ The figure scripts write to `figures/`. They preserve the manuscript files in `p
 
 ## Download trained policies
 
-[Release v1.1.7](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.7) includes the paper, LaTeX, [CPU replay package](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.7/11675_Motor_CPU_Records.zip), October supplement and the following three checkpoint archives. All three checkpoint archives retain their v1.0.0 hashes.
+[Release v1.1.8](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/tag/v1.1.8) includes the paper, LaTeX, [CPU replay package](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.8/11675_Motor_CPU_Records.zip), October supplement and the following three checkpoint archives. All three checkpoint archives retain their v1.0.0 hashes.
 
 | Download | Files | Contents |
 | --- | ---: | --- |
-| [MyoLeg controls](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.7/MyoLeg_controls.zip) | 18 | Table 1 configurations, including the 145,001,172-step and best symmetric-time-constant checkpoints for each seed |
-| [MyoLeg entropy comparison](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.7/MyoLeg_entropy.zip) | 9 | Three entropy conditions, three training seeds, 145,022,976 environment steps |
-| [Dog-Stand sweep](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.7/DogStand_sweep.zip) | 12 | Two additional nonzero coefficients, two entropy objectives and three seeds |
+| [MyoLeg controls](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.8/MyoLeg_controls.zip) | 18 | Table 1 configurations, including the 145,001,172-step and best symmetric-time-constant checkpoints for each seed |
+| [MyoLeg entropy comparison](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.8/MyoLeg_entropy.zip) | 9 | Three entropy conditions, three training seeds, 145,022,976 environment steps |
+| [Dog-Stand sweep](https://github.com/hyy2566/policy-geometry-ppo-entropy/releases/download/v1.1.8/DogStand_sweep.zip) | 12 | Two additional nonzero coefficients, two entropy objectives and three seeds |
 
 The original [Dog-Stand checkpoints](original/dog_runs_final3m/) are already in the repository. They include 15 final policies and their intermediate saves. The October sweep reuses the original no-entropy runs and the two original entropy conditions at 0.001.
 

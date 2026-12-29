@@ -61,6 +61,18 @@ arrays. It requires NumPy, SciPy, PyTorch and Matplotlib and runs on the CPU.
 The figure replay requires NumPy and Matplotlib. Generated files are written to
 replayed_results/.
 
+Table 1 uses the three fixed-step symmetric-tau checkpoints at 145,001,172
+steps in the symtau entry of data/original/verify_table1_CANONICAL_FINAL.json.
+The repository's original/symtau_best_canonical.json contains separate
+best-checkpoint evaluations. To verify Table 1, run python verify_tables.py
+from the root of the paper's GitHub repository.
+
+For Table 7, each donor contributes episodes 0-9. The diagonal entries in
+data/original/common_state_dog.json therefore use the first ten stochastic
+episodes of each policy in Table 3, which uses episodes 0-29. Each episode
+includes the observation immediately after reset and before the first action.
+The extra autoreset observation after the last action is excluded.
+
 Package layout
   manifest.json                 Result-to-input mapping and file fingerprints.
   data/interaction_by_seed.csv  Per-seed occupancy components and contrasts.
